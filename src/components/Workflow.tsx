@@ -8,10 +8,10 @@ import StageDialog from "@/components/StageDialog";
 
 /** The four phases the 13 stages fall into: first and last stage of each (0-based, inclusive). */
 export const PHASES = [
-  { label: "Win the job", from: 0, to: 3 },
-  { label: "Define it", from: 4, to: 5 },
-  { label: "Make it", from: 6, to: 10 },
-  { label: "Deliver it", from: 11, to: 12 },
+  { label: "Secure", from: 0, to: 3 },
+  { label: "Define", from: 4, to: 5 },
+  { label: "Execute", from: 6, to: 10 },
+  { label: "Deliver", from: 11, to: 12 },
 ];
 
 /** How much scrolling each stage takes, as a share of the screen height. */
@@ -134,7 +134,7 @@ export default function Workflow() {
         <div className="wf3-stage">
           <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 wf3-inner">
             <div className="wf-head" aria-hidden="true">
-              <p className="wf3-heading">From enquiry to handover</p>
+              <p className="wf3-heading">From Enquiry to Handover - One Connected ERP Workflow</p>
               <p className="wf-lede">{total} stages on one job record. Each stage begins with what the previous stage recorded.</p>
             </div>
 
@@ -226,7 +226,7 @@ export default function Workflow() {
 
         {/* what the pinned panel shows, as plain text for screen readers (the panel itself is hidden from them to avoid repeating it) */}
         <div className="sr-only">
-          <h2 id="wf-title">From enquiry to handover</h2>
+          <h2 id="wf-title">From Enquiry to Handover - One Connected ERP Workflow</h2>
           <ol>
             {ROADMAP_STAGES.map((s) => (
               <li key={s.step}>

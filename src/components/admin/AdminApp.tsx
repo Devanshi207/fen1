@@ -6,9 +6,10 @@ import { CAREER_AREAS } from "@/data/enquiryForms";
 import { KIND_LABEL, type StoredEnquiry } from "@/lib/inbox";
 import type { EnquiryKind } from "@/lib/enquiry";
 import { enquiriesToCsv } from "@/lib/csv";
+import { formatDuration, type CountryRow } from "@/lib/analytics";
 
 type Session = { configured: boolean; loggedIn: boolean; storage: "redis" | "file" | null; defaultPassword?: boolean };
-type View = "enquiries" | "jobs" | "account";
+type View = "enquiries" | "jobs" | "visitors" | "account";
 
 async function api<T = unknown>(path: string, init?: RequestInit): Promise<{ ok: boolean; status: number; data: T }> {
   try {
@@ -57,9 +58,9 @@ export default function AdminApp() {
       <div className="adm-bar">
         <h1 className="adm-h1">Admin</h1>
         <div className="adm-tabs" role="tablist" aria-label="Admin sections">
-          {(["enquiries", "jobs", "account"] as View[]).map((v) => (
+          {(["enquiries", "jobs", "visitors", "account"] as View[]).map((v) => (
             <button key={v} type="button" role="tab" aria-selected={view === v} className={view === v ? "is-active" : ""} onClick={() => setView(v)}>
-              {v === "enquiries" ? "Enquiries" : v === "jobs" ? "Job openings" : "Account"}
+              {v === "enquiries" ? "Enquiries" : v === "jobs" ? "Job openings" : v === "visitors" ? "Visitors" : "Account"}
             </button>
           ))}
         </div>
@@ -78,7 +79,7 @@ export default function AdminApp() {
       {view === "account" ? (
         <Account canSave={Boolean(session.storage)} onExpired={refresh} onChanged={refresh} />
       ) : (
-        session.storage && (view === "enquiries" ? <Enquiries onExpired={refresh} /> : <Jobs onExpired={refresh} />)
+        session.storage && (view === "enquiries" ? <Enquiries onExpired={refresh} /> : view === "visitors" ? <Visitors onExpired={refresh} /> : <Jobs onExpired={refresh} />)
       )}
     </div>
   );
@@ -182,6 +183,110 @@ function Account({ canSave, onExpired, onChanged }: { canSave: boolean; onExpire
           {busy ? "Saving..." : "Change password"}
         </button>
       </form>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------- visitors */
+type Summary = { days: number; total: { visits: number; views: number; seconds: number }; rows: CountryRow[] };
+
+/** Where the visitors come from and how long they stay, by country, for the last 7, 30 or 90 days. */
+function Visitors({ onExpired }: { onExpired: () => void }) {
+  const [days, setDays] = useState(30);
+  const [data, setData] = useState<Summary | null>(null);
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    const res = await api<Summary>(`/api/admin/analytics?days=${days}`);
+    if (res.status === 401) return onExpired();
+    if (!res.ok) return setError("The visitor numbers could not be loaded.");
+    setError("");
+    setData(res.data);
+  }, [days, onExpired]);
+  useEffect(() => {
+    queueMicrotask(load);
+  }, [load]);
+
+  const rows = data?.rows ?? [];
+  const byVisits = rows.slice(0, 15);
+  const byTime = [...rows].filter((r) => r.visits > 0).sort((a, b) => b.avgSeconds - a.avgSeconds || b.visits - a.visits).slice(0, 15);
+  const topVisits = Math.max(1, ...byVisits.map((r) => r.visits));
+  const topTime = Math.max(1, ...byTime.map((r) => r.avgSeconds));
+  const avg = data && data.total.visits ? Math.round(data.total.seconds / data.total.visits) : 0;
+
+  return (
+    <section aria-label="Visitors">
+      <div className="adm-filters">
+        <label>
+          <span className="adm-label">Period</span>
+          <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="adm-input">
+            <option value={7}>Last 7 days</option>
+            <option value={30}>Last 30 days</option>
+            <option value={90}>Last 90 days</option>
+          </select>
+        </label>
+      </div>
+      {error && <p role="alert" className="adm-warn">{error}</p>}
+
+      <dl className="adm-counts">
+        <div>
+          <dt>Visits</dt>
+          <dd>{data ? data.total.visits : "-"}</dd>
+        </div>
+        <div>
+          <dt>Page views</dt>
+          <dd>{data ? data.total.views : "-"}</dd>
+        </div>
+        <div>
+          <dt>Average time per visit</dt>
+          <dd>{data ? formatDuration(avg) : "-"}</dd>
+        </div>
+        <div>
+          <dt>Countries</dt>
+          <dd>{data ? rows.filter((r) => r.country !== "XX").length : "-"}</dd>
+        </div>
+      </dl>
+
+      {data && rows.length === 0 && <p className="adm-note">No visits counted yet in this period. Numbers appear as people open the site.</p>}
+
+      {rows.length > 0 && (
+        <div className="vis-grid">
+          <div>
+            <h2 className="adm-h2">Most visits</h2>
+            <ol className="vis-list">
+              {byVisits.map((r) => (
+                <li key={r.country} className="vis-row">
+                  <span className="vis-name">{r.name}</span>
+                  <span className="vis-num">
+                    {r.visits} {r.visits === 1 ? "visit" : "visits"} · {r.views} {r.views === 1 ? "view" : "views"}
+                  </span>
+                  <span className="vis-bar" aria-hidden="true">
+                    <i style={{ width: `${Math.round((r.visits / topVisits) * 100)}%` }} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h2 className="adm-h2">Longest time on the site</h2>
+            <p className="adm-note">Average time for one visit.</p>
+            <ol className="vis-list">
+              {byTime.map((r) => (
+                <li key={r.country} className="vis-row">
+                  <span className="vis-name">{r.name}</span>
+                  <span className="vis-num">
+                    {formatDuration(r.avgSeconds)} <span className="vis-sub">({r.visits} {r.visits === 1 ? "visit" : "visits"})</span>
+                  </span>
+                  <span className="vis-bar" aria-hidden="true">
+                    <i style={{ width: `${Math.round((r.avgSeconds / topTime) * 100)}%` }} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      )}
+      <p className="adm-note">Counted without cookies and without storing any IP address: only the country, the day and totals are kept. The country comes from the hosting platform, so on your own computer it shows as Unknown. Countries with only a few visits can mislead, so read the averages with that in mind.</p>
     </section>
   );
 }

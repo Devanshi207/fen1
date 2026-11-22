@@ -56,6 +56,7 @@ Copy `.env.example` to `.env.local` and set:
 | `/contact`      | Contact us: the enquiry, with a demo, a question or a meeting request |
 | `/book`        | A calendar and a time, then the visitor's details: the slot is kept for them (see `/api/booking`). Reached by the QR code and the Book a slot buttons on Home and Contact. Not indexed, not in the menu |
 | `/api/booking`  | `GET` lists the slots already taken; `POST` books one: the slot is reserved first (only one booking can hold it; a second gets 409), then a demo request naming the date and time goes to the admin inbox. Deleting that request in the admin gives the slot back. When SMTP is set up (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`; see `.env.example`) it also emails the team (`ADMIN_NOTIFY_EMAIL`, default info@kyozon.in) and the visitor; a mail that fails never undoes the booking |
+| `/api/visit`    | Counts a page view, a visit and the seconds a page was open, by country and day (`components/VisitBeacon`). The country comes from the platform's `x-vercel-ip-country` header; no IP address, cookie or page address is kept, bots and Do Not Track / Global Privacy Control browsers are not counted. Shown in the admin's Visitors tab (`/api/admin/analytics`) |
 | `/api/enquiry`  | Receives the demo, question and careers forms; saves them to the admin inbox and forwards them to `ENQUIRY_WEBHOOK_URL` |
 | `/api/jobs`     | The open job openings, for the Careers section (public) |
 | `/admin`        | Password-protected: the enquiry inbox and job openings (not linked from the site, not indexed) |

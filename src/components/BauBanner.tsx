@@ -25,10 +25,14 @@ export default function BauBanner() {
     document.addEventListener("visibilitychange", again);
     window.addEventListener("pointerdown", again, { once: true });
     v.addEventListener("canplay", again);
+    // a tap or click must never leave it stopped: if it pauses while the page is in front, it carries on
+    const resume = () => document.visibilityState === "visible" && start();
+    v.addEventListener("pause", resume);
     return () => {
       document.removeEventListener("visibilitychange", again);
       window.removeEventListener("pointerdown", again);
       v.removeEventListener("canplay", again);
+      v.removeEventListener("pause", resume);
     };
   }, []);
 

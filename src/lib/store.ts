@@ -20,6 +20,10 @@ export interface Store {
   /** Saves the record only if the id is free. True when it was saved, false when someone already holds it (two people cannot get one slot). */
   putIfAbsent(collection: Collection, id: string, value: Record_): Promise<boolean>;
   del(collection: Collection, id: string): Promise<boolean>;
+  /** Adds to a named running total (visitor counts); two at once cannot lose each other's count. */
+  incr(name: string, by?: number): Promise<void>;
+  /** Every running total, by name. */
+  counters(): Promise<Record<string, number>>;
 }
 
 /* ---------- Redis (REST) ---------- */
@@ -67,11 +71,20 @@ function redisStore(url: string, token: string): Store {
     async del(c, id) {
       return Number(await run(["HDEL", key(c), id])) > 0;
     },
+    async incr(name, by = 1) {
+      await run(["HINCRBY", "fen1:counters", name, by]);
+    },
+    async counters() {
+      const flat = (await run(["HGETALL", "fen1:counters"])) as unknown;
+      const out: Record<string, number> = {};
+      if (Array.isArray(flat)) for (let i = 0; i + 1 < flat.length; i += 2) out[String(flat[i])] = Number(flat[i + 1]) || 0;
+      return out;
+    },
   };
 }
 
 /* ---------- JSON file (development) ---------- */
-type FileData = Record<Collection, Record<string, Record_>>;
+type FileData = Record<Collection, Record<string, Record_>> & { counters: Record<string, number> };
 
 function fileStore(file: string): Store {
   // writes go through one queue, so overlapping requests cannot corrupt the file
@@ -79,9 +92,9 @@ function fileStore(file: string): Store {
   async function read(): Promise<FileData> {
     try {
       const data = JSON.parse(await fs.readFile(file, "utf8")) as Partial<FileData>;
-      return { jobs: data.jobs ?? {}, enquiries: data.enquiries ?? {}, settings: data.settings ?? {}, resumes: data.resumes ?? {}, bookings: data.bookings ?? {} };
+      return { jobs: data.jobs ?? {}, enquiries: data.enquiries ?? {}, settings: data.settings ?? {}, resumes: data.resumes ?? {}, bookings: data.bookings ?? {}, counters: data.counters ?? {} };
     } catch {
-      return { jobs: {}, enquiries: {}, settings: {}, resumes: {}, bookings: {} };
+      return { jobs: {}, enquiries: {}, settings: {}, resumes: {}, bookings: {}, counters: {} };
     }
   }
   function change<T>(fn: (data: FileData) => T): Promise<T> {
@@ -116,6 +129,14 @@ function fileStore(file: string): Store {
         d[c][id] = value;
         return true;
       });
+    },
+    async incr(name, by = 1) {
+      await change((d) => {
+        d.counters[name] = (d.counters[name] ?? 0) + by;
+      });
+    },
+    async counters() {
+      return { ...(await read()).counters };
     },
     async del(c, id) {
       return change((d) => {

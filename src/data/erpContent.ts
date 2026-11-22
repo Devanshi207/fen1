@@ -45,7 +45,7 @@ export const DIRECTOR = {
   quote: "Technology should be developed around the industry's needs, not the industry around technology.",
   notes: [
     { name: "Industry expertise", text: "A deep understanding of aluminium windows, doors and façade systems, and of how a project is carried out on site. FEN1's workflow follows the route a real job takes." },
-    { name: "Landmark project experience", text: "Involved in several prestigious developments, including the Surat Diamond Bourse, recognised as the world's largest office building. Projects of that size show how many teams, orders and deliveries a single job can involve." },
+    { name: "Landmark project experience", text: "Involved in several prestigious developments, including the Surat Diamond Bourse in Surat, Gujarat, India, recognised as the world's largest office building. Projects of that size show how many teams, orders and deliveries a single job can involve." },
     { name: "From real-world challenges to a digital solution", text: "Seeing the operational complexity of the industry up close led to a platform built for it. FEN1 starts from how the trade really works." },
     { name: "The vision of FEN1", text: "The aim is to simplify business operations and streamline project execution. Window and façade companies should be able to grow with confidence." },
   ] as Note[],

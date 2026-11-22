@@ -226,10 +226,10 @@ describe("Workflow (scroll-driven)", () => {
     render(<Workflow />);
     const bar = () => [...document.querySelectorAll(".wf-m-bar span")];
     expect(bar()).toHaveLength(ROADMAP_STAGES.length);
-    expect(document.querySelector(".wf-m-phase")).toHaveTextContent("Win the job");
+    expect(document.querySelector(".wf-m-phase")).toHaveTextContent("Secure");
     expect(document.querySelector(".wf-m-count")).toHaveTextContent("01 / 13");
     io.cross(6);
-    expect(document.querySelector(".wf-m-phase")).toHaveTextContent("Make it");
+    expect(document.querySelector(".wf-m-phase")).toHaveTextContent("Execute");
     expect(document.querySelector(".wf-m-count")).toHaveTextContent("07 / 13");
     expect(bar().filter((s) => s.className === "is-done")).toHaveLength(6);
     expect(bar()[6]).toHaveClass("is-now");
@@ -243,19 +243,23 @@ describe("Workflow (scroll-driven)", () => {
     const io = stubObserver();
     render(<Workflow />);
     const fill = () => [...document.querySelectorAll<HTMLElement>(".wf2-phases span")].map((el) => Number(el.style.getPropertyValue("--f")));
-    expect(fill()).toEqual([0.25, 0, 0, 0]); // step 1: a quarter of "Win the job"
-    io.cross(3); // step 4 completes "Win the job"
+    expect(fill()).toEqual([0.25, 0, 0, 0]); // step 1: a quarter of "Secure"
+    io.cross(3); // step 4 completes "Secure"
     expect(fill()).toEqual([1, 0, 0, 0]);
-    io.cross(4); // step 5 starts "Define it"
+    io.cross(4); // step 5 starts "Define"
     expect(fill()).toEqual([1, 0.5, 0, 0]);
-    io.cross(5);
+    io.cross(5); // step 6 completes "Define"
     expect(fill()).toEqual([1, 1, 0, 0]);
-    io.cross(10); // step 11 completes "Make it"
+    io.cross(10); // step 11 completes "Execute"
     expect(fill()).toEqual([1, 1, 1, 0]);
     io.cross(11);
     expect(fill()).toEqual([1, 1, 1, 0.5]);
-    io.cross(12); // step 13 completes "Deliver it"
+    io.cross(12); // step 13 completes "Deliver"
     expect(fill()).toEqual([1, 1, 1, 1]);
+  });
+
+  it("names the four phases Secure, Define, Execute and Deliver", () => {
+    expect(PHASES.map((p) => p.label)).toEqual(["Secure", "Define", "Execute", "Deliver"]);
   });
 
   it("groups the stages into phases that cover all of them exactly once", () => {
@@ -267,7 +271,7 @@ describe("Workflow (scroll-driven)", () => {
     render(<Workflow />);
     const items = screen.getAllByRole("listitem").filter((li) => li.closest(".sr-only"));
     expect(items).toHaveLength(ROADMAP_STAGES.length);
-    expect(screen.getByRole("heading", { level: 2, name: "From enquiry to handover" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "From Enquiry to Handover - One Connected ERP Workflow" })).toBeInTheDocument();
     ROADMAP_STAGES.forEach((s, i) => expect(items[i]).toHaveTextContent(s.desc));
     for (const sel of [".wf-head", ".wf-m", ".wf2-phases", ".wf2-rail", ".wf3-copy"]) expect(document.querySelector(sel)).toHaveAttribute("aria-hidden", "true");
     expect(document.querySelector(".wf3-stage")).not.toHaveAttribute("aria-hidden");

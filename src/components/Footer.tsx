@@ -14,7 +14,7 @@ const LEGAL = {
     points: [
       "When you use the enquiry or careers form we receive what you type: your name, company, work email, phone number, business details and message.",
       "We use it only to reply to your enquiry, to arrange a demonstration or to consider a job application. Enquiries are kept in our admin inbox until the team has dealt with them. We do not sell it.",
-      "This site does not run advertising trackers.",
+      "This site does not run advertising trackers and sets no cookies. To see which countries visit and for how long, it counts visits, page views and the time pages are open, by country and day. No IP address, name or page address is kept with those counts. A browser that sends Do Not Track or Global Privacy Control is not counted.",
       "To see, correct or delete what you sent us, write to us through the Contact section.",
     ],
   },

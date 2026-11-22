@@ -247,12 +247,12 @@ describe("AboutSection", () => {
   it("the Workflow is on Solutions and not on Home, so the whole job is told once, above the industry tabs", () => {
     const { unmount } = render(<Page />);
     expect(document.getElementById("roadmap")).toBeNull();
-    expect(document.body).not.toHaveTextContent("From enquiry to handover");
+    expect(document.body).not.toHaveTextContent("From Enquiry to Handover - One Connected ERP Workflow");
     unmount();
     render(<SolutionsPage />);
     const roadmap = document.getElementById("roadmap")!;
     expect(roadmap).toBeTruthy();
-    expect(screen.getByText("From enquiry to handover", { selector: ".wf3-heading" })).toBeInTheDocument();
+    expect(screen.getByText("From Enquiry to Handover - One Connected ERP Workflow", { selector: ".wf3-heading" })).toBeInTheDocument();
     expect(roadmap.compareDocumentPosition(document.getElementById("solutions")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
@@ -309,6 +309,9 @@ describe("editorial audit of the whole page", () => {
     const motion = readFileSync(join("src", "app", "motion.css"), "utf8");
     expect(motion).toMatch(/\.bau-track \{[^}]*animation: bau-run [^;]*linear infinite/);
     expect(motion).not.toMatch(/\.bau-track \{ animation: none/);
+    // hovering or tapping the line does not stop it
+    expect(motion).not.toMatch(/\.bau-ticker:hover[^{]*\{[^}]*animation-play-state/);
+    expect(motion).not.toMatch(/\.bau-(ticker|track)[^{]*:(hover|active|focus)/);
   });
 
   it("shows a short video of the official BAU 2027 banner beside the Home headline: silent, looping, with a poster, and no looping CSS animation", () => {

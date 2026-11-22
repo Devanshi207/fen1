@@ -57,3 +57,16 @@ textarea.adm-input { resize: vertical; line-height: 1.5; }
 .adm-check { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--ink); }
 .adm-job { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1.2rem; align-items: center; padding: 0.9rem 0.6rem; }
 @media (max-width: 720px) { .adm-job { grid-template-columns: 1fr; } }
+
+/* visitors by country */
+.vis-grid { display: grid; gap: 1.5rem 2.5rem; margin-bottom: 1.25rem; }
+@media (min-width: 900px) { .vis-grid { grid-template-columns: 1fr 1fr; } }
+.adm-h2 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 500; color: var(--ink); }
+.vis-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.vis-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1rem; align-items: baseline; }
+.vis-name { font-size: 0.95rem; color: var(--ink); overflow-wrap: anywhere; }
+.vis-num { font-size: 0.85rem; color: var(--muted); text-align: right; }
+.vis-sub { font-size: 0.75rem; }
+.vis-bar { grid-column: 1 / -1; display: block; height: 0.4rem; border-radius: 9999px; background: var(--line); overflow: hidden; }
+.vis-bar i { display: block; height: 100%; border-radius: 9999px; background: var(--accent); }
+@media (max-width: 480px) { .vis-row { grid-template-columns: 1fr; } .vis-num { text-align: left; } }

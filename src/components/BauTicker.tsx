@@ -2,7 +2,7 @@ const ITEMS = ["See you at BAU 2027", "11 to 15 January 2027", "Messe München, 
 
 /**
  * Home, under the hero: one line of the BAU 2027 details that runs across the page without stopping. The line is repeated so the
- * join never shows; the repeat is hidden from screen readers, which get the details once. It always runs (the visitor asked for it to be there), and stops under the pointer.
+ * join never shows; the repeat is hidden from screen readers, which get the details once. It always runs: hovering or tapping it does not stop it.
  */
 export default function BauTicker() {
   return (
