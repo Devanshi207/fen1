@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <>
       <header className="adm-header">
         <Link href="/" className="adm-brand" aria-label="FEN1, back to the website">
-          <Image src="/brand/fen1-logo-2.png" alt="FEN1" width={1996} height={803} className="h-8 w-auto" />
+          <Image src="/brand/fen1-logo-black.png" alt="FEN1" width={468} height={557} className="h-10 w-auto" />
           <span className="tech adm-brand-sub">Admin</span>
         </Link>
         <Link href="/" className="adm-link">

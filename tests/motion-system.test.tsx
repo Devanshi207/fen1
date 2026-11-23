@@ -3,7 +3,7 @@ import { act, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import MotionProvider from "@/components/MotionProvider";
-import HomeIntro, { INTRO_SEEN } from "@/components/HomeIntro";
+import HomeIntro, { FADE_MS, INTRO_ART, INTRO_SEEN, MAX_MS } from "@/components/HomeIntro";
 import { revealOnce, watchCentre } from "@/lib/inview";
 
 /** A controllable IntersectionObserver: tests decide when elements "scroll into view". */
@@ -165,33 +165,82 @@ describe("HomeIntro (opening splash)", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
-  it("plays for about 1.3 seconds, remembers the visit, then releases the page", () => {
+  // what the layout puts up at the first paint: the page marked as a first visit, and the cover holding the drawing
+  const arm = () => {
     document.documentElement.dataset.intro = "1";
     const cover = document.createElement("div");
     cover.id = "fen1-cover";
+    cover.className = "intro";
+    cover.setAttribute("role", "status");
+    cover.innerHTML = `<iframe src="${INTRO_ART}"></iframe>`;
     document.body.appendChild(cover);
-    render(<HomeIntro />);
-    expect(screen.getByRole("status", { name: "Loading FEN1" })).toBeInTheDocument();
-    expect(document.getElementById("fen1-cover")).toBeNull();
-    expect(sessionStorage.getItem(INTRO_SEEN)).toBe("1");
-    expect(document.documentElement.dataset.intro).toBe("playing");
-    act(() => {
-      vi.advanceTimersByTime(1000);
-    });
-    expect(screen.getByRole("status")).toHaveClass("is-out");
-    act(() => {
-      vi.advanceTimersByTime(300);
-    });
-    expect(document.documentElement.dataset.intro).toBeUndefined();
-    expect(screen.queryByRole("status")).toBeNull();
+  };
+  const cover = () => document.getElementById("fen1-cover");
+  afterEach(() => {
+    cover()?.remove();
+    delete (window as unknown as { __fen1SplashEnded?: number }).__fen1SplashEnded;
   });
 
-  it("is short: the whole splash is within the 1-1.5 second brief", () => {
-    const src = readFileSync(join("src", "components", "HomeIntro.tsx"), "utf8");
-    const show = Number(/SHOW_MS = (\d+)/.exec(src)?.[1]);
-    const fade = Number(/FADE_MS = (\d+)/.exec(src)?.[1]);
-    expect(show + fade).toBeGreaterThanOrEqual(1000);
-    expect(show + fade).toBeLessThanOrEqual(1500);
+  it("takes over the cover, remembers the visit, and lets the page go the moment the drawing says it has ended", () => {
+    arm();
+    render(<HomeIntro />);
+    expect(document.documentElement.dataset.intro).toBe("playing");
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
+    expect(cover()).not.toHaveClass("is-out"); // no fixed wait: it is still playing
+    expect(sessionStorage.getItem(INTRO_SEEN)).toBeNull(); // not seen until it has played: a reload before then carries on
+    act(() => {
+      window.dispatchEvent(new Event("fen1-splash-end"));
+    });
+    expect(cover()).toHaveClass("is-out");
+    expect(sessionStorage.getItem(INTRO_SEEN)).toBe("1");
+    act(() => {
+      vi.advanceTimersByTime(FADE_MS);
+    });
+    expect(cover()).toHaveClass("is-out"); // it stays in the page, hidden by CSS once the page is released
+    expect(document.documentElement.dataset.intro).toBeUndefined();
+  });
+
+  it("leaves at once if the drawing finished before the page was ready", () => {
+    (window as unknown as { __fen1SplashEnded?: number }).__fen1SplashEnded = 1;
+    arm();
+    render(<HomeIntro />);
+    expect(cover()).toHaveClass("is-out");
+  });
+
+  it("leaves anyway if the drawing never reports, before the safety removal in the layout", () => {
+    arm();
+    render(<HomeIntro />);
+    act(() => {
+      vi.advanceTimersByTime(MAX_MS);
+    });
+    expect(cover()).toHaveClass("is-out");
+    const layout = readFileSync(join("src", "app", "layout.tsx"), "utf8");
+    expect(Number(/removeAttribute\("data-intro"\)\},(\d+)\)/.exec(layout)?.[1])).toBeGreaterThan(MAX_MS);
+  });
+
+  it("is part of the page's own markup, so a page rebuilt during start-up cannot lose it", () => {
+    const layout = readFileSync(join("src", "app", "layout.tsx"), "utf8");
+    expect(layout).toMatch(/<div id="fen1-cover" className="intro"[^>]*>\s*<iframe[^>]*src="\/brand\/fen1-splash\.html"/);
+    expect(layout).not.toMatch(/createElement\("(div|iframe)"\)/); // not built by a script
+    expect(readFileSync(join("src", "app", "motion.css"), "utf8")).toMatch(/html\[data-intro\] \.intro \{ display: block; \}/);
+    expect(layout).toContain("/brand/fen1-splash.html");
+    expect(layout).toContain("fen1-splash-end");
+    expect(readFileSync(join("public", "brand", "fen1-splash.html"), "utf8")).toContain('postMessage("fen1-splash-end"');
+    // a reload or rebuild part-way carries the splash on from where it was, instead of playing it from the start again
+    expect(layout).toContain("fen1-splash-t0");
+    expect(readFileSync(join("public", "brand", "fen1-splash.html"), "utf8")).toMatch(/fen1-splash-t0[^;]*;[^;]*currentTime=/);
+  });
+
+  it("is real vector drawings with no embedded pictures, moved by the graphics card only", () => {
+    const html = readFileSync(join("public", "brand", "fen1-splash.html"), "utf8");
+    expect(html).not.toMatch(/<image|<img|base64/);
+    expect(html).toContain("@keyframes");
+    // only transform and opacity are animated, so nothing is repainted on every frame
+    expect(html.length).toBeLessThan(300 * 1024);
+    expect(html).toMatch(/\.beam\{[^}]*position:fixed/);
+    for (const f of html.match(/@keyframes[^{]+\{.*?\}\}/g) ?? []) expect(f).toMatch(/transform|opacity/);
   });
 
   it("only arms on a first visit: the layout script checks the session flag", () => {
@@ -229,5 +278,21 @@ describe("motion stylesheet", () => {
   it("animates transform, opacity and clip-path only: no width, height, top or left in a transition or keyframe", () => {
     const animated = [...css.matchAll(/@keyframes [\w-]+ \{(?:[^{}]|\{[^{}]*\})*\}/g)].map((m) => m[0]).join("\n");
     expect(animated).not.toMatch(/\b(width|height|top|left|right|bottom|margin|padding)\s*:/);
+  });
+});
+
+describe("the splash survives a page that is changed while it starts up", () => {
+  it("sends the BAU banner as its poster picture, with no video element for a browser tool to add controls to", async () => {
+    const { renderToString } = await import("react-dom/server");
+    const { default: BauBanner } = await import("@/components/BauBanner");
+    const html = renderToString(<BauBanner />);
+    expect(html).not.toContain("<video");
+    expect(html).toContain("bau-2027-official-poster-1080.jpg");
+  });
+
+  it("puts the page inside a boundary, so a mismatch is repaired there and never touches the splash above it", () => {
+    const layout = readFileSync(join("src", "app", "layout.tsx"), "utf8");
+    expect(layout).toMatch(/<Suspense>\{children\}<\/Suspense>/);
+    expect(layout.indexOf('id="fen1-cover"')).toBeLessThan(layout.indexOf("<Suspense>"));
   });
 });

@@ -129,7 +129,7 @@ tests/            Vitest + Testing Library
   module icons are coloured by their module group, with a legend; Careers is ice blue with violet; the footer is ice blue. Gradients are used only for the hero headline accent, primary
   buttons, the window-frame outline and the workflow line: never as glows, orbs or glass, and not on every
   section. `tests/theme.test.ts` enforces the palette, no dark backgrounds and no radial or conic gradients.
-- The logo is `public/brand/fen1-logo-2.png` (the supplied artwork with a transparent background; `fen1-mark.png` is the window mark
+- The logo is `public/brand/fen1-logo-black.png` (the supplied artwork with a transparent background; `fen1-mark.png` is the window mark
   alone, and `src/app/icon.png` is the browser tab icon). It is used in the header, the footer, the admin header and the opening
   splash. To change it, replace those files and keep the same names.
 - Clicking a link scrolls so a part's first line lands just under the header: each section's stop point is worked out from its own top

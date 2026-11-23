@@ -83,7 +83,7 @@ export default function Footer() {
           {/* Brand Col */}
           <div className="col-span-2 md:col-span-4 space-y-4">
             <Link href="/" aria-label="FEN1, home" onClick={toTopIfHere("/", pathname)} className="inline-flex">
-              <Image src="/brand/fen1-logo-2.png" alt="FEN1" width={1996} height={803} sizes="140px" className="h-10 w-auto" />
+              <Image src="/brand/fen1-logo-black.png" alt="FEN1" width={468} height={557} sizes="64px" className="h-14 w-auto" />
             </Link>
             <p className="text-sm text-[#55637A] max-w-sm leading-relaxed">
               A purpose-built ERP solution for the fenestration industry.
