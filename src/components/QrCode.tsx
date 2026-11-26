@@ -25,8 +25,8 @@ export default function QrCode({ path, label }: { path: string; label: string })
     <div>
       <div className="qr-box">
       <svg viewBox={`-2 -2 ${n + 4} ${n + 4}`} role="img" aria-label={label} shapeRendering="crispEdges">
-        <rect x="-2" y="-2" width={n + 4} height={n + 4} fill="#fff" />
-        <path d={cells.join("")} fill="#1E2B45" />
+        <rect x="-2" y="-2" width={n + 4} height={n + 4} style={{ fill: "var(--qr-light)" }} />
+        <path d={cells.join("")} style={{ fill: "var(--qr-dark)" }} />
       </svg>
       </div>
     </div>

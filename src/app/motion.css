@@ -48,17 +48,17 @@ a:hover > svg:last-child, button:hover > svg:last-child { transform: translateX(
 /* ---------- Header: fades in on a fresh load; its background and shadow ease as the page scrolls ---------- */
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 header[class*="fixed"] { animation: fade-in 0.6s var(--ease) backwards; transition: box-shadow 0.3s var(--ease), background-color 0.3s var(--ease); }
-header[data-scrolled="true"] { box-shadow: 0 1px 0 var(--line), 0 14px 24px -22px rgba(30, 43, 69, 0.35); }
+header[data-scrolled="true"] { box-shadow: 0 1px 0 var(--line), 0 14px 24px -22px color-mix(in srgb, var(--ink) 35%, transparent); }
 
 /* While the opening splash is up, everything behind it waits, so the hero sequence starts the moment the splash leaves */
 html[data-intro] header, html[data-intro] main * { animation-play-state: paused; }
 
 /* ---------- Opening splash (components/studio/HomeIntro) ---------- */
-.intro { display: none; position: fixed; inset: 0; z-index: 150; background: #000; transition: opacity 0.3s var(--ease); }
+.intro { display: none; position: fixed; inset: 0; z-index: 150; background: var(--bg); transition: opacity 0.3s var(--ease); }
 html[data-intro] .intro { display: block; }
 /* the page behind the splash is not painted at all while it plays, so the graphics card spends everything on the splash; it is released with data-intro */
 html[data-intro] body > :not(.intro) { visibility: hidden; }
-.intro-frame { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+.intro-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
 .intro.is-out { opacity: 0; pointer-events: none; }
 
 /* ---------- Hero sequence: nav, eyebrow, heading lines, paragraph, buttons, image, annotations ---------- */
@@ -85,14 +85,14 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 .wf3-markers { position: absolute; top: calc(50svh - 4.4rem); left: 0; right: 0; pointer-events: none; }
 .wf3-markers span { display: block; height: var(--step, 24svh); }
 .wf-head { display: grid; gap: 0.5rem; max-width: 40rem; }
-.wf3-heading { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); }
-.wf-lede { margin: 0; font-size: 1rem; color: var(--muted); }
-.wf-sub { margin: 0; font-size: 0.8125rem; letter-spacing: 0.01em; color: var(--muted); }
-.wf-title { margin: 0.25rem 0 0; font-size: clamp(1.6rem, 2.9vw, 2.4rem); letter-spacing: -0.01em; color: var(--ink); }
-.wf3-title { font-family: var(--font-display); font-weight: 500; }
-.wf-desc { margin: 0.5rem 0 0; max-width: 36rem; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+.wf3-heading { margin: 0; font-family: var(--font-display); font-weight: var(--heading-weight); font-size: var(--fs-h2); line-height: 1.12; letter-spacing: var(--heading-tracking); color: var(--ink); }
+.wf-lede { margin: 0; font-size: var(--fs-body); color: var(--muted); }
+.wf-sub { margin: 0; font-size: var(--fs-small); letter-spacing: 0.01em; color: var(--muted); }
+.wf-title { margin: 0.25rem 0 0; font-size: var(--fs-h2); letter-spacing: var(--heading-tracking); color: var(--ink); }
+.wf3-title { font-family: var(--font-display); font-weight: var(--heading-weight); }
+.wf-desc { margin: 0.5rem 0 0; max-width: 36rem; font-size: var(--fs-body); line-height: 1.6; color: var(--muted); }
 .wf2-phases { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); }
-.wf2-phases span { position: relative; padding: 0.75rem 0 0.5rem 0.25rem; font-family: var(--font-display); font-size: clamp(1rem, 1.5vw, 1.3rem); font-weight: 500; letter-spacing: -0.005em; text-transform: none; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.4s var(--ease); }
+.wf2-phases span { position: relative; padding: 0.75rem 0 0.5rem 0.25rem; font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); text-transform: none; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.4s var(--ease); }
 .wf2-phases span::before, .wf2-phases span::after { content: ""; position: absolute; left: 0.25rem; right: 0.25rem; top: 0; height: 0.5rem; }
 /* each phase is a dimension line: a hairline with a tick at each end; the line fills in the brand blue as the stages go by */
 .wf2-phases span::before { border-inline: 1px solid var(--line-strong); background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat; transition: border-color 0.4s var(--ease); }
@@ -109,16 +109,16 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 .wf2-nodes li { display: flex; justify-content: center; }
 .wf2-node { display: grid; place-items: center; width: clamp(2rem, 3.8vw, 2.9rem); aspect-ratio: 1; border-radius: 9999px; border: 1px solid var(--line-strong); background: var(--card); color: var(--muted); font-size: clamp(0.8rem, 1.2vw, 1rem); transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease), scale 0.3s var(--ease); }
 .wf2-node.is-done { border-color: var(--blue); color: var(--accent); }
-.wf2-node.is-active { background: var(--accent); border-color: var(--blue); color: #fff; scale: 1.12; }
+.wf2-node.is-active { background: var(--accent); border-color: var(--blue); color: var(--on-accent); scale: 1.12; }
 .wf3-panel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; padding-top: 0.5rem; animation: panel-in 0.45s var(--ease) both; }
 .wf2-meta { display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--line); }
-.wf2-meta dt { font-size: 0.75rem; letter-spacing: 0.01em; color: var(--muted); }
-.wf2-meta dd { margin: 0.25rem 0 0; font-size: 1rem; color: var(--ink); }
+.wf2-meta dt { font-size: var(--fs-small); letter-spacing: 0.01em; color: var(--muted); }
+.wf2-meta dd { margin: 0.25rem 0 0; font-size: var(--fs-body); color: var(--ink); }
 
 /* three screens in a row: the main one big in the middle, one small on each side.
    Point at one and it grows while the other two shrink and blur (only while one is pointed at, so the gaps do nothing). */
 .wf3-shots { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
-.wf3-shot { display: block; padding: 0; font: inherit; color: inherit; flex: 1 1 0; min-width: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.5rem; border: 1px solid var(--line-strong); background: #fff; box-shadow: var(--shadow-soft); cursor: zoom-in; animation: shot-in 0.6s var(--ease) both; transition: flex-grow 0.55s var(--ease), filter 0.45s var(--ease), opacity 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.wf3-shot { display: block; padding: 0; font: inherit; color: inherit; flex: 1 1 0; min-width: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.5rem; border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--shadow-soft); cursor: zoom-in; animation: shot-in 0.6s var(--ease) both; transition: flex-grow 0.55s var(--ease), filter 0.45s var(--ease), opacity 0.45s var(--ease), box-shadow 0.45s var(--ease); }
 .wf3-shot:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 40%, white); outline-offset: 3px; }
 .wf3-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .wf3-shot.s1 { order: 2; flex-grow: 3; animation-delay: 0.1s; }
@@ -145,8 +145,8 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
   .wf2-phases, .wf2-rail, .wf-lede { display: none; }
   .wf-m { display: grid; gap: 0.5rem; }
   .wf-m-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-  .wf-m-phase { font-family: var(--font-display); font-size: 1.125rem; font-weight: 500; color: var(--accent); }
-  .wf-m-count { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; line-height: 1; color: var(--ink); }
+  .wf-m-phase { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--heading-weight); color: var(--accent); }
+  .wf-m-count { font-family: var(--font-display); font-size: 1.75rem; font-weight: var(--heading-weight); line-height: 1; color: var(--ink); }
   .wf-m-count small { font-size: 1rem; font-weight: 500; color: var(--muted); }
   .wf-m-bar { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; }
   .wf-m-bar span { height: 6px; border-radius: 9999px; background: var(--line-strong); transition: background-color 0.3s var(--ease); }
@@ -226,7 +226,7 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 .bau-strip img { display: block; width: 100%; height: auto; border-radius: 0.25rem; }
 
 /* ---------- the BAU 2027 line that runs across the page without stopping ---------- */
-.bau-ticker { overflow: hidden; border-block: 1px solid var(--line-strong); background: var(--accent); color: #fff; }
+.bau-ticker { overflow: hidden; border-block: 1px solid var(--line-strong); background: var(--accent); color: var(--on-accent); }
 .bau-track { display: flex; width: max-content; animation: bau-run 36s linear infinite; }
 .bau-track ul { list-style: none; margin: 0; padding: 0; display: flex; flex: none; }
 .bau-track li { flex: none; padding: 0.875rem 0; font-size: 1rem; font-weight: 500; white-space: nowrap; }

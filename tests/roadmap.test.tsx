@@ -124,9 +124,13 @@ describe("Workflow (scroll-driven)", () => {
     expect(css()).toMatch(/@media \(max-width: 760px\) \{\s*[^@]*\.wf3-track \{ --step: 4\dsvh !important; \}/);
   });
 
-  it("never captures the scroll: no listeners, no wheel handling; the page only scrolls (once, smoothly) when an arrow is clicked", () => {
+  it("never captures the scroll: only passive reading listeners, no wheel handling; the page only scrolls (once, smoothly) when an arrow is clicked", () => {
     const src = readFileSync(join("src", "components", "Workflow.tsx"), "utf8");
-    expect(src).not.toMatch(/addEventListener|onWheel|wheel|preventDefault|scrollTo|scrollIntoView|setInterval/);
+    // the only listeners are the passive scroll / resize / pageshow checks that keep the stage right (they read the page, never change it)
+    const listeners = [...src.matchAll(/addEventListener\("(\w+)"/g)].map((m) => m[1]);
+    expect(listeners.sort()).toEqual(["pageshow", "resize", "scroll"]);
+    expect(src).toMatch(/addEventListener\("scroll", onMove, \{ passive: true \}\)/);
+    expect(src).not.toMatch(/onWheel|wheel|preventDefault|scrollTo|scrollIntoView|setInterval/);
     expect(src.match(/scrollBy/g)).toHaveLength(1);
   });
 

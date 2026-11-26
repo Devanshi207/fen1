@@ -101,6 +101,10 @@ All site copy that repeats lives in `src/data/`, so pages never hard-code lists:
 - `modules.ts`: the 17 ERP modules. They are no longer listed on the page (the Solutions section does not show them); the data and the `ModuleList` component are kept for later
 - `solutions.ts`: the industry solutions
 - `roadmap.ts`: the 13 roadmap stages on the home page, in display order
+- `homeContent.ts` also holds **Our clients** (`CLIENTS`): to add a client, put its logo in `public/clients` and add one line
+  with the logo's pixel size. Add a company only with its permission.
+- `homeContent.ts` also holds **Sarvaika** (`SARVAIKA`): the words about the AI assistant inside the ERP, shown on the home page.
+  It is a description of the software's feature; the website itself has no chat.
 
 The figures in the home "key figures" strip are computed from these files, so they cannot drift from the content.
 The dashboard in the home hero is an illustration and is labelled "Sample data".
@@ -121,17 +125,20 @@ tests/            Vitest + Testing Library
 - A colourful light theme, and only light. White and ice-blue pages (#FFFFFF, #F3F7FF), deep slate text (#1E2B45, reading text
   #55637A), blue-tinted borders, and a blue-indigo-violet brand range: #0078D4 (lines and marks), #0067C0 (text and buttons: white
   on it is 5.4:1), deep blue #005A9E, indigo #4353D8, violet #7655D9, lavender #B66CE0, with teal #00A6A6, green #27A66B and amber
-  #F2A23A. The soft backgrounds are ice blue, soft blue #DCEBFF, lavender #E9E7FF, teal #E0F5F4 and pink #F5D8EC. All tokens are at
-  the top of `globals.css`. There are no dark sections or backgrounds anywhere.
+  #F2A23A. The soft backgrounds are ice blue, soft blue #DCEBFF, lavender #E9E7FF, teal #E0F5F4 and pink #F5D8EC. The tokens are in
+  `src/config/theme.config.ts`. There are no dark sections or backgrounds anywhere.
 - Colour gives each part of the page its own identity: the hero is white into ice blue with a blue-violet headline accent and a
   gradient window-frame outline behind the photo; manufacturing (the drawing) is soft blue; the workflow is pale blue into teal;
   the platform (About) is lavender with indigo; each industry has its own colour (tab, number and frame behind its photo);
   module icons are coloured by their module group, with a legend; Careers is ice blue with violet; the footer is ice blue. Gradients are used only for the hero headline accent, primary
   buttons, the window-frame outline and the workflow line: never as glows, orbs or glass, and not on every
   section. `tests/theme.test.ts` enforces the palette, no dark backgrounds and no radial or conic gradients.
-- The logo is `public/brand/fen1-logo-black.png` (the supplied artwork with a transparent background; `fen1-mark.png` is the window mark
-  alone, and `src/app/icon.png` is the browser tab icon). It is used in the header, the footer, the admin header and the opening
-  splash. To change it, replace those files and keep the same names.
+- The logo is `public/brand/fen1-wordmark.svg` (the supplied wordmark redrawn as exact vector shapes; `src/app/icon.png` is the
+  browser tab icon). It is used in the header, the footer, the admin header and the brochure. The opening splash
+  (`public/brand/fen1-splash.html`) animates the same shapes: the underline shoots out, and the five slats slide in from alternate
+  sides. `public/brand/fen1-wordmark-animation.svg` is the same animation as one looping SVG, and
+  `brand-export/` holds 8K still pictures and 8K, 4K and 1080p videos of it. The previous logo files and splash
+  (`fen1-splash-previous.html`) are kept.
 - Clicking a link scrolls so a part's first line lands just under the header: each section's stop point is worked out from its own top
   padding (`--pad` in `sections.css`), so changing a section's padding does not bring back a big gap.
 - Design rules (from an Unslop design review, kept in `tests/theme.test.ts` so they do not drift): one accent, the brand blue, and no
@@ -139,12 +146,27 @@ tests/            Vitest + Testing Library
   labels are sentence case, weights are 400 and 500, font sizes come from one scale of eight steps, and spacing sits on 4px steps
   (0.25rem). The one signature detail is the dimension line, a hairline with an end tick at each end: it draws the Workflow phases
   and nothing else (there is no rule above the section labels). Colour is left for the window drawing and the ERP screens.
-- Type: IBM Plex Sans for headings, Inter for text, the same Inter for the small uppercase labels (`font-mono` / `.tech`, which no longer use a monospace font), all
-  through `next/font`. Weights are set in one block at the top of `globals.css`.
+- **The look is set in two files.** `src/config/fonts.ts` holds everything about type: the typefaces (the FEN1 typeface, IBM Plex Sans and
+  Inter, all served from the project's own files), which typeface each role uses (headings, body, labels), which role each part uses (the
+  menu, the buttons, the step numbers, the question options), the four type sizes, the weights, the letter spacing and the base size.
+  `src/config/theme.config.ts` holds the colours (the `themes` block; `activeTheme` picks one), corner radius, shadows and a free `customCss`
+  box. `src/config/theme.ts` turns both into CSS variables written at the top of every page (in `layout.tsx`), and the CSS and class names
+  (`text-ink`, `bg-page`, `var(--fs-body)` ...) only read them, so a change in either file reaches every page, the admin area and the emails.
+  To add a theme, copy the `light` block and set `activeTheme`; to add a typeface, add it to `fonts.ts`. No hex colour is written anywhere
+  else in the code (`tests/theme.test.ts` checks this).
+- The Home page sections (hero buttons, Sarvaika, machines and systems, the BAU meeting and our clients) read their words from `src/data/homeContent.ts`, and the Contact page's FAQ from `src/data/faqContent.ts`; the modules, industries and stages come from `data/modules.ts`,
+  `data/solutions.ts` and `data/roadmap.ts`. `NAMED_INTEGRATIONS` stays empty until there are machine, CAD or accounting names you can stand behind; nothing is shown for an empty list. The product screen in the hero is the first Estimation screen of
+  `data/stageScreens.ts`: replacing those demo images with real screenshots replaces the hero's too.
+- Search and sharing: set `NEXT_PUBLIC_SITE_URL` (for example `https://www.example.com`) where the site runs, so the canonical links, the
+  social preview tags, `sitemap.xml` and the structured data use the real address (`src/lib/site.ts`). The preview picture is
+  `public/brand/og-image.png`. The brochure is `public/downloads/FEN1-brochure.pdf`, printed from `brochure/FEN1-brochure.html` with Chrome
+  (`chrome --headless --no-pdf-header-footer --print-to-pdf=public/downloads/FEN1-brochure.pdf brochure/FEN1-brochure.html`).
 - Technical-drawing details: `.tech-grid` (hairline blueprint grid), plus the engineering-line animation of the opening FEN1 mark.
-- Navigation is one full-screen menu on small screens (links in the header from 1024px): a MENU / CLOSE button wipes a
-  light panel down from the top, then the five pages slide in one after another (`Navbar.tsx`, CSS only). It locks page
-  scroll and closes on Escape or a route change.
+- Navigation: header links from 1024px. On tablets (768 to 1023px) a Menu button wipes a full-screen panel down from the
+  top (`Navbar.tsx`). On phones (under 768px) a round icon button in the bottom right corner slides up a sheet with a
+  tile for each page and Book a slot (`MobileSheet.tsx`, styles at the end of `globals.css`); it closes from its handle (a tap or
+  a pull down) or the dimmed page. Both lock page scroll and close on Escape
+  or when the page changes.
 - Responsive: phones, tablets and desktops share one layout system. From 1700px the root font size steps up (everything is rem-based), so 1080p,
   1440p and 4K screens scale instead of showing a small column. `viewport-fit=cover` plus safe-area padding keeps
   content clear of iPhone notches, and touch devices get 44px hit areas.

@@ -1,20 +1,22 @@
 import { CLOSING, PROBLEMS, PRINCIPLES } from "@/data/aboutContent";
 import SectionHead from "./SectionHead";
+import SectionPhoto from "./SectionPhoto";
 
 /** Home, below the window drawing: what goes wrong without one system, set against the FEN1 way, one row for each. */
 export default function HomeCompare() {
   return (
     <div id="compare" className="page-sec">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 sec-split">
         <SectionHead title="From scattered tools to one system" />
+        <SectionPhoto compact src="/photos/section.webp" alt="Technical drawings of window sections spread on a table with aluminium profile samples, glass and hardware." />
         <div className="compare">
           <table className="compare-table">
             <caption className="sr-only">Working without an integrated system, compared with the FEN1 way</caption>
             <thead>
               <tr>
                 <th scope="col">Area</th>
-                <th scope="col">Without an Integrated System</th>
-                <th scope="col">The FEN1 Way</th>
+                <th scope="col">Without an integrated system</th>
+                <th scope="col">The FEN1 way</th>
               </tr>
             </thead>
             <tbody>
@@ -24,8 +26,8 @@ export default function HomeCompare() {
                     <span className="tech about-n">{p.n}</span>
                     {p.name}
                   </th>
-                  <td data-label="Without an Integrated System">{p.issue}</td>
-                  <td data-label="The FEN1 Way">
+                  <td data-label="Without an integrated system">{p.issue}</td>
+                  <td data-label="The FEN1 way">
                     <strong>{PRINCIPLES[i].title}</strong>
                     <span>{PRINCIPLES[i].text}</span>
                   </td>

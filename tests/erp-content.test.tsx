@@ -13,6 +13,8 @@ import { INDUSTRY_SOLUTIONS } from "@/data/solutions";
 import { TRACKS } from "@/data/trainingContent";
 import { CLOSING, PRINCIPLES, PROBLEMS } from "@/data/aboutContent";
 import { ROADMAP_STAGES } from "@/data/roadmap";
+import { BAU, INTEGRATIONS, SARVAIKA } from "@/data/homeContent";
+import { FAQ } from "@/data/faqContent";
 
 const sentences = (text: string) => text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
 const words = (text: string) => text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
@@ -40,6 +42,12 @@ function everyText(): [string, string][] {
     ...PROBLEMS.map((p): [string, string] => [`home problem: ${p.name}`, p.issue]),
     ...PRINCIPLES.map((p): [string, string] => [`home answer: ${p.title}`, p.text]),
     ["home closing", CLOSING.text],
+    ...INTEGRATIONS.items.map((i): [string, string] => [`home machines: ${i.name}`, i.text]),
+    ["home machines ask", INTEGRATIONS.askLine],
+    ["home bau", BAU.text],
+    ["home assistant", SARVAIKA.lede],
+    ...SARVAIKA.steps.map((s): [string, string] => [`home assistant: ${s.name}`, s.text]),
+    ...FAQ.map((f): [string, string] => [`contact question: ${f.q}`, f.a]),
     ...ROADMAP_STAGES.flatMap((s): [string, string][] => [[`workflow ${s.step} desc`, s.desc], [`workflow ${s.step} record`, s.record]]),
   ];
 }

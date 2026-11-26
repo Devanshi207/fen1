@@ -10,12 +10,13 @@ describe("how to reach the team", () => {
     expect(screen.getByRole("link", { name: "info@kyozon.in" })).toHaveAttribute("href", "mailto:info@kyozon.in");
   });
 
-  it("keeps Contact us, Request a demo and Book a meeting together under Contact us in the footer, with About us holding the company links", () => {
+  it("keeps Contact us, the phone and the email under Contact us in the footer (no demo or meeting links), with About us holding the company links", () => {
     render(<Footer />);
     const col = (title: string) => screen.getByText(title, { selector: "span" }).parentElement as HTMLElement;
     const contact = col("Contact us");
-    for (const name of ["Contact us", "Request a demo", "Book a meeting", "+91 93276 68052", "info@kyozon.in"]) expect(Array.from(contact.querySelectorAll("a")).map((a) => a.textContent)).toContain(name);
-    for (const name of ["Request a demo", "Book a meeting"]) expect(Array.from(contact.querySelectorAll("a")).map((a) => a.textContent)).toContain(name);
+    for (const name of ["Contact us", "+91 93276 68052", "info@kyozon.in"]) expect(Array.from(contact.querySelectorAll("a")).map((a) => a.textContent)).toContain(name);
+    expect(contact.textContent).not.toMatch(/Request a demo|Book a meeting/);
+    expect(screen.queryByText("Platform philosophy")).toBeNull();
     const about = col("About us");
     expect(Array.from(about.querySelectorAll("a")).map((a) => a.textContent)).toEqual(["About FEN1"]);
     expect(screen.queryByText("Company")).toBeNull();

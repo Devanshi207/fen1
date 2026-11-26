@@ -12,25 +12,38 @@ function sources(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-const FILES = sources("src").map((path) => ({ path, text: readFileSync(path, "utf8") }));
+const ALL_FILES = sources("src").map((path) => ({ path, text: readFileSync(path, "utf8") }));
+/** src/config/theme.config.ts is the one place colours are written (and meant to be edited), so the checks on the rest of the code skip it. */
+const FILES = ALL_FILES.filter(({ path }) => !/src[\/]config[\/]theme\.config\.ts$/.test(path));
+const CONFIG = readFileSync(join("src", "config", "theme.config.ts"), "utf8");
 
-/** The light palette: whites and the cool near-white, deep slate text, the brand blue and its darker step, and the two status colours. */
+/** The light palette: whites and light greys, near-black text, black as the one accent, and the status colours. */
 const ALLOWED = new Set(
   [
-    "FFFFFF", "F5F7FA", "DCEBFF", // page, cool near-white, soft blue for selection
-    "1E2B45", "55637A", "6F7C93", "7C8AA5", // text and quiet marks
-    "DCE6F5", "C7D4EC", // blue-tinted borders still used by a few components
-    "0078D4", "0067C0", "005A9E", "0878D1", // the brand blue and its steps
+    "FFFFFF", "F6F6F6", "F4F4F4", "ECECEC", "E4E4E4", // page, light greys, the soft tint and border
+    "111111", "555555", "6F6F6F", // text
+    "000000", "333333", // the black accent and its hover step (and alpha masks)
     "27A66B", "1E7F52", // green (and its readable text tone)
     "F2A23A", "9A6511", // amber (and its readable text tone)
     "A85E55", "FBEAE8", "E8B9B4", // error
-    "000000", // alpha masks only
-    "F3F7FF", // the ice tint a few components still reference
   ].map((h) => h.toUpperCase())
 );
 
 describe("light theme with one accent", () => {
-  it("only uses colours from the palette (no leftover copper, beige or grey)", () => {
+  it("keeps every colour in the one config file: no hex colour is written anywhere else", () => {
+    const found: string[] = [];
+    for (const { path, text } of FILES) {
+      if (/\.(tsx?|css)$/.test(path) && !/src[\/]config[\/]/.test(path)) {
+        for (const m of text.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})/g)) {
+          // #000 is allowed for masks only
+          if (m[0] !== "#000") found.push(`${path}: ${m[0]}`);
+        }
+      }
+    }
+    expect(found).toEqual([]);
+  });
+
+  it("only uses colours from the palette (no leftover blue, copper or beige)", () => {
     const stray: string[] = [];
     for (const { path, text } of FILES) {
       for (const m of text.matchAll(/#([0-9A-Fa-f]{6})\b/g)) {
@@ -40,10 +53,13 @@ describe("light theme with one accent", () => {
     expect(stray).toEqual([]);
   });
 
-  it("defines the brand blue, the status colours and the two light surfaces as tokens", () => {
-    const css = readFileSync(join("src", "app", "globals.css"), "utf8").toLowerCase();
-    for (const hex of ["#0078d4", "#005a9e", "#0067c0", "#27a66b", "#f2a23a", "#f5f7fa", "#dcebff"]) {
-      expect(css).toContain(hex);
+  it("uses black as the accent, with no blue left in the theme config", () => {
+    const css = CONFIG.toLowerCase();
+    expect(css).toMatch(/accent: "#000000"/);
+    for (const hex of ["#27a66b", "#f2a23a", "#f6f6f6", "#ececec"]) expect(css).toContain(hex);
+    for (const [, h] of css.matchAll(/#([0-9a-f]{6})\b/g)) {
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+      expect(b - Math.max(r, g), `#${h} is blue`).toBeLessThanOrEqual(0);
     }
   });
 
@@ -90,12 +106,25 @@ describe("light theme with one accent", () => {
     expect(found).toEqual([]);
   });
 
-  it("keeps the approved fonts", () => {
+  it("keeps the approved fonts, all served from the project's own files", () => {
+    const fonts = readFileSync(join("src", "config", "fonts.ts"), "utf8");
+    // the FEN1 typeface, plus the two earlier families, so a build never has to download a font
+    expect(fonts).toMatch(/FEN1-Display\.woff2/);
+    expect(fonts).toMatch(/ibm-plex-sans-latin-400-normal/);
+    expect(fonts).toMatch(/inter-latin-wght-normal/);
+    for (const { path, text } of ALL_FILES) {
+      expect(text, path).not.toMatch(/next\/font\/google/);
+      expect(text, path).not.toMatch(/IBM_Plex_Mono/); // no typewriter font: labels use the label font
+    }
+  });
+
+  it("is driven by the config: the layout writes the theme, and the config names its fonts and an active theme", () => {
     const layout = readFileSync(join("src", "app", "layout.tsx"), "utf8");
-    // served from the project's own font packages, so a build never has to download them
-    expect(layout).toMatch(/ibm-plex-sans-latin-400-normal/);
-    expect(layout).toMatch(/inter-latin-wght-normal/);
-    expect(layout).not.toMatch(/next\/font\/google/);
-    expect(layout).not.toMatch(/IBM_Plex_Mono/); // no typewriter font: labels use Inter
+    expect(layout).toMatch(/themeCss\(\)/);
+    expect(layout).toMatch(/fontVariables/);
+    expect(CONFIG).toMatch(/activeTheme:\s*"light"/);
+    const fonts = readFileSync(join("src", "config", "fonts.ts"), "utf8");
+    expect(fonts).toMatch(/headings:\s*"bookAntiqua"/);
+    expect(CONFIG).not.toMatch(/fonts:\s*\{|headingWeight|FontId/); // fonts are not set in the theme file: they are all in fonts.ts
   });
 });

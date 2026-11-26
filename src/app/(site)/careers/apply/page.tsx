@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="w-full bg-white text-[#1E2B45] font-sans">
+    <div className="w-full bg-page text-ink font-sans">
       <ApplySection />
     </div>
   );

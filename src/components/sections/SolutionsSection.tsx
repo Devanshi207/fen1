@@ -8,6 +8,7 @@ import { prefersReducedMotion } from "@/lib/inview";
 import { SOLUTIONS_INCLUDED, SOLUTION_MODULES } from "@/data/erpContent";
 import { sentenceCase } from "@/lib/text";
 import ModuleNotes from "./ModuleNotes";
+import SolutionArt, { hasArt } from "./SolutionArt";
 import SectionHead from "./SectionHead";
 
 /**
@@ -16,6 +17,15 @@ import SectionHead from "./SectionHead";
  * A link to #glass-railing, #windows-doors and so on scrolls here and opens that industry.
  */
 /** The one accent, used for the tab, its number and the kicker of whichever industry is open. */
+/** The small drawing beside an industry's title (made for this page, see SolutionArt). */
+function Thumb({ id }: { id: string }) {
+  return (
+    <figure className="sol-thumb">
+      <SolutionArt id={id} />
+    </figure>
+  );
+}
+
 const TONE = { fill: "var(--blue)", text: "var(--accent)" };
 const TONE_STYLE = { ["--tone-fill" as string]: TONE.fill, ["--tone-text" as string]: TONE.text };
 
@@ -112,14 +122,17 @@ export default function SolutionsSection() {
           <div className="sol-body" ref={body} style={TONE_STYLE}>
             <div id="sol-panel" role="tabpanel" aria-labelledby={`sol-tab-${s.id}`} key={s.id} className="sol-panel">
               <div className="sol-head">
-                <div>
-                  <p className="tech sol-kicker">
-                    {s.number} &nbsp;{s.subtitle}
-                  </p>
-                  <h3 className="sol-title">
-                    {s.title}
-                    {s.parts && <small className="sol-parts">({s.parts})</small>}
-                  </h3>
+                <div className="sol-titlerow">
+                  {hasArt(s.id) && <Thumb id={s.id} />}
+                  <div>
+                    <p className="tech sol-kicker">
+                      {s.number} &nbsp;{s.subtitle}
+                    </p>
+                    <h3 className="sol-title">
+                      {s.title}
+                      {s.parts && <small className="sol-parts">({s.parts})</small>}
+                    </h3>
+                  </div>
                 </div>
                 <div className="sol-cols">
                   <div>

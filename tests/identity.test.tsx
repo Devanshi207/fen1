@@ -14,14 +14,14 @@ describe("hero", () => {
   it("carries the brief's headline and supporting text, in sentence case", () => {
     render(<Page />);
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1).toHaveAccessibleName("Engineering the business behind every window");
-    expect(screen.getByText("FEN1 is a purpose-built ERP solution designed specifically for the window, door and façade industry.")).toBeInTheDocument();
+    expect(h1).toHaveAccessibleName("Every window, door and façade project in one connected record");
+    expect(screen.getByText("FEN1 is ERP software for fabricators. Estimate, buy, build, dispatch and install, with every step kept in one record.")).toBeInTheDocument();
   });
 
   it("sets the second line of the headline in the solid brand blue, with no period and no gradient text", () => {
     render(<Page />);
     const accent = document.querySelector("h1 .kinetic-accent");
-    expect(accent?.textContent).toBe("behind every window");
+    expect(accent?.textContent).toBe("in one connected record");
     const rule = /\.kinetic-accent \.kinetic-inner \{[^}]*\}/.exec(css("motion.css"))![0];
     expect(rule).toMatch(/color: var\(--accent\)/);
     expect(rule).not.toMatch(/gradient|background-clip|transparent/);
@@ -43,6 +43,7 @@ describe("hero", () => {
     const links = [...hero.querySelectorAll("a")];
     expect(links).toHaveLength(2);
     expect(within(hero).getByRole("link", { name: "Book a slot" })).toHaveAttribute("href", "/book");
+    expect(within(hero).queryByRole("link", { name: "Explore the workflow" })).toBeNull();
     const banner = links.find((l) => l.getAttribute("target") === "_blank")!;
     expect(banner).toHaveAttribute("href", "https://exhibitors.bau-muenchen.com/company/1559458");
     expect(banner.getAttribute("rel")).toContain("noopener");
@@ -58,7 +59,7 @@ describe("hero", () => {
   });
 
   it("has a plain white background, and the hero has no photo", () => {
-    expect(/\.hero-bg \{[^}]*\}/.exec(css("sections.css"))![0]).toBe(".hero-bg { background: #ffffff; }");
+    expect(/\.hero-bg \{[^}]*\}/.exec(css("sections.css"))![0]).toBe(".hero-bg { background: var(--bg); }");
     expect(css("motion.css")).not.toMatch(/\.hero-media::before/);
   });
 });
@@ -73,16 +74,16 @@ describe("KineticHeading accent", () => {
 });
 
 describe("section identities", () => {
-  it("keeps every part of the page in one neutral rhythm: white and a cool near-white in turn, with hairlines, and no tinted gradient", () => {
+  it("keeps every part of the page in one neutral rhythm: white and a light grey in turn, with hairlines, and no tinted gradient", () => {
     render(<Page />);
     expect(document.getElementById("compare")).toBeTruthy();
     expect(document.getElementById("drawing")).toBeNull(); // no window drawing
     expect(document.getElementById("roadmap")).toBeNull(); // the Workflow is on the Solutions page
     const sections = css("sections.css");
     expect(sections).toMatch(/#solutions, #training, #contact \{ background: var\(--surface\); \}/);
-    expect(sections).toMatch(/#roadmap, #about, #careers \{ background: #ffffff; \}/);
+    expect(sections).toMatch(/#roadmap, #about, #careers \{ background: var\(--bg\); \}/);
     expect(sections).not.toMatch(/linear-gradient|soft-lavender|soft-teal|soft-pink/);
-    expect(css("globals.css")).toMatch(/--surface: #f5f7fa/);
+    expect(readFileSync(join("src", "config", "theme.config.ts"), "utf8")).toMatch(/surface: "#f6f6f6"/);
   });
 
   it("does not make any section a gradient", () => {
@@ -92,7 +93,7 @@ describe("section identities", () => {
 
   it("colours the workflow and the primary buttons in the one solid brand blue", () => {
     expect(/^\.wf2-fill \{[^}]*\}/m.exec(css("motion.css"))![0]).toMatch(/background: var\(--accent\)/);
-    const button = /\[class~="bg-\[#0067C0\]"\] \{[^}]*\}/.exec(css("globals.css"))![0];
+    const button = /^\.bg-accent \{[^}]*\}/m.exec(css("globals.css"))![0];
     expect(button).toMatch(/background-color: var\(--accent\)/);
     expect(button).not.toMatch(/gradient/);
   });

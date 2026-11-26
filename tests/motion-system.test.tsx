@@ -228,9 +228,12 @@ describe("HomeIntro (opening splash)", () => {
     expect(layout).toContain("/brand/fen1-splash.html");
     expect(layout).toContain("fen1-splash-end");
     expect(readFileSync(join("public", "brand", "fen1-splash.html"), "utf8")).toContain('postMessage("fen1-splash-end"');
-    // a reload or rebuild part-way carries the splash on from where it was, instead of playing it from the start again
-    expect(layout).toContain("fen1-splash-t0");
-    expect(readFileSync(join("public", "brand", "fen1-splash.html"), "utf8")).toMatch(/fen1-splash-t0[^;]*;[^;]*currentTime=/);
+    // the drawing notes when it really began: only a reload or rebuild part-way jumps ahead, a first play starts at the beginning
+    const art = readFileSync(join("public", "brand", "fen1-splash.html"), "utf8");
+    expect(art).toContain('"fen1-splash-t0"');
+    expect(art).toMatch(/currentTime=e\}\)\}else\{s\.setItem\(k/);
+    expect(layout).not.toMatch(/setItem\("fen1-splash-t0"/);
+    expect(art).toMatch(/html:not\(\.go\) \*\{animation-play-state:paused/);
   });
 
   it("is real vector drawings with no embedded pictures, moved by the graphics card only", () => {
@@ -239,7 +242,8 @@ describe("HomeIntro (opening splash)", () => {
     expect(html).toContain("@keyframes");
     // only transform and opacity are animated, so nothing is repainted on every frame
     expect(html.length).toBeLessThan(300 * 1024);
-    expect(html).toMatch(/\.beam\{[^}]*position:fixed/);
+    // no masks or clipping around moving parts: that is what made it stutter
+    expect(html).not.toMatch(/mask:|clip-path/);
     for (const f of html.match(/@keyframes[^{]+\{.*?\}\}/g) ?? []) expect(f).toMatch(/transform|opacity/);
   });
 

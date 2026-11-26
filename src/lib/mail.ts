@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { CONTACT } from "@/data/contact";
+import { themeConfig } from "@/config/theme.config";
 
 /**
  * Email, sent over SMTP with the details of any mailbox (Zoho, Google Workspace, the hosting company's mail, ...). Set these where
@@ -69,8 +70,8 @@ export interface Booking {
   companySize?: string;
 }
 
-const page = (inner: string) => `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1e2b45;max-width:560px">${inner}</div>`;
-const row = (label: string, value: string) => (value ? `<tr><td style="padding:4px 16px 4px 0;color:#55637a">${esc(label)}</td><td style="padding:4px 0">${esc(value)}</td></tr>` : "");
+const page = (inner: string) => `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:${themeConfig.email.text};max-width:560px">${inner}</div>`;
+const row = (label: string, value: string) => (value ? `<tr><td style="padding:4px 16px 4px 0;color:${themeConfig.email.muted}">${esc(label)}</td><td style="padding:4px 0">${esc(value)}</td></tr>` : "");
 
 /** The team's copy: who booked which slot, with their details. Replying goes to the visitor. */
 export function adminBookingMail(b: Booking, to: string): Mail {
@@ -84,7 +85,7 @@ export function adminBookingMail(b: Booking, to: string): Mail {
 export function userBookingMail(b: Booking, replyTo: string): Mail {
   const name = oneLine(b.name).split(" ")[0] || "there";
   const text = [`Hello ${name},`, "", "Your FEN1 demo slot is booked.", "", `When: ${b.when}`, "", `If you need to change it, reply to this email or write to ${CONTACT.email}, or call ${CONTACT.phone}.`, "", "FEN1 by Kyozon"].join("\n");
-  const html = page(`<p>Hello ${esc(name)},</p><p>Your FEN1 demo slot is booked.</p><table>${row("When", b.when)}</table><p>If you need to change it, reply to this email or write to <a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>, or call ${esc(CONTACT.phone)}.</p><p style="color:#55637a">FEN1 by Kyozon</p>`);
+  const html = page(`<p>Hello ${esc(name)},</p><p>Your FEN1 demo slot is booked.</p><table>${row("When", b.when)}</table><p>If you need to change it, reply to this email or write to <a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>, or call ${esc(CONTACT.phone)}.</p><p style="color:${themeConfig.email.muted}">FEN1 by Kyozon</p>`);
   return { to: b.email, subject: `Your FEN1 demo is booked: ${b.when}`, text, html, replyTo };
 }
 

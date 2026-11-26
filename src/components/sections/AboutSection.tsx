@@ -1,15 +1,17 @@
 import { ABOUT_INSIDE, ABOUT_INTRO, DIRECTOR, WHY_CLOSING, WHY_FEN1 } from "@/data/erpContent";
 import ModuleNotes from "./ModuleNotes";
 import SectionHead from "./SectionHead";
+import SectionPhoto from "./SectionPhoto";
 
 /** About: the director's profile, the foundations underneath the modules, then why teams choose FEN1. */
 export default function AboutSection() {
   return (
     <section id="about" data-section="about" className="page-sec sec-lavender">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 sec-split">
         <SectionHead title="Built for Fenestration, Designed for Better Business." more={ABOUT_INTRO}>
           FEN1 is a purpose-built ERP solution designed specifically for the window, door and façade industry.
         </SectionHead>
+        <SectionPhoto src="/photos/section1.webp" alt="Corner samples of aluminium windows and doors on a table with drawings, hardware and a notebook." />
 
         <div className="about-director">
           <p className="sol-label tech">{DIRECTOR.eyebrow}</p>

@@ -2,17 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { ROADMAP_STAGES } from "@/data/roadmap";
+import { PHASES, ROADMAP_STAGES } from "@/data/roadmap";
 import { STAGE_SCREENS } from "@/data/stageScreens";
 import StageDialog from "@/components/StageDialog";
 
-/** The four phases the 13 stages fall into: first and last stage of each (0-based, inclusive). */
-export const PHASES = [
-  { label: "Secure", from: 0, to: 3 },
-  { label: "Define", from: 4, to: 5 },
-  { label: "Execute", from: 6, to: 10 },
-  { label: "Deliver", from: 11, to: 12 },
-];
+export { PHASES };
 
 /** How much scrolling each stage takes, as a share of the screen height. */
 export const STEP_SVH = 24;
@@ -89,8 +83,10 @@ export default function Workflow() {
     let want = 0;
     let shown = 0;
     let walker: ReturnType<typeof setTimeout> | null = null;
+    let lastStep = 0;
     const stepOnce = () => {
       walker = null;
+      lastStep = Date.now();
       if (shown === want) return;
       shown += Math.sign(want - shown);
       setActive(shown);
@@ -111,6 +107,46 @@ export default function Workflow() {
     );
     box.querySelectorAll("[data-i]").forEach((el) => io.observe(el));
 
+    // A safety net for phones. Observer callbacks and timers can arrive late or not at all while a finger is flicking and the
+    // browser's toolbar is sliding in or out, which left the panel on the wrong stage (worst when scrolling back up). So the
+    // page position itself is checked too, once a frame while it moves: it works out which marker is at the middle of the
+    // screen, and if the panel disagrees (or its stepping has stalled) it puts that right. It only reads the page; it never
+    // captures or slows the scrolling (the listeners are passive).
+    const markerEls = Array.from(box.querySelectorAll<HTMLElement>("[data-i]"));
+    const reconcile = () => {
+      raf = 0;
+      if (!track) return;
+      const t = track.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (t.bottom < 0 || t.top > vh) return; // the block is off screen: the edge observer handles that
+      const mid = vh / 2;
+      let index = markerEls.length - 1;
+      for (let i = 0; i < markerEls.length; i++) {
+        if (markerEls[i].getBoundingClientRect().bottom > mid) {
+          index = i;
+          break;
+        }
+      }
+      if (!phone) {
+        setActive(index);
+        return;
+      }
+      want = index;
+      // a stepping chain that has gone quiet for a while is restarted
+      if (walker && Date.now() - lastStep > 500) {
+        clearTimeout(walker);
+        walker = null;
+      }
+      if (!walker && shown !== want) stepOnce();
+    };
+    let raf = 0;
+    const onMove = () => {
+      if (!raf) raf = requestAnimationFrame(reconcile);
+    };
+    window.addEventListener("scroll", onMove, { passive: true });
+    window.addEventListener("resize", onMove, { passive: true });
+    window.addEventListener("pageshow", onMove);
+
     // the whole block leaving the screen (a jump, or a fast scroll that skips markers): above it is stage 1, below it is the last
     const edge = track
       ? new IntersectionObserver((entries) => {
@@ -123,6 +159,10 @@ export default function Workflow() {
     if (track) edge?.observe(track);
     return () => {
       if (walker) clearTimeout(walker);
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onMove);
+      window.removeEventListener("resize", onMove);
+      window.removeEventListener("pageshow", onMove);
       io.disconnect();
       edge?.disconnect();
     };

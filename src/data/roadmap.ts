@@ -28,3 +28,11 @@ export const ROADMAP_STAGES: RoadmapStage[] = [
   { step: "12", title: "Installation", subtitle: "Site installation", desc: "Teams fit each unit, log snags and capture photographic proof.", module: "Project management", record: "Installation log, snags and photos" },
   { step: "13", title: "Handover", subtitle: "Project handover", desc: "Completion is signed off, final billing is released and documents are archived.", module: "Project management", record: "Completion sign-off and archived documents" },
 ];
+
+/** The four phases the 13 stages fall into: first and last stage of each (0-based, inclusive). */
+export const PHASES = [
+  { label: "Secure", from: 0, to: 3 },
+  { label: "Define", from: 4, to: 5 },
+  { label: "Execute", from: 6, to: 10 },
+  { label: "Deliver", from: 11, to: 12 },
+];

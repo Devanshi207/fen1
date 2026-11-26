@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FEN1 ERP screen with demo data (shown on the PC in "What is FEN1?")</title>
+<!--
+  The ERP screen that is placed on the PC in the Home page picture. It is drawn here as a web page and saved as an image at 3200 x 2000:
+    chrome --headless=new --hide-scrollbars --window-size=1600,1000 --force-device-scale-factor=2 --screenshot=erp-screen.png file:///D:/fen1/mockups/erp-screen.html
+  EVERYTHING WITH A NUMBER, A JOB NAME OR A CLIENT NAME IS DEMO DATA, made up to show how the screen looks. The screen says so ("Demo data").
+  The module, phase and stage names are the real ones. Edit the text below and render again to change the picture.
+-->
+<style>
+@font-face { font-family: "FEN1 Display"; src: url("../src/fonts/FEN1-Display.woff2") format("woff2"); }
+:root { --bg:#F7F7F7; --card:#fff; --ink:#111111; --muted:#555555; --subtle:#909090; --line:#E7E7E7; --accent:#1A1A1A; --mark:#1A1A1A; --soft:#ECECEC; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1600px; height: 1000px; overflow: hidden; background: var(--bg); color: var(--ink); font: 15px/1.35 "Segoe UI", Arial, sans-serif; }
+h1, h2, h3 { font-family: "FEN1 Display", "Segoe UI", sans-serif; font-weight: 400; margin: 0; }
+.app { display: grid; grid-template-columns: 280px 1fr; grid-template-rows: 70px 1fr; width: 1600px; height: 1000px; }
+.top { grid-column: 1 / -1; display: flex; align-items: center; gap: 28px; padding: 0 28px; background: var(--card); border-bottom: 1px solid var(--line); }
+.top img { height: 44px; }
+.search { flex: 0 1 520px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); display: flex; align-items: center; padding: 0 14px; color: var(--subtle); }
+.top .sp { flex: 1; }
+.dot { width: 40px; height: 40px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; color: var(--accent); font-weight: 600; }
+.btn { height: 40px; padding: 0 18px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 600; }
+.btn.p { background: var(--accent); border-color: var(--accent); color: #fff; }
+.side { background: var(--card); border-right: 1px solid var(--line); padding: 22px 16px; overflow: hidden; }
+.side small { display: block; color: var(--subtle); font-size: 12.5px; margin: 0 12px 10px; }
+.side a { display: flex; align-items: center; gap: 12px; height: 41px; padding: 0 12px; border-radius: 10px; color: var(--muted); font-size: 15px; }
+.side a i { width: 18px; height: 18px; border-radius: 5px; background: var(--line); flex: none; }
+.side a.on { background: var(--soft); color: var(--accent); font-weight: 600; }
+.side a.on i { background: var(--accent); }
+.main { padding: 24px 30px 22px; display: grid; grid-template-rows: auto auto 1fr; gap: 18px; min-width: 0; position: relative; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; }
+.crumb { color: var(--subtle); font-size: 13.5px; margin-bottom: 6px; }
+h1 { font-size: 30px; letter-spacing: .01em; }
+.btns { display: flex; gap: 10px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.05); display: grid; grid-template-columns: 1fr auto; align-items: end; }
+.kpi span { color: var(--muted); font-size: 14px; }
+.kpi strong { grid-row: 2; font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; }
+.kpi em { grid-column: 1; font-style: normal; font-size: 12.5px; color: #1e7f52; }
+.spark { grid-column: 2; grid-row: 1 / span 3; display: flex; align-items: flex-end; gap: 5px; height: 54px; align-self: end; }
+.spark b { width: 9px; border-radius: 3px 3px 0 0; background: var(--soft); }
+.spark b:nth-child(odd) { background: var(--mark); opacity: .85; }
+.cols { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 350px; gap: 16px; min-height: 0; }
+.col { background: #F2F2F2; border-radius: 14px; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
+.col h3 { font-size: 17px; padding: 0 4px 2px; }
+.col h3 em { display: block; margin-top: 3px; font-style: normal; font-family: "Segoe UI"; font-size: 12.5px; color: var(--subtle); }
+.job { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.job b { display: block; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.job small { display: block; color: var(--subtle); font-size: 12.5px; margin-top: 1px; }
+.job .meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--soft); color: var(--accent); font-weight: 600; }
+.chip.g { background: #dff3e8; color: #1e7f52; }
+.chip.w { background: #fdecd0; color: #9a6511; }
+.prog { height: 6px; border-radius: 4px; background: var(--line); margin-top: 9px; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--mark); border-radius: 4px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
+.panel h3 { font-size: 17px; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.bars div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; font-size: 11.5px; color: var(--muted); }
+.bars b { width: 100%; border-radius: 6px 6px 0 0; background: var(--soft); }
+.bars b.d { background: var(--mark); }
+.days { display: flex; gap: 10px; font-size: 11.5px; color: var(--subtle); margin-top: -4px; }
+.days span { flex: 1; text-align: center; }
+.row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.row i { width: 26px; height: 26px; border-radius: 8px; background: var(--soft); flex: none; }
+.row span:first-of-type { flex: 1; color: var(--ink); line-height: 1.25; }
+.demo { position: absolute; right: 30px; bottom: 10px; font-size: 12.5px; color: var(--subtle); background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <img src="../public/brand/fen1-wordmark.svg" alt="FEN1">
+    <div class="search">Search projects, clients and drawings</div>
+    <div class="sp"></div>
+    <div class="btn">Help</div>
+    <div class="dot">F</div>
+  </header>
+
+  <nav class="side">
+    <small>Modules</small>
+    <a><i></i>Task management</a>
+    <a><i></i>CRM</a>
+    <a><i></i>Estimation</a>
+    <a><i></i>Survey</a>
+    <a><i></i>Design</a>
+    <a class="on"><i></i>Project management</a>
+    <a><i></i>Purchase management</a>
+    <a><i></i>Store</a>
+    <a><i></i>Production</a>
+    <a><i></i>Quality control</a>
+    <a><i></i>Logistics &amp; dispatch</a>
+    <a><i></i>Account</a>
+    <a><i></i>Reports &amp; analytics</a>
+  </nav>
+
+  <main class="main">
+    <div class="head">
+      <div><div class="crumb">Project management / Projects</div><h1>Project overview</h1></div>
+      <div class="btns"><div class="btn">Filter</div><div class="btn p">New project</div></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>Enquiries</span><strong>24</strong><em>6 new this week</em><div class="spark"><b style="height:40%"></b><b style="height:62%"></b><b style="height:48%"></b><b style="height:80%"></b><b style="height:58%"></b><b style="height:92%"></b></div></div>
+      <div class="kpi"><span>Quotations out</span><strong>11</strong><em>3 due today</em><div class="spark"><b style="height:55%"></b><b style="height:44%"></b><b style="height:70%"></b><b style="height:60%"></b><b style="height:86%"></b><b style="height:64%"></b></div></div>
+      <div class="kpi"><span>In production</span><strong>8</strong><em>2 ahead of plan</em><div class="spark"><b style="height:35%"></b><b style="height:52%"></b><b style="height:66%"></b><b style="height:74%"></b><b style="height:62%"></b><b style="height:96%"></b></div></div>
+      <div class="kpi"><span>Ready to dispatch</span><strong>5</strong><em>Loads planned</em><div class="spark"><b style="height:30%"></b><b style="height:42%"></b><b style="height:38%"></b><b style="height:58%"></b><b style="height:50%"></b><b style="height:68%"></b></div></div>
+    </div>
+
+    <div class="cols">
+      <section class="col"><h3>Secure <em>Enquiry to survey</em></h3>
+        <div class="job"><b>Villa windows, phase 2</b><small>Greenfield Developers</small><div class="chips"><span class="chip">Enquiry</span><span class="chip">CRM</span></div><div class="prog"><i style="width:22%"></i></div></div>
+        <div class="job"><b>Office façade, level 3</b><small>Skyline Offices</small><div class="chips"><span class="chip">Estimation</span><span class="chip w">Approval pending</span></div><div class="prog"><i style="width:48%"></i></div></div>
+        <div class="job"><b>Terrace glass railing</b><small>Harbour Apartments</small><div class="chips"><span class="chip">Survey</span></div><div class="prog"><i style="width:70%"></i></div></div>
+      </section>
+      <section class="col"><h3>Define <em>Design and set-up</em></h3>
+        <div class="job"><b>School sliding doors</b><small>Oakridge School</small><div class="chips"><span class="chip">Design</span><span class="chip g">Approved</span></div><div class="prog"><i style="width:60%"></i></div></div>
+        <div class="job"><b>Curtain wall, Tower B</b><small>Meridian Towers</small><div class="chips"><span class="chip">Project management</span></div><div class="prog"><i style="width:35%"></i></div></div>
+      </section>
+      <section class="col"><h3>Execute <em>Buy, make, check</em></h3>
+        <div class="job"><b>Residential windows, 48 units</b><small>Palm Residency</small><div class="chips"><span class="chip">Purchase</span><span class="chip w">Material short</span></div><div class="prog"><i style="width:40%"></i></div></div>
+        <div class="job"><b>Shopfront glazing</b><small>City Retail</small><div class="chips"><span class="chip">Production</span><span class="chip g">On the saws</span></div><div class="prog"><i style="width:75%"></i></div></div>
+        <div class="job"><b>Hotel balcony doors</b><small>Bayview Hotel</small><div class="chips"><span class="chip">Quality control</span></div><div class="prog"><i style="width:88%"></i></div></div>
+      </section>
+      <section class="col"><h3>Deliver <em>Dispatch to handover</em></h3>
+        <div class="job"><b>Showroom curtain wall</b><small>Apex Motors</small><div class="chips"><span class="chip">Logistics</span><span class="chip g">Dispatched</span></div><div class="prog"><i style="width:100%"></i></div></div>
+        <div class="job"><b>Villa windows, phase 1</b><small>Greenfield Developers</small><div class="chips"><span class="chip">Installation</span></div><div class="prog"><i style="width:55%"></i></div></div>
+      </section>
+      <aside class="panel">
+        <h3>Production this week</h3>
+        <div class="bars"><div><b style="height:45%"></b></div><div><b class="d" style="height:70%"></b></div><div><b style="height:58%"></b></div><div><b class="d" style="height:88%"></b></div><div><b style="height:64%"></b></div><div><b class="d" style="height:96%"></b></div><div><b style="height:50%"></b></div></div>
+        <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <h3 style="margin-top:6px">Needs attention</h3>
+        <div class="row"><i></i><span>Approve Tower B drawings</span><span class="chip w">Approval</span></div>
+        <div class="row"><i></i><span>Silver profile bars running low</span><span class="chip w">Stock</span></div>
+        <div class="row"><i></i><span>Snag at Palm Residency, block C</span><span class="chip">Site snag</span></div>
+        <div class="row"><i></i><span>Handover signed, Apex Motors</span><span class="chip g">Signed off</span></div>
+      </aside>
+    </div>
+    <div class="demo">Demo data</div>
+  </main>
+</div>
+</body>
+</html>

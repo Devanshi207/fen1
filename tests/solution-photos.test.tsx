@@ -9,9 +9,11 @@ import { INDUSTRY_SOLUTIONS } from "@/data/solutions";
 import { SOLUTION_PHOTOS } from "@/data/gallery";
 
 describe("Solutions layout", () => {
-  it("has no photograph: each industry opens as one wide, horizontal panel", () => {
+  it("has no photograph, only a small drawing beside the title: each industry opens as one wide, horizontal panel", () => {
     render(<SolutionsSection />);
-    expect(document.querySelector(".sol-media, .sol-photo, .sol-shot, img")).toBeNull();
+    // no photograph and no large picture: the only image is the small drawing made for the open industry, beside its title
+    expect(document.querySelector(".sol-media, .sol-photo, .sol-shot, .sec-photo, img")).toBeNull();
+    expect(document.querySelectorAll(".sol-thumb svg[role='img']")).toHaveLength(1);
     const panel = screen.getByRole("tabpanel");
     expect(panel.querySelector(".sol-head")).toBeTruthy();
     expect(panel.querySelectorAll(".sol-journey-list li").length).toBeGreaterThan(2);

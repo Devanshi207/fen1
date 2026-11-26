@@ -7,17 +7,17 @@ const armed = () => !!document.documentElement.dataset.intro;
 
 /** Remembered for the tab's session, so the splash plays on the first visit only (see HOME_FLAG in app/layout). */
 export const INTRO_SEEN = "fen1-intro-seen";
-/** The animation is about 4.4 seconds; if it never reports that it has finished, the splash leaves anyway. */
-export const MAX_MS = 7000;
+/** The animation is 3.5 seconds; if it never reports that it has finished, the splash leaves anyway. */
+export const MAX_MS = 9000;
 export const FADE_MS = 300;
 export const INTRO_ART = "/brand/fen1-splash.html";
 
 /**
  * The opening splash for the home page: an animated vector drawing of the FEN1 logo (public/brand/fen1-splash.html).
- * It starts close up on the middle of the building, the windows light up one by one, a beam of light crosses the whole
- * screen, and the camera pulls back until the whole logo is in view, and the page follows at once. Every moving part is
- * moved by the graphics card, so it stays smooth even while the page behind it is still starting up. Being vector it stays
- * sharp on any screen, and the logo is sized to always fit whole: upright phone, tablet or wide monitor.
+ * The underline shoots out from the foot of the F, the five slats of the letters slide in from alternate sides,
+ * and the page follows at once. Every moving part is moved by the graphics card, so it stays smooth even while
+ * the page behind it is still starting up. Being vector it stays sharp on any screen, and the logo is sized to always fit whole:
+ * upright phone, tablet or wide monitor.
  *
  * A small script in app/layout marks a first visit (data-intro) and the cover in the layout's own markup then shows on the
  * very first paint, so there is no waiting for the page's own scripts, and it cannot be lost if the page has to be rebuilt
