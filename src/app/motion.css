@@ -62,7 +62,7 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 .intro.is-out { opacity: 0; pointer-events: none; }
 
 /* ---------- Hero sequence: nav, eyebrow, heading lines, paragraph, buttons, image, annotations ---------- */
-.hero-seq { animation: hero-rise 0.7s var(--ease) backwards; animation-delay: var(--hs, 0ms); }
+.hero-seq { animation: hero-rise 0.55s var(--ease) backwards; animation-delay: var(--hs, 0ms); }
 @keyframes hero-rise { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: none; } }
 
 @keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -107,9 +107,13 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 .wf2-fill { height: 2px; margin-top: -0.5px; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 0.5s var(--ease); }
 .wf2-nodes { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); }
 .wf2-nodes li { display: flex; justify-content: center; }
-.wf2-node { display: grid; place-items: center; width: clamp(2rem, 3.8vw, 2.9rem); aspect-ratio: 1; border-radius: 9999px; border: 1px solid var(--line-strong); background: var(--card); color: var(--muted); font-size: clamp(0.8rem, 1.2vw, 1rem); transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease), scale 0.3s var(--ease); }
-.wf2-node.is-done { border-color: var(--blue); color: var(--accent); }
-.wf2-node.is-active { background: var(--accent); border-color: var(--blue); color: var(--on-accent); scale: 1.12; }
+/* a hexagon with a 1px edge: the outer shape is the edge colour, an inner one laid just inside it is the face */
+.wf2-node { position: relative; isolation: isolate; display: grid; place-items: center; width: clamp(1.9rem, 3.5vw, 2.7rem); aspect-ratio: 0.866; clip-path: var(--hex); background: var(--line-strong); color: var(--muted); font-size: clamp(0.8rem, 1.2vw, 1rem); transition: background-color 0.3s var(--ease), color 0.3s var(--ease), scale 0.3s var(--ease); }
+.wf2-node::before { content: ""; position: absolute; inset: 1.5px; z-index: -1; clip-path: var(--hex); background: var(--card); transition: background-color 0.3s var(--ease); }
+.wf2-node.is-done { background: var(--accent-mark); color: var(--accent); }
+.wf2-node.is-done::before { background: var(--accent-soft); }
+.wf2-node.is-active { background: var(--accent); color: var(--on-accent); scale: 1.12; }
+.wf2-node.is-active::before { background: var(--accent); }
 .wf3-panel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; padding-top: 0.5rem; animation: panel-in 0.45s var(--ease) both; }
 .wf2-meta { display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--line); }
 .wf2-meta dt { font-size: var(--fs-small); letter-spacing: 0.01em; color: var(--muted); }
@@ -230,7 +234,7 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 .bau-track { display: flex; width: max-content; animation: bau-run 36s linear infinite; }
 .bau-track ul { list-style: none; margin: 0; padding: 0; display: flex; flex: none; }
 .bau-track li { flex: none; padding: 0.875rem 0; font-size: 1rem; font-weight: 500; white-space: nowrap; }
-.bau-track li::after { content: ""; display: inline-block; width: 0.4rem; height: 0.4rem; margin-inline: 1.75rem; border-radius: 9999px; background: currentColor; vertical-align: middle; opacity: 0.7; }
+.bau-track li::after { content: ""; display: inline-block; width: 0.5rem; height: 0.5775rem; margin-inline: 1.75rem; clip-path: var(--hex); background: currentColor; vertical-align: middle; opacity: 0.7; }
 @keyframes bau-run { to { transform: translateX(-50%); } }
 
 /* the heading of the scrolling panel is a full sentence ("From Enquiry to Handover - One Connected ERP Workflow"), so on a phone it is set smaller to keep the panel inside the screen */

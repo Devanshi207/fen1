@@ -83,7 +83,7 @@ export default function Footer() {
           {/* Brand Col */}
           <div className="col-span-2 md:col-span-4 space-y-4">
             <Link href="/" aria-label="FEN1, home" onClick={toTopIfHere("/", pathname)} className="inline-flex">
-              <Image src="/brand/fen1-wordmark.svg" alt="FEN1" width={1058} height={425} className="h-12 w-auto" />
+              <Image src="/brand/fen1-wordmark.svg" alt="FEN1" width={1136} height={393} className="h-14 w-auto" />
             </Link>
             <p className="text-sm text-muted max-w-sm leading-relaxed">
               ERP for the fenestration industry, from Kyozon.

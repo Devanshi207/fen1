@@ -133,12 +133,17 @@ tests/            Vitest + Testing Library
   module icons are coloured by their module group, with a legend; Careers is ice blue with violet; the footer is ice blue. Gradients are used only for the hero headline accent, primary
   buttons, the window-frame outline and the workflow line: never as glows, orbs or glass, and not on every
   section. `tests/theme.test.ts` enforces the palette, no dark backgrounds and no radial or conic gradients.
-- The logo is `public/brand/fen1-wordmark.svg` (the supplied wordmark redrawn as exact vector shapes; `src/app/icon.png` is the
-  browser tab icon). It is used in the header, the footer, the admin header and the brochure. The opening splash
-  (`public/brand/fen1-splash.html`) animates the same shapes: the underline shoots out, and the five slats slide in from alternate
-  sides. `public/brand/fen1-wordmark-animation.svg` is the same animation as one looping SVG, and
-  `brand-export/` holds 8K still pictures and 8K, 4K and 1080p videos of it. The previous logo files and splash
-  (`fen1-splash-previous.html`) are kept.
+- **Colour (from 29 November 2026).** The one accent is the logo's bronze, set in `src/config/theme.config.ts`: a darker bronze
+  (`accent`) for buttons, links and small text, and the logo's own (`accentMark`, `brand`) for lines and marks. The upright hexagon of
+  the logo marks numbers and lists. `mockups/reference-style-mockup.html` is a layout study only and is not part of the site. The
+  older colour notes above describe an earlier look.
+- The logo is `public/brand/fen1-wordmark.svg`: a bronze hexagon with the name Fen1 beside it, taken shape for shape from the
+  supplied PDF (`src/app/icon.png`, the browser tab icon, is the hexagon alone). It is used in the header, the footer, the admin
+  header, the brochure, the demo screen in the PC photo and the last scene of the BAU video. The top bar uses the logo's own white
+  background (`headerBg` in the theme config) and its bronze (`brand`) for the line under the current page and the Menu button.
+  The opening splash (`public/brand/fen1-splash.html`) animates the same shapes: the hexagon closes from top and bottom, its side
+  stripes slide in, then the four letters. `fen1-wordmark-animation.svg`, `fen1-splash-previous.html` and the pictures and videos
+  in `brand-export/` still show the earlier black logo.
 - Clicking a link scrolls so a part's first line lands just under the header: each section's stop point is worked out from its own top
   padding (`--pad` in `sections.css`), so changing a section's padding does not bring back a big gap.
 - Design rules (from an Unslop design review, kept in `tests/theme.test.ts` so they do not drift): one accent, the brand blue, and no

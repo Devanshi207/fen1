@@ -18,6 +18,8 @@ const DECLARE: Record<keyof ThemeColors, string[]> = {
   surface: ["--surface", "--ice"],
   card: ["--card"],
   footerBg: ["--footer-bg"],
+  headerBg: ["--header-bg"],
+  brand: ["--brand"],
   ink: ["--ink"],
   muted: ["--muted"],
   subtle: ["--subtle"],

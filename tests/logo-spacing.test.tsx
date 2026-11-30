@@ -23,6 +23,16 @@ describe("FEN1 logo", () => {
     expect(within(link).getByRole("img", { name: "FEN1" })).toHaveAttribute("src", expect.stringContaining("fen1-wordmark.svg"));
   });
 
+  it("sits on a top bar of its own background colour, with its bronze under the current page", () => {
+    const config = readFileSync(join("src", "config", "theme.config.ts"), "utf8");
+    expect(config).toContain('headerBg: "#ffffff"');
+    expect(config).toContain('brand: "#a48850"');
+    expect(readFileSync(join("public", "brand", "fen1-wordmark.svg"), "utf8")).toContain('fill="#a48850"');
+    expect(css("globals.css")).toMatch(/\.nav-link::after \{[^}]*background: var\(--brand\)/);
+    render(<Navbar />);
+    expect(screen.getByRole("banner")).toHaveClass("bg-header");
+  });
+
   it("is in the footer too", () => {
     render(<Footer />);
     expect(screen.getByRole("img", { name: "FEN1" })).toHaveAttribute("src", expect.stringContaining("fen1-wordmark.svg"));

@@ -3,29 +3,41 @@
 <style>
 html,body{margin:0;height:100%;background:#fff;overflow:hidden}
 /* one unit of the drawing, in pixels: the whole logo always fits, on an upright phone, a tablet or a wide monitor */
-body{--u:min(80vw / 1058, 40vh / 425)}
-.stage{position:absolute;left:50%;top:50%;width:calc(var(--u) * 1058);height:calc(var(--u) * 425);margin-left:calc(var(--u) * -529);margin-top:calc(var(--u) * -212.5);
-  transform-origin:50% 50%;will-change:transform;animation:cam 3.5s cubic-bezier(.25,.6,.3,1) both}
-.stage>svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible;fill:#000}
-/* first the underline shoots out from the foot of the F, then the five slats slide in from alternate sides, bottom first */
-.wedge{transform-origin:0 100%;will-change:transform,opacity;animation:wedge 0.8s cubic-bezier(.16,1,.3,1) 0.1s both}
-.slat{will-change:transform,opacity;animation:0.95s cubic-bezier(.16,1,.3,1) var(--d) both}
+body{--u:min(80vw / 1136.26, 40vh / 393.45)}
+.stage{position:absolute;left:50%;top:50%;width:calc(var(--u) * 1136.26);height:calc(var(--u) * 393.45);margin-left:calc(var(--u) * -568.13);margin-top:calc(var(--u) * -196.72);
+  transform-origin:50% 50%;will-change:transform;animation:cam 2.45s cubic-bezier(.25,.6,.3,1) both}
+.stage>svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible;fill:#a48850;will-change:transform,opacity;
+  animation-duration:0.9s;animation-timing-function:cubic-bezier(.16,1,.3,1);animation-delay:var(--d);animation-fill-mode:both}
+/* first the top and bottom of the hexagon close in, then its side stripes slide in, then the four letters of the name */
+.cap.top{animation-name:from-top}
+.cap.bottom{animation-name:from-bottom}
 .slat.l{animation-name:from-left}
 .slat.r{animation-name:from-right}
+.letter{animation-name:letter-in}
 /* nothing moves until the drawing is ready (see the script), so the first frames are not lost while the page is still starting */
 html:not(.go) *{animation-play-state:paused!important}
 @keyframes cam{from{transform:scale(1.1)}to{transform:scale(1)}}
-@keyframes wedge{from{transform:scaleX(0);opacity:0}15%{opacity:1}to{transform:scaleX(1);opacity:1}}
-@keyframes from-left{from{transform:translateX(-42%);opacity:0}to{transform:translateX(0);opacity:1}}
-@keyframes from-right{from{transform:translateX(42%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes from-top{from{transform:translateY(-24%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes from-bottom{from{transform:translateY(24%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes from-left{from{transform:translateX(-12%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes from-right{from{transform:translateX(12%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes letter-in{from{transform:translateX(16%);opacity:0}to{transform:translateX(0);opacity:1}}
 </style></head><body>
 <div class="stage" role="img" aria-label="FEN1">
-<svg class="wedge" viewBox="0 0 1058 425" aria-hidden="true"><path d="M919.59 366.03L1054.45 353.58L943.62 349.5L634.67 360.08L578.67 362L578.67 362L502.8 364.6L502.8 364.6L491.51 364.99L285.13 372.06L285.13 372.06L214.16 374.49L9.59 381.5L2.64 422.62Z"/></svg>
-<svg class="slat l" style="--d:0.93s" viewBox="0 0 1058 425" aria-hidden="true"><path d="M990.8 2.31L920.82 2.31L863.61 70.19L981.26 70.19ZM726.07 2.31L715.89 70.19L789.86 70.19L799.84 2.31ZM557.02 2.31L546.46 70.19L653.92 70.19L635.89 2.31ZM61.27 70.19L306.48 70.19L317.01 2.31L72.42 2.31ZM528.34 2.31L340.72 2.31L330.07 70.19L517.96 70.19Z"/></svg>
-<svg class="slat r" style="--d:0.81s" viewBox="0 0 1058 425" aria-hidden="true"><path d="M815.13 126.23L891.56 126.23L886.96 156.56L969.69 156.56L980.22 77.94L857.06 77.94ZM714.81 77.94L703.11 156.56L777.7 156.56L788.87 77.94ZM545.12 77.94L533.14 156.56L608.33 156.56L612.78 124.93L619 156.56L675.99 156.56L656.16 77.94ZM317.19 156.56L395.31 156.56L403.9 97.19L514.11 97.19L516.95 77.94L329.07 77.94ZM46.97 156.56L135.26 156.56L143.98 97.19L302.46 97.19L305.5 77.94L60.17 77.94Z"/></svg>
-<svg class="slat l" style="--d:0.69s" viewBox="0 0 1058 425" aria-hidden="true"><path d="M885.7 164.19L873.84 241.31L958.14 241.31L968.77 164.19ZM620.3 164.19L634.44 241.31L765.88 241.31L776.83 164.19L702.23 164.19L693.23 228.73L678.04 164.19ZM532.08 164.19L520.77 241.31L595.93 241.31L607.25 164.19ZM316.26 164.19L304.62 241.31L444 241.31L452.6 177.92L392.28 177.92L394.13 164.19ZM217.05 177.92L132.01 177.92L134.12 164.19L45.84 164.19L33.12 241.31L207.92 241.31Z"/></svg>
-<svg class="slat r" style="--d:0.57s" viewBox="0 0 1058 425" aria-hidden="true"><path d="M957.07 249.06L872.67 249.06L860.65 326.31L946.95 326.31ZM765.09 249.06L635.87 249.06L650.32 326.31L754.1 326.31ZM594.87 249.06L519.65 249.06L508.24 326.31L583.87 326.31ZM291.71 326.31L373.75 326.31L381.78 267.94L440.22 267.94L442.79 249.06L303.58 249.06ZM18.91 326.31L114.25 326.31L123.05 267.94L204.25 267.94L206.71 249.06L31.83 249.06Z"/></svg>
-<svg class="slat l" style="--d:0.45s" viewBox="0 0 1058 425" aria-hidden="true"><path d="M857.14 352.46L856.85 354.47L943.61 351.5L943.61 351.5L943.89 349.51L943.61 349.5L945.81 334.06L859.48 334.06L856.85 352.47ZM656.64 359.33L656.26 359.35L656.64 361.33L656.64 361.33L750.43 358.12L750.43 358.12L750.68 356.11L750.43 356.12L752.91 336.06L753.16 334.06L651.77 334.06L652.16 336.06ZM578.67 364L578.97 361.99L578.67 362L582.83 334.06L507.2 334.06L502.8 364.6L503.09 364.59L502.8 366.6ZM372.77 334.06L290.63 334.06L285.13 372.06L285.42 372.05L285.13 374.06L477.54 367.47L477.54 367.47L477.88 365.46L477.54 365.47L480.32 349.01L370.85 349.01L370.55 349.01L372.47 336.06ZM9.59 383.5L106.6 380.18L106.6 380.18L106.9 378.17L106.6 378.18L113.17 334.06L17.62 334.06L9.59 381.5L9.93 381.49Z"/></svg>
+<svg class="cap top" style="--d:0.1s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 96.46L0 112.63L33.75 133.08L33.75 115.49L159.38 39.45L285 115.49L285 133.08L318.75 112.63L318.75 96.46L159.38 0Z"/></svg>
+<svg class="cap bottom" style="--d:0.1s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 296.99L159.38 393.45L318.75 296.99L318.75 248.28L285 268.73L285 277.96L159.38 354L33.75 277.96L33.75 268.73L0 248.28Z"/></svg>
+<svg class="slat l" style="--d:0.45s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 238.63L33.75 259.08L33.75 237.23L0 216.78Z"/></svg>
+<svg class="slat r" style="--d:0.51s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M318.75 216.78L285 237.23L285 259.08L318.75 238.63Z"/></svg>
+<svg class="slat l" style="--d:0.57s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 207.13L33.75 227.58L33.75 205.73L0 185.28Z"/></svg>
+<svg class="slat r" style="--d:0.63s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M318.75 185.28L285 205.73L285 227.58L318.75 207.13Z"/></svg>
+<svg class="slat l" style="--d:0.69s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 175.63L33.75 196.08L33.75 174.23L0 153.78Z"/></svg>
+<svg class="slat r" style="--d:0.75s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M318.75 153.78L285 174.23L285 196.08L318.75 175.63Z"/></svg>
+<svg class="slat l" style="--d:0.81s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 144.13L33.75 164.58L33.75 142.73L0 122.28Z"/></svg>
+<svg class="slat r" style="--d:0.87s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M318.75 122.28L285 142.73L285 164.58L318.75 144.13Z"/></svg>
+<svg class="letter" style="--d:0.9s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M500.4 96.46L754.75 96.46L709.62 122.53L514.95 122.53L487.75 166.68L633.15 166.68L588.02 192.75L471.7 192.75L407.48 296.99L376.88 296.99L500.4 96.46Z"/></svg>
+<svg class="letter" style="--d:1.02s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M630.97 186.23L783.71 186.23L744.47 249.93L622.34 249.93L609.4 270.92L774.97 270.92L758.92 296.99L562.74 296.99L630.97 186.23ZM649.79 206.5L744.62 199.98L640.38 236.9C651.96 226.04 658.48 215.19 649.79 206.5Z"/></svg>
+<svg class="letter" style="--d:1.14s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M756.02 296.99L824.25 186.23L946.59 186.23L955.28 199.26L911.13 270.92L988.79 270.92L972.73 296.99L864.47 296.99L916.65 212.29L838.8 212.29L786.63 296.99L756.02 296.99Z"/></svg>
+<svg class="letter" style="--d:1.26s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M969.84 296.99L1049.66 167.41L993.65 167.41L1056.62 124.7L1106.57 124.7L1016.5 270.92L1136.26 270.92L1120.33 296.99L969.84 296.99Z"/></svg>
 </div>
 <script>(function(){var k="fen1-splash-t0",root=document.documentElement;document.querySelector(".stage").addEventListener("animationend",function(e){if(e.animationName==="cam")parent.postMessage("fen1-splash-end","*")});function go(){if(root.className)return;root.className="go";try{var s=parent.sessionStorage,t=+s.getItem(k),n=Date.now(),e=n-t;if(t&&e<9000){document.getAnimations().forEach(function(a){a.currentTime=e})}else{s.setItem(k,String(n))}}catch(x){}}addEventListener("load",function(){requestAnimationFrame(function(){requestAnimationFrame(go)});setTimeout(go,250)})})()</script>
 </body></html>

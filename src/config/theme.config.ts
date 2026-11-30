@@ -34,6 +34,13 @@ export interface ThemeColors {
   card: string;
   /** the footer */
   footerBg: string;
+  /** the top bar: keep it the same as the logo's own background (white), so the logo sits in it without a box around it */
+  headerBg: string;
+
+  // Logo
+  /** the logo's bronze: the line under the current page, the border of the Menu button and the top of the footer. The logo
+   *  picture itself is public/brand/fen1-wordmark.svg */
+  brand: string;
 
   // Text
   /** headings and main text */
@@ -43,10 +50,10 @@ export interface ThemeColors {
   /** the quietest text (hints, small print) */
   subtle: string;
 
-  // Accent (black)
-  /** buttons, links, the active step: needs to be dark enough for white text on it */
+  // Accent (bronze, from the logo)
+  /** buttons, links, the active step: a darker bronze than the logo, because white text sits on it */
   accent: string;
-  /** selection, small marks and the progress line */
+  /** selection, small marks and the progress line: the logo's own bronze */
   accentMark: string;
   /** hover state of buttons */
   accentStrong: string;
@@ -96,7 +103,7 @@ export interface ThemeConfig {
   };
   /** colours used in emails, which must stay dark text on white whatever the website theme is */
   email: { text: string; muted: string };
-  /** extra CSS, added last, so it wins over everything above. Plain CSS, for example: ".hero-bg { background: #f6f6f6; }" */
+  /** extra CSS, added last, so it wins over everything above. Plain CSS, for example: ".hero-bg { background: #f8f6f1; }" */
   customCss: string;
 }
 
@@ -115,23 +122,26 @@ export const themeConfig: ThemeConfig = {
       scheme: "light",
 
       bg: "#ffffff",
-      surface: "#f6f6f6",
+      surface: "#f8f6f1",
       card: "#ffffff",
-      footerBg: "#f4f4f4",
+      footerBg: "#f5f1e9",
+      headerBg: "#ffffff",
 
-      ink: "#111111",
-      muted: "#555555",
-      subtle: "#6f6f6f",
+      brand: "#a48850",
 
-      accent: "#000000",
-      accentMark: "#000000",
-      accentStrong: "#333333",
-      accentSoft: "#ececec",
+      ink: "#171410",
+      muted: "#57534a",
+      subtle: "#6f6a5f",
+
+      accent: "#7a6232",
+      accentMark: "#a48850",
+      accentStrong: "#5e4b24",
+      accentSoft: "#f3ecdd",
       onAccent: "#ffffff",
 
       line: "color-mix(in srgb, var(--ink) 10%, transparent)",
       lineStrong: "color-mix(in srgb, var(--ink) 18%, transparent)",
-      lineSoft: "#e4e4e4",
+      lineSoft: "#e9e3d6",
 
       danger: "#a85e55",
       dangerSoft: "#fbeae8",
@@ -159,7 +169,7 @@ export const themeConfig: ThemeConfig = {
     shadowLift: "0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), 0 20px 40px -22px color-mix(in srgb, var(--ink) 24%, transparent)",
   },
 
-  email: { text: "#111111", muted: "#555555" },
+  email: { text: "#171410", muted: "#57534a" },
 
   // ---------------------------------------------------------------------------------------------------------------
   // 4. Your own CSS (optional). It is added after everything else.

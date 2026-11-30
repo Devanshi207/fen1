@@ -24,18 +24,18 @@ export default function HomeSection() {
       <div id="intro" className="hero-bg relative overflow-hidden flex items-center pt-6 pb-12 lg:pt-8 lg:pb-14">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 hero-split hero-split-wide">
           <div className="max-w-3xl space-y-6 text-left" data-no-reveal>
-            <KineticHeading text={"Every window, door and façade project\n~in one connected record"} className="text-3xl sm:text-4xl lg:text-[clamp(2rem,3vw,2.75rem)] text-ink tracking-tight leading-[1.08] [--k0:240ms]" />
-            <p className="hero-seq text-[length:var(--fs-body)] text-muted max-w-xl leading-relaxed" style={{ ["--hs" as string]: "620ms" }}>
+            <KineticHeading text={"Every window, door and façade project\n~in one connected record"} className="text-3xl sm:text-4xl lg:text-[clamp(2rem,3vw,2.75rem)] text-ink tracking-tight leading-[1.08] [--k0:60ms]" />
+            <p className="hero-seq text-[length:var(--fs-body)] text-muted max-w-xl leading-relaxed" style={{ ["--hs" as string]: "220ms" }}>
               {HERO.lede}
             </p>
-            <div className="hero-seq hero-actions" style={{ ["--hs" as string]: "760ms" }}>
+            <div className="hero-seq hero-actions" style={{ ["--hs" as string]: "300ms" }}>
               <Link href={HERO.primary.href} className="inline-flex items-center justify-center rounded-lg bg-accent px-6 py-3 text-base font-medium text-on-accent">
                 {HERO.primary.label}
               </Link>
             </div>
             <BauBannerImage />
           </div>
-          <figure className="hero-screen hero-seq" style={{ ["--hs" as string]: "900ms" }}>
+          <figure className="hero-screen hero-seq" style={{ ["--hs" as string]: "340ms" }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- a small vector screen from the project's own folder */}
             <img src={screen.src} alt="A FEN1 screen for estimation, shown as a demo image." width={1200} height={750} decoding="async" />
             <p className="hero-screen-note">{HERO.screenNote}</p>

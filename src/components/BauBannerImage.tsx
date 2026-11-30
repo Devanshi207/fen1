@@ -8,7 +8,7 @@ export default function BauBannerImage() {
       target="_blank"
       rel="noopener noreferrer"
       className="bau-strip hero-seq"
-      style={{ ["--hs" as string]: "800ms" }}
+      style={{ ["--hs" as string]: "320ms" }}
     >
       <Image src="/bau/bau-banner-728x90.jpg" alt="BAU 2027, January 11 to 15, Messe München. Visit us at BAU in Hall B4, Stand 527." width={728} height={90} unoptimized />
     </a>

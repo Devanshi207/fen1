@@ -200,7 +200,9 @@ export function fontCssVars(): string[] {
 
 /** The rules that apply each place's role, and the base size. */
 export function fontCss(): string {
-  let css = "";
+  // every number as tall as the capitals, so "FEN1" reads as one word: some typefaces (Georgia among them) draw small figures
+  // unless asked not to. The second line holds where a part of the page asks for its own kind of figures, such as equal widths.
+  let css = 'html{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}';
   if (!fontConfig.scaleOnLargeScreens) css += "html{font-size:var(--base-size) !important}";
   for (const place of Object.keys(PLACE_SELECTORS) as (keyof FontConfig["places"])[]) {
     css += `${PLACE_SELECTORS[place]}{font-family:${ROLE_VAR[fontConfig.places[place]]}}`;

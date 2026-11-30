@@ -17,15 +17,17 @@ const ALL_FILES = sources("src").map((path) => ({ path, text: readFileSync(path,
 const FILES = ALL_FILES.filter(({ path }) => !/src[\/]config[\/]theme\.config\.ts$/.test(path));
 const CONFIG = readFileSync(join("src", "config", "theme.config.ts"), "utf8");
 
-/** The light palette: whites and light greys, near-black text, black as the one accent, and the status colours. */
+/** The light palette: white and warm near-whites, near-black text, the logo's bronze as the one accent, and the status colours. */
 const ALLOWED = new Set(
   [
-    "FFFFFF", "F6F6F6", "F4F4F4", "ECECEC", "E4E4E4", // page, light greys, the soft tint and border
-    "111111", "555555", "6F6F6F", // text
-    "000000", "333333", // the black accent and its hover step (and alpha masks)
+    "FFFFFF", "F8F6F1", "F5F1E9", "F3ECDD", "E9E3D6", // page, warm near-whites, the soft tint and border
+    "171410", "57534A", "6F6A5F", // text
+    "7A6232", "5E4B24", // the accent (darker bronze) and its hover step
+    "000000", // the QR code and alpha masks
     "27A66B", "1E7F52", // green (and its readable text tone)
     "F2A23A", "9A6511", // amber (and its readable text tone)
     "A85E55", "FBEAE8", "E8B9B4", // error
+    "A48850", // the logo's own bronze: lines and marks
   ].map((h) => h.toUpperCase())
 );
 
@@ -53,10 +55,11 @@ describe("light theme with one accent", () => {
     expect(stray).toEqual([]);
   });
 
-  it("uses black as the accent, with no blue left in the theme config", () => {
+  it("uses the logo's bronze as the accent, with no blue left in the theme config", () => {
     const css = CONFIG.toLowerCase();
-    expect(css).toMatch(/accent: "#000000"/);
-    for (const hex of ["#27a66b", "#f2a23a", "#f6f6f6", "#ececec"]) expect(css).toContain(hex);
+    expect(css).toMatch(/accent: "#7a6232"/);
+    expect(css).toMatch(/accentmark: "#a48850"/);
+    for (const hex of ["#27a66b", "#f2a23a", "#f8f6f1", "#f3ecdd"]) expect(css).toContain(hex);
     for (const [, h] of css.matchAll(/#([0-9a-f]{6})\b/g)) {
       const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
       expect(b - Math.max(r, g), `#${h} is blue`).toBeLessThanOrEqual(0);
@@ -115,6 +118,17 @@ describe("light theme with one accent", () => {
     for (const { path, text } of ALL_FILES) {
       expect(text, path).not.toMatch(/next\/font\/google/);
       expect(text, path).not.toMatch(/IBM_Plex_Mono/); // no typewriter font: labels use the label font
+    }
+  });
+
+  it("draws every number as tall as the capitals, so the 1 in FEN1 is never small", () => {
+    // read as text: the font file itself needs the Next.js build to run
+    const fonts = readFileSync(join("src", "config", "fonts.ts"), "utf8");
+    expect(fonts).toContain(`'html{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}'`);
+    for (const { path, text } of ALL_FILES) expect(text, path).not.toMatch(/oldstyle-nums|"onum"/);
+    // a rule of its own replaces the page's setting for everything inside it, so each one has to keep the full-height figures
+    for (const { path, text } of ALL_FILES.filter((f) => f.path.endsWith(".css"))) {
+      for (const [rule] of text.matchAll(/font-feature-settings:[^;}]*/g)) expect(rule, path).toContain('"lnum"');
     }
   });
 

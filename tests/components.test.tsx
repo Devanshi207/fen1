@@ -32,7 +32,8 @@ describe("Navbar menu", () => {
     expect(screen.getAllByRole("button")[0]).toHaveAttribute("aria-expanded", "false");
     // closed, it stays in the page (so it can wipe away) but is marked hidden
     expect(menu).toHaveAttribute("data-open", "false");
-    expect(menu).toHaveAttribute("aria-hidden", "true");
+    expect(menu).toHaveAttribute("inert");
+    expect(menu).not.toHaveAttribute("aria-hidden");
   });
 });
 

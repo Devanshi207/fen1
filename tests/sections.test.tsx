@@ -303,9 +303,17 @@ describe("editorial audit of the whole page", () => {
     const line = screen.getByRole("group", { name: /BAU 2027: 11 to 15 January 2027/ });
     const lists = line.querySelectorAll(".bau-track ul");
     expect(lists).toHaveLength(2);
+    // nothing in it may be held back by the fade-in-on-scroll effect, or text off to the side would be missing as it slides in
+    expect(lists[0].closest("[data-no-reveal]")).toBeTruthy();
     expect(line.querySelector(".bau-track")).toHaveAttribute("aria-hidden", "true");
     expect(lists[0].textContent).toBe(lists[1].textContent);
     expect(lists[0].textContent).toContain("Hall B4, Stand 527");
+    // each half writes the details several times, so it is wider than a wide screen and no blank gap runs in behind it
+    const items = [...lists[0].querySelectorAll("li")].map((li) => li.textContent);
+    const rounds = items.filter((t) => t === "Meet us there").length;
+    expect(rounds).toBeGreaterThanOrEqual(4);
+    // and the longer line keeps the same speed: 36 seconds for each time the details pass
+    expect((line.querySelector(".bau-track") as HTMLElement).style.animationDuration).toBe(`${36 * rounds}s`);
     const motion = readFileSync(join("src", "app", "motion.css"), "utf8");
     expect(motion).toMatch(/\.bau-track \{[^}]*animation: bau-run [^;]*linear infinite/);
     expect(motion).not.toMatch(/\.bau-track \{ animation: none/);

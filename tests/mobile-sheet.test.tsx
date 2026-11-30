@@ -61,6 +61,10 @@ describe("the menu sheet on phones", () => {
     await user.click(screen.getByRole("link", { name: "Careers" }));
     rerender(<MobileSheet links={links} pathname="/careers" />);
     expect(isOpen()).toBe(false);
+    // the closed sheet is inert, never hidden from screen readers over a link that still holds the focus
+    const sheet = document.getElementById("phone-menu")!;
+    expect(sheet).toHaveAttribute("inert");
+    expect(sheet).not.toHaveAttribute("aria-hidden");
     vi.restoreAllMocks();
   });
 

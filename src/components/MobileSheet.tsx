@@ -88,7 +88,7 @@ export default function MobileSheet({ links, pathname }: { links: { name: string
         <LayoutGrid aria-hidden="true" />
       </button>
       <div className="msheet-dim" aria-hidden="true" onClick={dismiss} />
-      <nav id="phone-menu" className="msheet-panel" aria-label="Phone" aria-hidden={!open}>
+      <nav id="phone-menu" className="msheet-panel" aria-label="Phone" inert={!open}>
         {built && (
           <>
             <button ref={handle} type="button" className="msheet-handle" aria-label="Close the menu" onClick={dismiss} onPointerDown={pullStart} onPointerUp={pullEnd}>

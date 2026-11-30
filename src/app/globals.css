@@ -16,6 +16,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-line-soft: var(--line-soft);
+  --color-header: var(--header-bg);
+  --color-brand: var(--brand);
 }
 
 /* ===================================================================
@@ -26,6 +28,8 @@
 @layer base {
   :root {
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* the upright hexagon of the logo, used for numbers and list marks (its height is 1.155 times its width) */
+    --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 
     /* photographs are card-sized: about 440px wide, 3:2, inside the layout (they never fill half a screen) */
     --photo-max: 27.5rem;
@@ -41,7 +45,8 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-weight: var(--body-weight, 400);
-    font-feature-settings: "liga", "kern";
+    /* "lnum": numbers as tall as the capitals (see fonts.ts). Any new font-feature-settings rule must keep it. */
+    font-feature-settings: "liga", "kern", "lnum";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     letter-spacing: 0;
@@ -71,7 +76,7 @@ h1[class], h2[class], h3[class], h4[class] { font-family: var(--font-display) !i
   font-family: var(--font-tech) !important;
   letter-spacing: 0.01em;
   font-weight: 500;
-  font-feature-settings: "tnum";
+  font-feature-settings: "tnum", "lnum";
 }
 /* numbers (stage circles, step and tab numbers) use the site font, not the typewriter one */
 .tech.about-n, .tech.sol-tab-num, .tech.train-n, .tech.wf2-node {
@@ -97,7 +102,7 @@ nextjs-portal, #nextjs-dev-tools, [data-nextjs-dev-tools], [data-nextjs-toast], 
 .rounded-xl { border-radius: var(--radius-md); }
 .rounded-2xl { border-radius: var(--radius-lg); }
 
-/* Primary buttons and chips: solid brand blue, a darker step on hover */
+/* Primary buttons and chips: solid bronze, a darker step on hover */
 .bg-accent {
   background-color: var(--accent);
   color: var(--on-accent) !important;
@@ -123,6 +128,8 @@ nextjs-portal, #nextjs-dev-tools, [data-nextjs-dev-tools], [data-nextjs-toast], 
    =================================================================== */
 header { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); box-shadow: 0 1px 0 var(--line); }
 footer { padding-bottom: env(safe-area-inset-bottom); }
+/* the footer opens with a bronze rule, the mirror of the line under the current page in the top bar */
+footer.border-t { border-top: 2px solid var(--brand); }
 
 /* ===================================================================
    Layout helpers
@@ -169,7 +176,7 @@ footer { padding-bottom: env(safe-area-inset-bottom); }
 
 /* Header links: an underline draws in on hover and stays on the current page */
 .nav-link { position: relative; padding-block: 0.5rem; }
-.nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+.nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
 .nav-link:hover::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
 
 /* Buttons and links styled as buttons: a small, squared radius */
@@ -181,7 +188,7 @@ a[class~="rounded-full"], button[class~="rounded-full"] { border-radius: var(--r
 /* one icon set, one stroke */
 .lucide { stroke-width: 1.5; }
 
-/* a visible focus ring for keyboard users, in the brand blue */
+/* a visible focus ring for keyboard users, in the accent */
 :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* the logo follows the theme (a dark logo on light pages, turned white by the theme on dark pages) */
@@ -203,7 +210,8 @@ img[src*="/brand/fen1-wordmark"] { filter: var(--logo-filter, none); }
 .msheet-handle i { width: 2.75rem; height: 0.3125rem; border-radius: 999px; background: var(--line-strong); }
 .msheet-panel ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .msheet-panel li a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; height: 5.75rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); font-size: var(--fs-small); text-align: center; opacity: 0; translate: 0 0.875rem; transition: opacity 0.3s, translate 0.4s var(--ease); }
-.msheet-panel li svg { width: 1.375rem; height: 1.375rem; }
+.msheet-panel li svg { width: 1.375rem; height: 1.375rem; color: var(--accent); }
+.msheet-panel li a[aria-current="page"] svg { color: inherit; }
 .msheet-panel li a[aria-current="page"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .msheet-book { display: flex; align-items: center; justify-content: center; height: 3.125rem; margin-top: 0.75rem; border-radius: 0.875rem; background: var(--accent); color: var(--on-accent); font-size: var(--fs-body); }
 .msheet[data-open="true"] .msheet-dim { opacity: 1; visibility: visible; transition-delay: 0s; }

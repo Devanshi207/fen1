@@ -62,11 +62,11 @@ export default function Navbar() {
   return (
     <>
       <div ref={top} aria-hidden="true" className="absolute left-0 top-5 h-px w-px pointer-events-none" />
-      <header data-scrolled={scrolled} className="fixed top-0 left-0 right-0 z-50 bg-page border-b border-line-soft py-4">
+      <header data-scrolled={scrolled} className="fixed top-0 left-0 right-0 z-50 bg-header border-b border-line-soft py-3">
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between">
           {/* FEN1 Brand Logo */}
           <Link href="/" aria-label="FEN1, home" onClick={toTopIfHere("/", pathname)} className="flex items-center">
-            <Image src="/brand/fen1-wordmark.svg" alt="FEN1" width={1058} height={425} priority className="h-8 sm:h-9 w-auto" />
+            <Image src="/brand/fen1-wordmark.svg" alt="FEN1" width={1136} height={393} priority className="h-10 sm:h-11 w-auto" />
           </Link>
 
           {/* Page links, one click away on wide screens (the full-screen menu is for smaller ones) */}
@@ -93,7 +93,7 @@ export default function Navbar() {
               setMenuBuilt(true);
               setMobileOpen(!mobileOpen);
             }}
-            className="menu-toggle hidden md:flex lg:hidden ml-auto sm:ml-3 items-center gap-2.5 pl-3.5 pr-3 py-2 rounded-xl bg-surface border border-line-soft text-ink hover:bg-card transition-colors"
+            className="menu-toggle hidden md:flex lg:hidden ml-auto sm:ml-3 items-center gap-2.5 pl-3.5 pr-3 py-2 rounded-xl bg-header border border-brand text-ink hover:bg-surface transition-colors"
             aria-label="Toggle Navigation"
             aria-expanded={mobileOpen}
             data-open={mobileOpen}
@@ -110,7 +110,7 @@ export default function Navbar() {
 
       {/* Full-screen menu (tablets): links on one side, a photo that follows the link under the pointer on the other */}
       {menuBuilt && (
-          <div data-open={mobileOpen} aria-hidden={!mobileOpen} className="menu-overlay z-40 bg-page grid md:grid-cols-2 overflow-y-auto font-sans">
+          <div data-open={mobileOpen} inert={!mobileOpen} className="menu-overlay z-40 bg-page grid md:grid-cols-2 overflow-y-auto font-sans">
             <nav aria-label="Main" className="flex flex-col justify-start md:justify-center px-5 sm:px-10 lg:px-14 pt-24 pb-10 min-h-dvh" onMouseLeave={() => setHovered(null)}>
               <ul className="menu-links">
                 {NAV_LINKS.map((link, i) => (
