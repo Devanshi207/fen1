@@ -26,7 +26,7 @@ export const WHY_FEN1: Note[] = [
 
 /** About, after the four reasons. */
 export const WHY_CLOSING = {
-  title: "One Platform. Every Process. Complete Control.",
+  title: "Connecting the shop floor, the project site, and the office",
   text: "FEN1 connects your people, processes and operations through one integrated platform, helping your business improve efficiency, maintain control and achieve better results.",
 };
 

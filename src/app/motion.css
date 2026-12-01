@@ -216,18 +216,13 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 .wf-m-bar span { position: relative; cursor: pointer; }
 .wf-m-bar span::before { content: ""; position: absolute; inset: -0.875rem 0; }
 
-/* ---------- BAU 2027 video, right of the home headline ---------- */
+/* ---------- BAU 2027 video, in the home hero beside the headline ---------- */
 .hero-split { display: grid; gap: 2rem; align-items: center; }
 @media (min-width: 1024px) { .hero-split { grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; } }
 .bau { justify-self: start; width: min(100%, 22rem); }
 @media (min-width: 1024px) { .bau { justify-self: end; } }
+.hero-split-wide .bau { width: min(100%, 28rem); }
 .bau-video { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 0.5rem; object-fit: cover; }
-
-/* the BAU banner (a 728 x 90 leaderboard) under the hero text: left out on phones, where it would shrink to a strip nobody can read
-   (the video and the line below carry the same details there); from tablets up it is its own size, never stretched */
-.bau-strip { display: none; width: 100%; max-width: 728px; }
-@media (min-width: 768px) { .bau-strip { display: block; } }
-.bau-strip img { display: block; width: 100%; height: auto; border-radius: 0.25rem; }
 
 /* ---------- the BAU 2027 line that runs across the page without stopping ---------- */
 .bau-ticker { overflow: hidden; border-block: 1px solid var(--line-strong); background: var(--accent); color: var(--on-accent); }

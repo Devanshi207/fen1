@@ -48,7 +48,7 @@ Copy `.env.example` to `.env.local` and set:
 
 | Route           | Purpose                                                           |
 | --------------- | ----------------------------------------------------------------- |
-| `/`             | Home: the hero with one enquiry button, and a table of what goes wrong without one system against the FEN1 way |
+| `/`             | Home: the hero with the BAU 2027 meeting and its video, and a table of what goes wrong without one system against the FEN1 way |
 | `/about`        | About FEN1: Why FEN1 (speed, simplicity, performance, industry expertise), the director's profile and the foundations underneath the modules |
 | `/solutions`    | What every solution includes, Windows & Doors, Glass Railing and Curtain Wall as tabs (each with the modules it uses); above them, the whole job from enquiry to handover, stage by stage (the Workflow) |
 | `/training`     | Training by role |
@@ -159,9 +159,9 @@ tests/            Vitest + Testing Library
   (`text-ink`, `bg-page`, `var(--fs-body)` ...) only read them, so a change in either file reaches every page, the admin area and the emails.
   To add a theme, copy the `light` block and set `activeTheme`; to add a typeface, add it to `fonts.ts`. No hex colour is written anywhere
   else in the code (`tests/theme.test.ts` checks this).
-- The Home page sections (hero buttons, Sarvaika, machines and systems, the BAU meeting and our clients) read their words from `src/data/homeContent.ts`, and the Contact page's FAQ from `src/data/faqContent.ts`; the modules, industries and stages come from `data/modules.ts`,
-  `data/solutions.ts` and `data/roadmap.ts`. `NAMED_INTEGRATIONS` stays empty until there are machine, CAD or accounting names you can stand behind; nothing is shown for an empty list. The product screen in the hero is the first Estimation screen of
-  `data/stageScreens.ts`: replacing those demo images with real screenshots replaces the hero's too.
+- The Home page sections (the hero line, Sarvaika, machines and systems, the BAU meeting and our clients) read their words from `src/data/homeContent.ts`, and the Contact page's FAQ from `src/data/faqContent.ts`; the modules, industries and stages come from `data/modules.ts`,
+  `data/solutions.ts` and `data/roadmap.ts`. `NAMED_INTEGRATIONS` stays empty until there are machine, CAD or accounting names you can stand behind; nothing is shown for an empty list. The hero shows the BAU 2027 meeting (`BAU` in the same file) and the video
+  `public/video/bau-2027-story-web-720.mp4`; after the fair, change or remove both in `HomeSection.tsx`.
 - Search and sharing: set `NEXT_PUBLIC_SITE_URL` (for example `https://www.example.com`) where the site runs, so the canonical links, the
   social preview tags, `sitemap.xml` and the structured data use the real address (`src/lib/site.ts`). The preview picture is
   `public/brand/og-image.png`. The brochure is `public/downloads/FEN1-brochure.pdf`, printed from `brochure/FEN1-brochure.html` with Chrome

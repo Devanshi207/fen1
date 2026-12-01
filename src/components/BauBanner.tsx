@@ -59,7 +59,7 @@ export default function BauBanner() {
   }, [running]);
 
   return (
-    <div className="bau hero-seq" style={{ ["--hs" as string]: "900ms" }}>
+    <div className="bau hero-seq" style={{ ["--hs" as string]: "340ms" }}>
       {running ? (
         <video ref={video} className="bau-video" muted loop playsInline preload="auto" poster={POSTER} aria-label={LABEL}>
           <source src="/video/bau-2027-story-web-720.mp4" type="video/mp4" />

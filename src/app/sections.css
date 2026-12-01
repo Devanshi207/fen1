@@ -347,10 +347,13 @@
 .run-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: clamp(1.25rem, 3vw, 2rem); font-size: var(--fs-body); font-weight: 500; color: var(--accent); }
 .run-link:hover { text-decoration: underline; }
 
-.hero-screen { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--card); box-shadow: var(--shadow-soft); min-width: 0; }
-.hero-screen img { display: block; width: 100%; height: auto; }
-.hero-screen-note { margin: 0; padding: 0.5rem 0.875rem; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--muted); }
-@media (min-width: 1024px) { .hero-split.hero-split-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: clamp(2rem, 4vw, 3.5rem); } }
+@media (min-width: 1024px) { .hero-split.hero-split-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: clamp(2rem, 4vw, 3.5rem); } }
+/* the BAU meeting inside the hero: set off from the line above by a rule, its heading a step below the page's headline */
+.hero-bau { display: grid; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line-strong); }
+.hero-bau-title { margin: 0; font-size: var(--fs-h3); line-height: 1.3; letter-spacing: var(--heading-tracking); color: var(--ink); }
+.hero-bau .hero-actions { margin-top: 0.5rem; }
+/* where the headline needs two lines for its first sentence, share the words between them: no single word left on its own */
+.hero-split-wide .kinetic-inner { text-wrap: balance; }
 
 .ind-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .ind-card { position: relative; display: grid; gap: 0.35rem; align-content: start; height: 100%; padding: 1.25rem 3rem 1.25rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); transition: border-color 0.2s var(--ease); }
@@ -366,7 +369,11 @@
 .int-grid li { padding-top: 1rem; border-top: 1px solid var(--line-strong); }
 .int-name { margin: 0 0 0.35rem; font-size: var(--fs-h3); letter-spacing: var(--heading-tracking); color: var(--ink); }
 .int-text { margin: 0; font-size: var(--fs-body); line-height: 1.55; color: var(--muted); }
-.int-ask { margin: clamp(1.25rem, 3vw, 2rem) 0 0; max-width: 46rem; font-size: var(--fs-body); line-height: 1.6; color: var(--ink); }
+.int-ask { margin: clamp(1.25rem, 3vw, 2rem) 0 0; font-size: var(--fs-body); line-height: 1.6; color: var(--ink); text-wrap: balance; }
+/* from tablet width up it fits on one line: a narrow tablet sets it a little smaller (in Century it is about 53 letter-sizes long).
+   It is never held to one line by force, so a device with a wider typeface wraps it instead of cutting its end off. On a phone one
+   line would need an unreadable size, so there it wraps into even lines */
+@media (min-width: 768px) { .int-ask { font-size: min(var(--fs-body), calc((100vw - 4rem) / 53)); } }
 .int-named { margin-top: 1.5rem; }
 .int-named ul { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .int-named li { display: grid; padding: 0.5rem 0.875rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--card); font-size: var(--fs-body); }
@@ -418,8 +425,8 @@
 .sarv-note { margin: 0.75rem 0 0; color: var(--muted); font-size: var(--fs-small); }
 
 /* ---------- the logo's bronze on the open rows and cards: a short length of it where each one's top rule begins ---------- */
-.note, .train-item, .int-grid li, .home-promises li, .career-list, .sol-journey-list li, .qr-card { position: relative; }
-.note::before, .train-item::before, .int-grid li::before, .home-promises li::before, .career-list::before, .sol-journey-list li::before, .ind-card::before, .qr-card::before {
+.note, .train-item, .int-grid li, .home-promises li, .career-list, .sol-journey-list li, .qr-card, .hero-bau { position: relative; }
+.note::before, .train-item::before, .int-grid li::before, .home-promises li::before, .career-list::before, .sol-journey-list li::before, .ind-card::before, .qr-card::before, .hero-bau::before {
   content: ""; position: absolute; left: 0; top: -1px; width: 2.5rem; height: 3px; background: var(--accent-mark);
 }
 .ind-card::before { left: 1.25rem; }

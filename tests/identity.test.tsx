@@ -36,21 +36,24 @@ describe("hero", () => {
     expect(hero.querySelector("h1")!.compareDocumentPosition(hero.querySelector("p")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("has a Book a slot link and the BAU 2027 banner link in the hero, and no enquiry, demo or explore button", () => {
+  it("goes from its line of text straight to the BAU 2027 meeting: one link to book it, no Book a slot, and the video beside it", () => {
     render(<Page />);
     const hero = document.getElementById("intro")!;
     expect(hero.querySelectorAll("button")).toHaveLength(0);
-    const links = [...hero.querySelectorAll("a")];
-    expect(links).toHaveLength(2);
-    expect(within(hero).getByRole("link", { name: "Book a slot" })).toHaveAttribute("href", "/book");
-    expect(within(hero).queryByRole("link", { name: "Explore the workflow" })).toBeNull();
-    const banner = links.find((l) => l.getAttribute("target") === "_blank")!;
-    expect(banner).toHaveAttribute("href", "https://exhibitors.bau-muenchen.com/company/1559458");
-    expect(banner.getAttribute("rel")).toContain("noopener");
-    expect(within(hero).queryByText(/make an enquiry|request a demo|explore the platform/i)).toBeNull();
-    // the banner sits under the text, and is the fair's own picture at its own size
-    expect(hero.querySelector("p")!.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(within(hero).getByRole("img", { name: /BAU 2027/ })).toHaveAttribute("width", "728");
+    expect(within(hero).getByRole("heading", { level: 2, name: "Meet us at BAU 2027 in Munich" })).toBeInTheDocument();
+    expect(hero).toHaveTextContent("Come to Hall B4, Stand 527, and we will show you a project running from enquiry to handover.");
+    const links = within(hero).getAllByRole("link");
+    expect(links.map((l) => [l.textContent, l.getAttribute("href")])).toEqual([
+      ["Book a meeting at the fair", "/contact#meeting"],
+    ]);
+    // after the hero's own line, and only once on the page
+    const [line, meeting] = [hero.querySelector("p")!, document.getElementById("bau")!];
+    expect(line.compareDocumentPosition(meeting) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelectorAll("#bau")).toHaveLength(1);
+    expect(within(hero).getByLabelText(/We are participating in BAU 2027/)).toBeInTheDocument();
+    // no demo screen and no banner strip
+    expect(hero.querySelector(".hero-screen, .bau-strip")).toBeNull();
+    expect(within(hero).queryByRole("img", { name: /demo image|BAU 2027, January/i })).toBeNull();
   });
 
   it("names Kyozon in the footer only: no 'by Kyozon' anywhere else on the Home page", () => {

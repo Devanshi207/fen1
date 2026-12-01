@@ -28,7 +28,9 @@ export default function HomeIntegrations() {
             </ul>
           </div>
         )}
-        <p className="int-ask">{INTEGRATIONS.askLine}</p>
+        <p className="int-ask">
+          <strong>{INTEGRATIONS.askLine}</strong>
+        </p>
       </div>
     </div>
   );
