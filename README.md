@@ -138,7 +138,7 @@ tests/            Vitest + Testing Library
   links and small labels use the black of the logo's name (`accentText`), set apart by a yellow line where needed. The upright
   hexagon of the logo marks numbers and lists. The mockup files were removed on 1 December 2026. The older colour notes above describe an earlier look.
 - The textured grey (#38383A, `stone` in the theme config, with the grain in `public/brand/fen1-grey-texture.webp`) is used on the
-  last scene of the BAU video and on the "Book a meeting at the fair" button on Home (`.btn-stone`).
+  last scene of the BAU video and on the "Book a demo" button on Home (`.btn-stone`).
 - The logo is `public/brand/fen1-logo.svg`: a yellow hexagon with the name Fen1 in black beside it, traced from the supplied picture
   (`src/app/icon.png`, the browser tab icon, is the hexagon alone). It is used in the header, the footer, the admin header, the
   brochure, the link-sharing picture, the demo screen in the PC photo and the last scene of the BAU video. That scene uses the logo

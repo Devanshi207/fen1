@@ -44,7 +44,7 @@ describe("hero", () => {
     expect(hero).toHaveTextContent("Come to Hall B4, Stand 527, and we will show you a project running from enquiry to handover.");
     const links = within(hero).getAllByRole("link");
     expect(links.map((l) => [l.textContent, l.getAttribute("href")])).toEqual([
-      ["Book a meeting at the fair", "/contact#meeting"],
+      ["Book a demo", "/contact#meeting"],
     ]);
     // after the hero's own line, and only once on the page
     const [line, meeting] = [hero.querySelector("p")!, document.getElementById("bau")!];

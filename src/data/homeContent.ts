@@ -71,5 +71,5 @@ export const NAMED_INTEGRATIONS: { name: string; kind: string }[] = [];
 export const BAU = {
   title: "Meet us at BAU 2027 in Munich",
   text: "Come to Hall B4, Stand 527, and we will show you a project running from enquiry to handover.",
-  cta: { label: "Book a meeting at the fair", href: "/contact#meeting" },
+  cta: { label: "Book a demo", href: "/contact#meeting" },
 };
