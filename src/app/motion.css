@@ -68,7 +68,8 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 @keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Headings: each line rises through a mask */
-.kinetic-accent .kinetic-inner { display: inline-block; color: var(--accent); }
+/* the second line of a headline is marked with a thick line of the logo's yellow under it */
+.kinetic-accent .kinetic-inner { display: inline-block; color: var(--accent-text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 0.14em; text-underline-offset: 0.16em; }
 .kinetic-line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .kinetic-inner { display: block; animation: line-rise 0.85s var(--ease) backwards; animation-delay: calc(var(--k0, 100ms) + var(--i, 0) * 90ms); }
 @keyframes line-rise { from { transform: translateY(108%); } to { transform: none; } }
@@ -79,7 +80,7 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 
 
 /* ---------- Workflow: a panel held in place while you scroll past it; the stage changes as you go ---------- */
-.wf3-track { position: relative; height: calc(var(--n, 13) * var(--step, 24svh) + 100svh - 4.4rem); }
+.wf3-track { position: relative; height: calc(var(--n, 12) * var(--step, 24svh) + 100svh - 4.4rem); }
 .wf3-stage { position: sticky; top: 4.4rem; height: calc(100svh - 4.4rem); display: flex; align-items: center; }
 .wf3-inner { display: grid; gap: 1rem; }
 .wf3-markers { position: absolute; top: calc(50svh - 4.4rem); left: 0; right: 0; pointer-events: none; }
@@ -91,26 +92,26 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 .wf-title { margin: 0.25rem 0 0; font-size: var(--fs-h2); letter-spacing: var(--heading-tracking); color: var(--ink); }
 .wf3-title { font-family: var(--font-display); font-weight: var(--heading-weight); }
 .wf-desc { margin: 0.5rem 0 0; max-width: 36rem; font-size: var(--fs-body); line-height: 1.6; color: var(--muted); }
-.wf2-phases { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); }
+.wf2-phases { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
 .wf2-phases span { position: relative; padding: 0.75rem 0 0.5rem 0.25rem; font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); text-transform: none; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.4s var(--ease); }
 .wf2-phases span::before, .wf2-phases span::after { content: ""; position: absolute; left: 0.25rem; right: 0.25rem; top: 0; height: 0.5rem; }
 /* each phase is a dimension line: a hairline with a tick at each end; the line fills in the brand blue as the stages go by */
 .wf2-phases span::before { border-inline: 1px solid var(--line-strong); background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat; transition: border-color 0.4s var(--ease); }
 /* the bar fills along with the numbers: whole for a finished phase, and up to the end of the current number for the phase you are in (so the last number of a phase completes its bar) */
 .wf2-phases span::after { background: linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat; transform-origin: left; transform: scaleX(var(--f, 0)); transition: transform 0.5s var(--ease); }
-.wf2-phases span.is-done { color: var(--accent); }
+.wf2-phases span.is-done { color: var(--accent-text); }
 .wf2-phases span.is-done::before { border-color: var(--accent); }
 .wf2-phases span.is-active { color: var(--ink); }
 .wf2-rail { position: relative; }
-.wf2-line, .wf2-fill { position: absolute; left: calc(100% / 26); right: calc(100% / 26); top: 50%; }
+.wf2-line, .wf2-fill { position: absolute; left: calc(100% / 24); right: calc(100% / 24); top: 50%; }
 .wf2-line { height: 1px; background: var(--line-strong); }
 .wf2-fill { height: 2px; margin-top: -0.5px; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 0.5s var(--ease); }
-.wf2-nodes { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); }
+.wf2-nodes { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
 .wf2-nodes li { display: flex; justify-content: center; }
 /* a hexagon with a 1px edge: the outer shape is the edge colour, an inner one laid just inside it is the face */
 .wf2-node { position: relative; isolation: isolate; display: grid; place-items: center; width: clamp(1.9rem, 3.5vw, 2.7rem); aspect-ratio: 0.866; clip-path: var(--hex); background: var(--line-strong); color: var(--muted); font-size: clamp(0.8rem, 1.2vw, 1rem); transition: background-color 0.3s var(--ease), color 0.3s var(--ease), scale 0.3s var(--ease); }
 .wf2-node::before { content: ""; position: absolute; inset: 1.5px; z-index: -1; clip-path: var(--hex); background: var(--card); transition: background-color 0.3s var(--ease); }
-.wf2-node.is-done { background: var(--accent-mark); color: var(--accent); }
+.wf2-node.is-done { background: var(--accent-mark); color: var(--accent-text); }
 .wf2-node.is-done::before { background: var(--accent-soft); }
 .wf2-node.is-active { background: var(--accent); color: var(--on-accent); scale: 1.12; }
 .wf2-node.is-active::before { background: var(--accent); }
@@ -123,7 +124,7 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
    Point at one and it grows while the other two shrink and blur (only while one is pointed at, so the gaps do nothing). */
 .wf3-shots { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
 .wf3-shot { display: block; padding: 0; font: inherit; color: inherit; flex: 1 1 0; min-width: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.5rem; border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--shadow-soft); cursor: zoom-in; animation: shot-in 0.6s var(--ease) both; transition: flex-grow 0.55s var(--ease), filter 0.45s var(--ease), opacity 0.45s var(--ease), box-shadow 0.45s var(--ease); }
-.wf3-shot:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 40%, white); outline-offset: 3px; }
+.wf3-shot:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .wf3-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .wf3-shot.s1 { order: 2; flex-grow: 3; animation-delay: 0.1s; }
 .wf3-shot.s2 { order: 1; animation-delay: 0.2s; }
@@ -139,7 +140,7 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 @media (max-width: 899px) {
   .wf3-panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }
-/* phones: the 13 circles and the phase bars do not fit, so there is one line (the phase and the step) over a bar of 13 segments.
+/* phones: the 12 circles and the phase bars do not fit, so there is one line (the phase and the step) over a bar of 12 segments.
    The description, module and record are not repeated in the panel: they are in the window a screen opens, so the screens get the
    room: the main one across the width and the other two side by side under it, none of them cropped (the screens are 16:10) */
 .wf-m, .wf-tap { display: none; }
@@ -149,12 +150,12 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
   .wf2-phases, .wf2-rail, .wf-lede { display: none; }
   .wf-m { display: grid; gap: 0.5rem; }
   .wf-m-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-  .wf-m-phase { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--heading-weight); color: var(--accent); }
+  .wf-m-phase { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--heading-weight); color: var(--accent-text); }
   .wf-m-count { font-family: var(--font-display); font-size: 1.75rem; font-weight: var(--heading-weight); line-height: 1; color: var(--ink); }
   .wf-m-count small { font-size: 1rem; font-weight: 500; color: var(--muted); }
-  .wf-m-bar { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; }
+  .wf-m-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
   .wf-m-bar span { height: 6px; border-radius: 9999px; background: var(--line-strong); transition: background-color 0.3s var(--ease); }
-  .wf-m-bar span.is-done { background: var(--blue); }
+  .wf-m-bar span.is-done { background: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
   .wf-m-bar span.is-now { background: var(--accent); }
   .wf3-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   .wf3-shot.s1 { grid-column: 1 / -1; order: 0; }
@@ -207,7 +208,7 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 .wf3-inner { position: relative; }
 .wf3-nav { position: absolute; top: 0; right: clamp(1rem, 3vw, 2rem); display: flex; gap: 0.5rem; z-index: 2; }
 .wf3-arrow { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: 9999px; background: var(--card); color: var(--ink); cursor: pointer; transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
-.wf3-arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.wf3-arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-text); }
 .wf3-arrow:disabled { opacity: 0.35; cursor: default; }
 @media (max-width: 760px) { .wf3-nav { position: static; justify-self: end; margin-block: -0.25rem; } .wf3-arrow { width: 2.25rem; height: 2.25rem; } }
 
@@ -232,7 +233,7 @@ html[data-intro] body > :not(.intro) { visibility: hidden; }
 .bau-track li::after { content: ""; display: inline-block; width: 0.5rem; height: 0.5775rem; margin-inline: 1.75rem; clip-path: var(--hex); background: currentColor; vertical-align: middle; opacity: 0.7; }
 @keyframes bau-run { to { transform: translateX(-50%); } }
 
-/* the heading of the scrolling panel is a full sentence ("From Enquiry to Handover - One Connected ERP Workflow"), so on a phone it is set smaller to keep the panel inside the screen */
+/* the heading of the scrolling panel is a full sentence ("From CRM to Handover - One Connected ERP Workflow"), so on a phone it is set smaller to keep the panel inside the screen */
 @media (max-width: 760px) { .wf3-heading { font-size: 1.25rem; line-height: 1.2; } }
 @media (max-width: 400px) { .wf3-heading { font-size: 1.0625rem; } }
 @media (min-width: 761px) and (max-width: 1100px) { .wf3-heading { font-size: 1.4rem; } }

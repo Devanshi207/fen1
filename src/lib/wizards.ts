@@ -101,7 +101,7 @@ function careerFields(): DetailField[] {
     { key: "experience", label: "Years of experience", type: "text", placeholder: "e.g. 3 years" },
     { key: "software", label: "Software you use today", type: "text", placeholder: "e.g. Excel, Tally, AutoCAD" },
     { key: "erp", label: "ERP you use or have used", type: "text", placeholder: "ERP name and modules" },
-    { key: "operations", label: "Your present operations", type: "area", placeholder: "What your business or role covers today, for example windows, doors, curtain wall, glass railing, dealers" },
+    { key: "operations", label: "Your present operations", type: "area", placeholder: "What your business or role covers today, for example windows, doors, façades, glass railing, dealers" },
     { key: "message", label: "Tell us about yourself", type: "area", placeholder: "A brief introduction..." },
     { key: "resume", label: "Your resume", type: "file", missing: "Please attach your resume" },
   ];

@@ -2,7 +2,7 @@
  * The words of the new Home sections: the hero line, the BAU meeting, the machines and systems, who is behind FEN1, the
  * questions people ask, and the closing call. Same rules as the rest of the site's content: plain words, no hype, no figure the
  * company has not given (the director's "over 25 years" and the BAU 2027 dates are the only ones), and nothing here repeats a
- * sentence from another page. The industries are not written again here: Home reads them from data/solutions.ts. The modules and the thirteen stages
+ * sentence from another page. The industries are not written again here: Home reads them from data/solutions.ts. The modules and the twelve stages
  * of a project are told once, on the Solutions page.
  */
 

@@ -38,8 +38,8 @@ export interface ThemeColors {
   headerBg: string;
 
   // Logo
-  /** the logo's bronze: the line under the current page, the border of the Menu button and the top of the footer. The logo
-   *  picture itself is public/brand/fen1-wordmark.svg */
+  /** the logo's yellow: the line under the current page, the border of the Menu button and the top of the footer. The logo
+   *  picture itself is public/brand/fen1-logo.svg */
   brand: string;
 
   // Text
@@ -50,10 +50,12 @@ export interface ThemeColors {
   /** the quietest text (hints, small print) */
   subtle: string;
 
-  // Accent (bronze, from the logo)
-  /** buttons, links, the active step: a darker bronze than the logo, because white text sits on it */
+  // Accent (yellow, from the logo)
+  /** buttons, the active step and borders: the logo's own yellow */
   accent: string;
-  /** selection, small marks and the progress line: the logo's own bronze */
+  /** links and small labels. Yellow words cannot be read on white, so this is the black of the logo's name */
+  accentText: string;
+  /** selection, small marks and the progress line */
   accentMark: string;
   /** hover state of buttons */
   accentStrong: string;
@@ -61,6 +63,12 @@ export interface ThemeColors {
   accentSoft: string;
   /** text and icons on top of the accent */
   onAccent: string;
+
+  // Textured grey (the end of the BAU video, and the button beside it)
+  /** the grey itself; the grain on it is the picture public/brand/fen1-grey-texture.webp */
+  stone: string;
+  /** words on the grey */
+  onStone: string;
 
   // Lines
   /** hairline borders inside cards and tables. Leave as is to follow the text colour automatically */
@@ -103,7 +111,7 @@ export interface ThemeConfig {
   };
   /** colours used in emails, which must stay dark text on white whatever the website theme is */
   email: { text: string; muted: string };
-  /** extra CSS, added last, so it wins over everything above. Plain CSS, for example: ".hero-bg { background: #f8f6f1; }" */
+  /** extra CSS, added last, so it wins over everything above. Plain CSS, for example: ".hero-bg { background: #f8f7f3; }" */
   customCss: string;
 }
 
@@ -122,26 +130,30 @@ export const themeConfig: ThemeConfig = {
       scheme: "light",
 
       bg: "#ffffff",
-      surface: "#f8f6f1",
+      surface: "#f8f7f3",
       card: "#ffffff",
-      footerBg: "#f5f1e9",
+      footerBg: "#f7f6f1",
       headerBg: "#ffffff",
 
-      brand: "#a48850",
+      brand: "#fec315",
 
       ink: "#171410",
       muted: "#57534a",
       subtle: "#6f6a5f",
 
-      accent: "#7a6232",
-      accentMark: "#a48850",
-      accentStrong: "#5e4b24",
-      accentSoft: "#f3ecdd",
-      onAccent: "#ffffff",
+      accent: "#fec315",
+      accentText: "#171410",
+      accentMark: "#fec315",
+      accentStrong: "#e5ab00",
+      accentSoft: "#fff4cc",
+      onAccent: "#171410",
+
+      stone: "#38383a",
+      onStone: "#ffffff",
 
       line: "color-mix(in srgb, var(--ink) 10%, transparent)",
       lineStrong: "color-mix(in srgb, var(--ink) 18%, transparent)",
-      lineSoft: "#e9e3d6",
+      lineSoft: "#ece9df",
 
       danger: "#a85e55",
       dangerSoft: "#fbeae8",

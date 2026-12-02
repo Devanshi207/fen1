@@ -5,7 +5,7 @@ import Workflow from "@/components/Workflow";
 export const metadata: Metadata = {
   alternates: { canonical: "/solutions" },
   title: "Solutions",
-  description: "Windows and doors, glass railing and curtain wall: what each one uses, and the whole job from enquiry to handover, stage by stage.",
+  description: "Windows and doors, glass railing and façades: what each one uses, and the whole job from CRM to handover, stage by stage.",
 };
 
 export default function Page() {

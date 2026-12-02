@@ -3,10 +3,10 @@
 <style>
 html,body{margin:0;height:100%;background:#fff;overflow:hidden}
 /* one unit of the drawing, in pixels: the whole logo always fits, on an upright phone, a tablet or a wide monitor */
-body{--u:min(80vw / 1136.26, 40vh / 393.45)}
-.stage{position:absolute;left:50%;top:50%;width:calc(var(--u) * 1136.26);height:calc(var(--u) * 393.45);margin-left:calc(var(--u) * -568.13);margin-top:calc(var(--u) * -196.72);
+body{--u:min(80vw / 972.75, 40vh / 337.1)}
+.stage{position:absolute;left:50%;top:50%;width:calc(var(--u) * 972.75);height:calc(var(--u) * 337.1);margin-left:calc(var(--u) * -486.38);margin-top:calc(var(--u) * -168.55);
   transform-origin:50% 50%;will-change:transform;animation:cam 2.45s cubic-bezier(.25,.6,.3,1) both}
-.stage>svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible;fill:#a48850;will-change:transform,opacity;
+.stage>svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible;fill:#fec315;will-change:transform,opacity;
   animation-duration:0.9s;animation-timing-function:cubic-bezier(.16,1,.3,1);animation-delay:var(--d);animation-fill-mode:both}
 /* first the top and bottom of the hexagon close in, then its side stripes slide in, then the four letters of the name */
 .cap.top{animation-name:from-top}
@@ -14,6 +14,7 @@ body{--u:min(80vw / 1136.26, 40vh / 393.45)}
 .slat.l{animation-name:from-left}
 .slat.r{animation-name:from-right}
 .letter{animation-name:letter-in}
+.stage>svg.letter{fill:#000000}
 /* nothing moves until the drawing is ready (see the script), so the first frames are not lost while the page is still starting */
 html:not(.go) *{animation-play-state:paused!important}
 @keyframes cam{from{transform:scale(1.1)}to{transform:scale(1)}}
@@ -24,20 +25,20 @@ html:not(.go) *{animation-play-state:paused!important}
 @keyframes letter-in{from{transform:translateX(16%);opacity:0}to{transform:translateX(0);opacity:1}}
 </style></head><body>
 <div class="stage" role="img" aria-label="FEN1">
-<svg class="cap top" style="--d:0.1s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 96.46L0 112.63L33.75 133.08L33.75 115.49L159.38 39.45L285 115.49L285 133.08L318.75 112.63L318.75 96.46L159.38 0Z"/></svg>
-<svg class="cap bottom" style="--d:0.1s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 296.99L159.38 393.45L318.75 296.99L318.75 248.28L285 268.73L285 277.96L159.38 354L33.75 277.96L33.75 268.73L0 248.28Z"/></svg>
-<svg class="slat l" style="--d:0.45s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 238.63L33.75 259.08L33.75 237.23L0 216.78Z"/></svg>
-<svg class="slat r" style="--d:0.51s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M318.75 216.78L285 237.23L285 259.08L318.75 238.63Z"/></svg>
-<svg class="slat l" style="--d:0.57s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 207.13L33.75 227.58L33.75 205.73L0 185.28Z"/></svg>
-<svg class="slat r" style="--d:0.63s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M318.75 185.28L285 205.73L285 227.58L318.75 207.13Z"/></svg>
-<svg class="slat l" style="--d:0.69s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 175.63L33.75 196.08L33.75 174.23L0 153.78Z"/></svg>
-<svg class="slat r" style="--d:0.75s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M318.75 153.78L285 174.23L285 196.08L318.75 175.63Z"/></svg>
-<svg class="slat l" style="--d:0.81s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M0 144.13L33.75 164.58L33.75 142.73L0 122.28Z"/></svg>
-<svg class="slat r" style="--d:0.87s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M318.75 122.28L285 142.73L285 164.58L318.75 144.13Z"/></svg>
-<svg class="letter" style="--d:0.9s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M500.4 96.46L754.75 96.46L709.62 122.53L514.95 122.53L487.75 166.68L633.15 166.68L588.02 192.75L471.7 192.75L407.48 296.99L376.88 296.99L500.4 96.46Z"/></svg>
-<svg class="letter" style="--d:1.02s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M630.97 186.23L783.71 186.23L744.47 249.93L622.34 249.93L609.4 270.92L774.97 270.92L758.92 296.99L562.74 296.99L630.97 186.23ZM649.79 206.5L744.62 199.98L640.38 236.9C651.96 226.04 658.48 215.19 649.79 206.5Z"/></svg>
-<svg class="letter" style="--d:1.14s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M756.02 296.99L824.25 186.23L946.59 186.23L955.28 199.26L911.13 270.92L988.79 270.92L972.73 296.99L864.47 296.99L916.65 212.29L838.8 212.29L786.63 296.99L756.02 296.99Z"/></svg>
-<svg class="letter" style="--d:1.26s" viewBox="0 0 1136.26 393.45" aria-hidden="true"><path fill-rule="evenodd" d="M969.84 296.99L1049.66 167.41L993.65 167.41L1056.62 124.7L1106.57 124.7L1016.5 270.92L1136.26 270.92L1120.33 296.99L969.84 296.99Z"/></svg>
+<svg class="cap top" style="--d:0.1s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M142 0L282.5 92L245.5 113L142 46.5L38.5 113L1.5 92Z"/></svg>
+<svg class="cap bottom" style="--d:0.1s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M0 209.5L142 295.5L283.8 209.5L283.8 246.8L142 337.1L0 246.8Z"/></svg>
+<svg class="slat l" style="--d:0.45s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M0.1 183.8L38.2 206L38.2 217L0.1 195.2Z"/></svg>
+<svg class="slat r" style="--d:0.51s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M283.8 183.6L244.3 206L244.3 217L283.8 195Z"/></svg>
+<svg class="slat l" style="--d:0.57s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M0.1 157.8L38.2 180L38.2 191L0.1 169.2Z"/></svg>
+<svg class="slat r" style="--d:0.63s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M283.8 157.6L244.3 180L244.3 191L283.8 169Z"/></svg>
+<svg class="slat l" style="--d:0.69s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M0.1 131.8L38.2 154L38.2 165L0.1 143.2Z"/></svg>
+<svg class="slat r" style="--d:0.75s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M283.8 131.6L244.3 154L244.3 165L283.8 143Z"/></svg>
+<svg class="slat l" style="--d:0.81s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M0.1 105.8L38.2 128L38.2 139L0.1 117.2Z"/></svg>
+<svg class="slat r" style="--d:0.87s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M283.8 105.6L244.3 128L244.3 139L283.8 117Z"/></svg>
+<svg class="letter" style="--d:0.9s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M652.6 82.9L411.9 82.9L302.3 262.6L341.5 262.6L396.1 171.3L499.7 171.3L538.6 145.3L412 145.3L433.3 108.8L616 108.8Z"/></svg>
+<svg class="letter" style="--d:1.02s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M536.4 162.2L674.6 162.2L638 216.4L533.9 216.4L521.5 236.3L660.1 236.3L643 262.7L470.9 262.7ZM557.5 178.4L633.5 174L548.5 203.4C554.5 196 559.5 190.6 559.1 186C558.9 183 558.3 180.6 557.5 178.4Z"/></svg>
+<svg class="letter" style="--d:1.14s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M641.7 262.7L706.9 162.2L820.4 162.2L827.6 175.4L788.9 236.3L866.1 236.3L849.9 262.7L739.7 262.7L787.9 186L723.6 186L675.4 262.7Z"/></svg>
+<svg class="letter" style="--d:1.26s" viewBox="0 0 972.75 337.1" aria-hidden="true"><path fill-rule="evenodd" d="M835.7 262.7L851.9 236.3L907.3 146.2L859.4 145.8L859.4 144.4L909.9 103.4L972.75 103.4L876.75 262.7Z"/></svg>
 </div>
 <script>(function(){var k="fen1-splash-t0",root=document.documentElement;document.querySelector(".stage").addEventListener("animationend",function(e){if(e.animationName==="cam")parent.postMessage("fen1-splash-end","*")});function go(){if(root.className)return;root.className="go";try{var s=parent.sessionStorage,t=+s.getItem(k),n=Date.now(),e=n-t;if(t&&e<9000){document.getAnimations().forEach(function(a){a.currentTime=e})}else{s.setItem(k,String(n))}}catch(x){}}addEventListener("load",function(){requestAnimationFrame(function(){requestAnimationFrame(go)});setTimeout(go,250)})})()</script>
 </body></html>

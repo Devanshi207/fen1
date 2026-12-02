@@ -63,7 +63,7 @@ describe("The enquiry, one question at a time", () => {
     render(<RequestDemoPage />);
     await answer(user, "I have a question", "What do you make or install?");
     expect(screen.getByText("Question 2 of 4")).toBeInTheDocument();
-    for (const o of ["Aluminium and uPVC windows and doors", "Glass railing", "Curtain wall", "More than one of these", "Something else"]) expect(radio(new RegExp(o))).toBeInTheDocument();
+    for (const o of ["Aluminium and uPVC windows and doors", "Glass railing", "Façade", "More than one of these", "Something else"]) expect(radio(new RegExp(o))).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Back" }));
     await question("What would you like to do?");
@@ -74,7 +74,7 @@ describe("The enquiry, one question at a time", () => {
     const user = userEvent.setup();
     render(<RequestDemoPage />);
     await answer(user, "I'd like a demo", "What do you make or install?");
-    await answer(user, "Curtain wall", "What would you like to see?");
+    await answer(user, "Façade", "What would you like to see?");
     expect(screen.getByRole("button", { name: "Continue" })).toBeDisabled();
     await user.click(screen.getByRole("checkbox", { name: "Site survey and design" }));
     await user.click(screen.getByRole("checkbox", { name: "Purchase and store" }));
@@ -240,7 +240,7 @@ describe("Booking a meeting", () => {
   /** Walks a meeting request up to its last question: the topic, the business, the size, what to talk about, a day and a time. */
   async function reachMeetingDetails(user: User) {
     await answer(user, "I'd like a meeting", "What do you make or install?");
-    await answer(user, "Curtain wall", "What would you like to talk about?");
+    await answer(user, "Façade", "What would you like to talk about?");
     await user.click(screen.getByRole("checkbox", { name: "Estimation and quotes" }));
     await user.click(screen.getByRole("button", { name: "Continue" }));
     await answer(user, "Wednesday or Thursday", "What time of day?");
@@ -272,7 +272,7 @@ describe("Booking a meeting", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
     const body = sentBody(fetchMock);
     expect(body.kind).toBe("meeting");
-    expect(body.details).toMatchObject({ industry: "Curtain wall", preferredDay: "Wednesday or Thursday", preferredTime: "Afternoon", interestedModules: "Estimation and quotes" });
+    expect(body.details).toMatchObject({ industry: "Façade", preferredDay: "Wednesday or Thursday", preferredTime: "Afternoon", interestedModules: "Estimation and quotes" });
     expect(await screen.findByRole("heading", { level: 2, name: "Meeting request sent" })).toBeInTheDocument();
     expect(screen.getByText(/will confirm a time/)).toBeInTheDocument();
   });

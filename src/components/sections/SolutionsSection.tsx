@@ -13,7 +13,7 @@ import SectionHead from "./SectionHead";
 
 /**
  * The industries as tabs across the top, which stay in view. Each industry opens as one wide, horizontal panel (the problem and
- * the answer side by side, the job as a row of steps, the modules and the benefits in columns), so there is little to scroll.
+ * the answer side by side, how a job runs, the modules and the benefits in columns), so there is little to scroll.
  * A link to #glass-railing, #windows-doors and so on scrolls here and opens that industry.
  */
 /** The one accent, used for the tab, its number and the kicker of whichever industry is open. */
@@ -26,7 +26,7 @@ function Thumb({ id }: { id: string }) {
   );
 }
 
-const TONE = { fill: "var(--blue)", text: "var(--accent)" };
+const TONE = { fill: "var(--blue)", text: "var(--accent-text)" };
 const TONE_STYLE = { ["--tone-fill" as string]: TONE.fill, ["--tone-text" as string]: TONE.text };
 
 export default function SolutionsSection() {
@@ -73,7 +73,7 @@ export default function SolutionsSection() {
       ))}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHead title="Set up for each part of the fenestration trade">
-          FEN1 is set up for aluminium and uPVC windows and doors, glass railing and curtain wall. Choose one to see how a job runs.
+          FEN1 is set up for aluminium and uPVC windows and doors, glass railing and façades. Choose one to see how a job runs.
         </SectionHead>
 
         {/* above the industries, because it belongs to all of them */}
@@ -145,11 +145,6 @@ export default function SolutionsSection() {
                   </div>
                 </div>
               </div>
-              <ol className="sol-chain" aria-label="Stages of a job">
-                {s.workflow.map((w) => (
-                  <li key={w}>{sentenceCase(w)}</li>
-                ))}
-              </ol>
               <div className="sol-journey">
                 <p className="sol-label tech">How a job runs</p>
                 <ol className="sol-journey-list">

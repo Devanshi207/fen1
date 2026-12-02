@@ -4,9 +4,8 @@ import { INDUSTRY_SOLUTIONS } from "@/data/solutions";
 import { ROADMAP_STAGES } from "@/data/roadmap";
 
 describe("roadmap", () => {
-  it("follows the ERP process from enquiry to handover", () => {
+  it("follows the ERP process from CRM to handover", () => {
     expect(ROADMAP_STAGES.map((s) => s.title)).toEqual([
-      "Enquiry",
       "CRM",
       "Estimation",
       "Survey",
@@ -92,7 +91,6 @@ describe("content wording", () => {
   const all = JSON.stringify([FEN1_MODULES, INDUSTRY_SOLUTIONS, ROADMAP_STAGES]);
 
   it.each([
-    ["façade", /fa[cç]ade/i],
     ["GST", /\bGST\b/],
     ["indent", /\bindents?\b/i],
     ["RA bill", /\bRA\b/],

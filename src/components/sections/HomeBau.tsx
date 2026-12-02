@@ -11,7 +11,7 @@ export default function HomeBau() {
       <h2 className="hero-bau-title">{BAU.title}</h2>
       <p className="sec-lede">{BAU.text}</p>
       <div className="hero-actions bau-actions">
-        <Link href={BAU.cta.href} className="btn-outline">
+        <Link href={BAU.cta.href} className="btn-outline btn-stone">
           {BAU.cta.label}
         </Link>
       </div>

@@ -21,8 +21,8 @@ export const DRAWING_PHOTO: Photo = { src: U("photo-1787491581136-9aa210574b49")
 export const SOLUTION_PHOTOS: Record<string, Photo> = {
   "windows-doors": { src: U("photo-1783125127079-7cbd3bc4c468"), alt: "Floor-to-ceiling black aluminium window frames in a bright room" },
   "glass-railing": { src: U("photo-1758862528822-b0094ae44705"), alt: "A glass balcony railing with steel posts along the face of a stone-clad building" },
-  "curtain-wall": { src: U("photo-1641787354718-46774dd8f94a"), alt: "A glass curtain-wall building with the sky reflected in its panels" },
+  facades: { src: U("photo-1641787354718-46774dd8f94a"), alt: "A glass curtain-wall building with the sky reflected in its panels" },
 };
 
 /** The photographs on the full-screen menu, one per link, in the order of the links. */
-export const MENU_PHOTOS: Photo[] = [HERO_PHOTO, SOLUTION_PHOTOS["windows-doors"], SOLUTION_PHOTOS["glass-railing"], SOLUTION_PHOTOS["curtain-wall"], DRAWING_PHOTO, CONTACT_PHOTO];
+export const MENU_PHOTOS: Photo[] = [HERO_PHOTO, SOLUTION_PHOTOS["windows-doors"], SOLUTION_PHOTOS["glass-railing"], SOLUTION_PHOTOS.facades, DRAWING_PHOTO, CONTACT_PHOTO];

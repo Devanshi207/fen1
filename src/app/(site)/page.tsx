@@ -16,7 +16,7 @@ const STRUCTURED_DATA = {
       "@id": `${SITE_URL}/#organization`,
       name: "FEN1",
       url: SITE_URL,
-      logo: `${SITE_URL}/brand/og-image.png`,
+      logo: `${SITE_URL}/brand/fen1-og.png`,
       email: CONTACT.email,
       telephone: CONTACT.phone,
     },

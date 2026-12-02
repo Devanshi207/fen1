@@ -6,7 +6,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Which kinds of work does it cover?",
-    a: "Aluminium and uPVC windows and doors, glass railing, and curtain wall in unitised, semi-unitised or stick-built form.",
+    a: "Aluminium and uPVC windows and doors, glass railing, and façades in unitised, semi-unitised or stick-built form.",
   },
   {
     q: "Does it connect to our saws and machines?",

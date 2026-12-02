@@ -52,8 +52,8 @@ describe("Workflow (scroll-driven)", () => {
     const io = stubObserver();
     const user = userEvent.setup();
     render(<Workflow />);
-    io.cross(2); // Estimation
-    const est = ROADMAP_STAGES[2];
+    io.cross(1); // Estimation
+    const est = ROADMAP_STAGES[1];
     await user.click(screen.getByRole("button", { name: `${est.title}, screen 2 of 3: open details` }));
     const dlg = screen.getByRole("dialog");
     expect(dlg).toHaveAttribute("aria-modal", "true");
@@ -61,9 +61,9 @@ describe("Workflow (scroll-driven)", () => {
     expect(dlg).toHaveTextContent(est.desc);
     expect(dlg).not.toHaveTextContent("Worked in");
     expect(dlg).toHaveTextContent(est.record);
-    expect(dlg).toHaveTextContent("Step 03 of 13");
+    expect(dlg).toHaveTextContent("Step 02 of 12");
     // it opens on the screen that was clicked
-    expect(dlg.querySelector(".flow-dlg-img")!.getAttribute("src")).toBe(STAGE_SCREENS["03"][1].src);
+    expect(dlg.querySelector(".flow-dlg-img")!.getAttribute("src")).toBe(STAGE_SCREENS["02"][1].src);
     expect(within(dlg).getByRole("button", { name: "Close" })).toHaveFocus();
     expect(document.body.style.overflow).toBe("hidden");
   });
@@ -85,7 +85,7 @@ describe("Workflow (scroll-driven)", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("moves through all 13 stages inside the dialog, and swaps between the three screens of a stage", async () => {
+  it("moves through all 12 stages inside the dialog, and swaps between the three screens of a stage", async () => {
     const user = userEvent.setup();
     render(<Workflow />);
     await user.click(screen.getByRole("button", { name: /screen 1 of 3: open details/ }));
@@ -160,7 +160,7 @@ describe("Workflow (scroll-driven)", () => {
     expect(STEP_SVH).toBeGreaterThanOrEqual(18);
     expect(STEP_SVH).toBeLessThanOrEqual(30);
     expect(rule(".wf3-stage")).toMatch(/position: sticky/);
-    expect(rule(".wf3-track")).toMatch(/calc\(var\(--n, 13\) \* var\(--step, 24svh\)/);
+    expect(rule(".wf3-track")).toMatch(/calc\(var\(--n, 12\) \* var\(--step, 24svh\)/);
   });
 
   it("has one invisible marker per stage, and the panel starts on the first stage", () => {
@@ -181,7 +181,7 @@ describe("Workflow (scroll-driven)", () => {
     expect(document.querySelector(".wf3-copy")).toHaveTextContent(ROADMAP_STAGES[5].record);
     expect(document.querySelector(".wf2-node.is-active")).toHaveTextContent("06");
     expect(document.querySelectorAll(".wf2-node.is-done")).toHaveLength(5);
-    expect((document.querySelector(".wf3-track") as HTMLElement).style.getPropertyValue("--p")).toBe(String(5 / 12));
+    expect((document.querySelector(".wf3-track") as HTMLElement).style.getPropertyValue("--p")).toBe(String(5 / 11));
     io.cross(1); // a small scroll back up while still inside the block moves back one stage at a time
     expect(document.querySelector(".wf3-title")).toHaveTextContent(ROADMAP_STAGES[1].title);
     expect(document.querySelectorAll(".wf2-node.is-done")).toHaveLength(1);
@@ -196,7 +196,7 @@ describe("Workflow (scroll-driven)", () => {
     });
   });
 
-  it("coming back up from the next section walks through the stages 13 to 1, the same as going down", () => {
+  it("coming back up from the next section walks through the stages 12 to 1, the same as going down", () => {
     const io = stubObserver();
     render(<Workflow />);
     for (let i = 0; i < ROADMAP_STAGES.length; i++) io.cross(i);
@@ -225,16 +225,16 @@ describe("Workflow (scroll-driven)", () => {
     expect(document.querySelector(".wf2-node.is-active")).toHaveTextContent("01");
   });
 
-  it("has one line and a bar of 13 segments for phones, which follow the stage", () => {
+  it("has one line and a bar of 12 segments for phones, which follow the stage", () => {
     const io = stubObserver();
     render(<Workflow />);
     const bar = () => [...document.querySelectorAll(".wf-m-bar span")];
     expect(bar()).toHaveLength(ROADMAP_STAGES.length);
     expect(document.querySelector(".wf-m-phase")).toHaveTextContent("Secure");
-    expect(document.querySelector(".wf-m-count")).toHaveTextContent("01 / 13");
+    expect(document.querySelector(".wf-m-count")).toHaveTextContent("01 / 12");
     io.cross(6);
     expect(document.querySelector(".wf-m-phase")).toHaveTextContent("Execute");
-    expect(document.querySelector(".wf-m-count")).toHaveTextContent("07 / 13");
+    expect(document.querySelector(".wf-m-count")).toHaveTextContent("07 / 12");
     expect(bar().filter((s) => s.className === "is-done")).toHaveLength(6);
     expect(bar()[6]).toHaveClass("is-now");
     // on a phone the circles and the phase bars give way to it
@@ -247,18 +247,18 @@ describe("Workflow (scroll-driven)", () => {
     const io = stubObserver();
     render(<Workflow />);
     const fill = () => [...document.querySelectorAll<HTMLElement>(".wf2-phases span")].map((el) => Number(el.style.getPropertyValue("--f")));
-    expect(fill()).toEqual([0.25, 0, 0, 0]); // step 1: a quarter of "Secure"
-    io.cross(3); // step 4 completes "Secure"
+    expect(fill()).toEqual([1 / 3, 0, 0, 0]); // step 1: a third of "Secure"
+    io.cross(2); // step 3 completes "Secure"
     expect(fill()).toEqual([1, 0, 0, 0]);
-    io.cross(4); // step 5 starts "Define"
+    io.cross(3); // step 4 starts "Define"
     expect(fill()).toEqual([1, 0.5, 0, 0]);
-    io.cross(5); // step 6 completes "Define"
+    io.cross(4); // step 5 completes "Define"
     expect(fill()).toEqual([1, 1, 0, 0]);
-    io.cross(10); // step 11 completes "Execute"
+    io.cross(9); // step 10 completes "Execute"
     expect(fill()).toEqual([1, 1, 1, 0]);
-    io.cross(11);
+    io.cross(10);
     expect(fill()).toEqual([1, 1, 1, 0.5]);
-    io.cross(12); // step 13 completes "Deliver"
+    io.cross(11); // step 12 completes "Deliver"
     expect(fill()).toEqual([1, 1, 1, 1]);
   });
 
@@ -275,7 +275,7 @@ describe("Workflow (scroll-driven)", () => {
     render(<Workflow />);
     const items = screen.getAllByRole("listitem").filter((li) => li.closest(".sr-only"));
     expect(items).toHaveLength(ROADMAP_STAGES.length);
-    expect(screen.getByRole("heading", { level: 2, name: "From Enquiry to Handover - One Connected ERP Workflow" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "From CRM to Handover - One Connected ERP Workflow" })).toBeInTheDocument();
     ROADMAP_STAGES.forEach((s, i) => expect(items[i]).toHaveTextContent(s.desc));
     for (const sel of [".wf-head", ".wf-m", ".wf2-phases", ".wf2-rail", ".wf3-copy"]) expect(document.querySelector(sel)).toHaveAttribute("aria-hidden", "true");
     expect(document.querySelector(".wf3-stage")).not.toHaveAttribute("aria-hidden");
@@ -327,7 +327,7 @@ describe("Workflow screens", () => {
     );
     render(<Workflow />);
     const all = Object.values(STAGE_SCREENS).flatMap((shots) => shots.map((s) => s.src));
-    expect(all).toHaveLength(39);
+    expect(all).toHaveLength(36);
     expect(fetched.sort()).toEqual([...all].sort());
     expect(document.querySelector(".wf3-shot img[loading]")).toBeNull();
   });
@@ -366,9 +366,9 @@ describe("Workflow screens", () => {
 });
 
 describe("demo ERP screens", () => {
-  it("ships 39 wireframe screens, clearly marked as demo images", () => {
+  it("ships 36 wireframe screens, clearly marked as demo images", () => {
     const files = readdirSync(join("public", "erp"));
-    expect(files).toHaveLength(39);
+    expect(files).toHaveLength(36);
     for (const f of files) {
       const svg = readFileSync(join("public", "erp", f), "utf8");
       expect(svg).toContain("DEMO IMAGE");

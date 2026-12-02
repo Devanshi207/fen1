@@ -152,9 +152,9 @@ describe("each thing is said on one page only", () => {
     await user.click(screen.getAllByRole("tab")[1]);
     expect(notes()).toEqual(SOLUTION_MODULES["glass-railing"].map((n) => n.name));
     await user.click(screen.getAllByRole("tab")[2]);
-    expect(notes()).toEqual(SOLUTION_MODULES["curtain-wall"].map((n) => n.name));
+    expect(notes()).toEqual(SOLUTION_MODULES.facades.map((n) => n.name));
     expect(screen.getByText("Modules it uses")).toBeInTheDocument();
-    expect(document.querySelectorAll(".sol-mods h4").length).toBe(SOLUTION_MODULES["curtain-wall"].length);
+    expect(document.querySelectorAll(".sol-mods h4").length).toBe(SOLUTION_MODULES.facades.length);
     expect(document.querySelectorAll(".sol-common .note")).toHaveLength(SOLUTIONS_INCLUDED.length);
   });
 

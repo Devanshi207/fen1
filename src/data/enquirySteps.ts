@@ -16,7 +16,7 @@ export const TOPIC_OPTIONS: (StepOption & { topic: Topic })[] = [
 export const BUSINESS_OPTIONS: StepOption[] = [
   { value: "Aluminium and uPVC windows and doors" },
   { value: "Glass railing" },
-  { value: "Curtain wall", hint: "Unitised, semi-unitised or stick-built" },
+  { value: "Façade", hint: "Unitised, semi-unitised or stick-built" },
   { value: "More than one of these" },
 ];
 

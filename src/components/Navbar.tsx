@@ -13,7 +13,7 @@ import MobileSheet, { PHONE } from "@/components/MobileSheet";
 const NAV_LINKS = [
   { name: "Home", href: "/", note: "The FEN1 overview" },
   { name: "About", href: "/about", note: "Why FEN1, and who is behind it" },
-  { name: "Solutions", href: "/solutions", note: "Windows and doors, glass railing, curtain wall, and the whole job" },
+  { name: "Solutions", href: "/solutions", note: "Windows and doors, glass railing, façade, and the whole job" },
   { name: "Training", href: "/training", note: "Getting your team up to speed" },
   { name: "Careers", href: "/careers", note: "Work with us" },
   { name: "Contact us", href: "/contact", note: "Enquire or book a meeting" },
@@ -66,7 +66,7 @@ export default function Navbar() {
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between">
           {/* FEN1 Brand Logo */}
           <Link href="/" aria-label="FEN1, home" onClick={toTopIfHere("/", pathname)} className="flex items-center">
-            <Image src="/brand/fen1-wordmark.svg" alt="FEN1" width={1136} height={393} priority className="h-10 sm:h-11 w-auto" />
+            <Image src="/brand/fen1-logo.svg" alt="FEN1" width={973} height={337} loading="eager" className="h-10 sm:h-11 w-auto" />
           </Link>
 
           {/* Page links, one click away on wide screens (the full-screen menu is for smaller ones) */}
@@ -79,7 +79,7 @@ export default function Navbar() {
                   href={link.href}
                   onClick={toTopIfHere(link.href, pathname)}
                   aria-current={isCurrentLink ? "page" : undefined}
-                  className={cn("nav-link text-sm font-medium", isCurrentLink ? "text-accent" : "text-muted hover:text-ink")}
+                  className={cn("nav-link text-sm font-medium", isCurrentLink ? "text-accent-text" : "text-muted hover:text-ink")}
                 >
                   {link.name}
                 </Link>
@@ -125,7 +125,7 @@ export default function Navbar() {
                       onFocus={() => setHovered(link.name)}
                       className="flex items-center gap-4 py-2.5 sm:py-4 border-b border-line-soft group"
                     >
-                      <span className="text-xs font-semibold text-accent tabular-nums w-6">0{i + 1}</span>
+                      <span className="text-xs font-semibold text-accent-text tabular-nums w-6">0{i + 1}</span>
                       <span>
                         <span
                           data-current={link.href === pathname}
@@ -135,7 +135,7 @@ export default function Navbar() {
                         </span>
                         <span className="block text-xs sm:text-sm text-muted mt-1">{link.note}</span>
                       </span>
-                      <ArrowRight className="ml-auto w-5 h-5 text-accent -translate-x-3 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                      <ArrowRight className="ml-auto w-5 h-5 text-accent-text -translate-x-3 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                     </Link>
                   </li>
                 ))}
@@ -153,7 +153,7 @@ export default function Navbar() {
                     alt=""
                     fill
                     sizes="50vw"
-                    priority={i === 0}
+                    loading={i === 0 ? "eager" : "lazy"}
                     className="object-cover transition-[opacity,transform] duration-700 ease-out"
                     style={{ opacity: shown ? 1 : 0, transform: shown ? "scale(1)" : "scale(1.08)", objectPosition: slide.position }}
                   />

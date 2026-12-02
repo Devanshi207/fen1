@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { toTopIfHere } from "@/lib/toTop";
 import Image from "next/image";
 import { ArrowRight, X } from "lucide-react";
-import { CONTACT } from "@/data/contact";
+import { CONTACT, SOCIAL } from "@/data/contact";
+import SocialIcon from "@/components/SocialIcon";
 
 const LEGAL = {
   privacy: {
@@ -53,7 +54,7 @@ function LegalDialog({ id, onClose }: { id: LegalKey; onClose: () => void }) {
       <div role="dialog" aria-modal="true" aria-label={doc.title} onClick={(e) => e.stopPropagation()} className="w-full max-w-lg rounded-2xl bg-card p-6 sm:p-8 border border-line-soft shadow-[0_24px_48px_-28px_color-mix(in_srgb,var(--ink)_35%,transparent)] text-ink">
         <div className="flex items-start justify-between gap-4">
           <h2 className="text-[length:var(--fs-h3)] font-semibold tracking-tight">{doc.title}</h2>
-          <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close" className="shrink-0 [&>svg]:!transform-none active:!transform-none rounded-md border border-line-soft p-1.5 text-muted transition-colors hover:border-accent hover:text-accent">
+          <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close" className="shrink-0 [&>svg]:!transform-none active:!transform-none rounded-md border border-line-soft p-1.5 text-muted transition-colors hover:border-accent hover:text-accent-text">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -62,7 +63,7 @@ function LegalDialog({ id, onClose }: { id: LegalKey; onClose: () => void }) {
             <li key={p}>{p}</li>
           ))}
         </ul>
-        <Link href="/contact#question" onClick={onClose} className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-accent">
+        <Link href="/contact#question" onClick={onClose} className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-accent-text foot-link">
           <span>Questions? Contact us</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
@@ -83,28 +84,37 @@ export default function Footer() {
           {/* Brand Col */}
           <div className="col-span-2 md:col-span-4 space-y-4">
             <Link href="/" aria-label="FEN1, home" onClick={toTopIfHere("/", pathname)} className="inline-flex">
-              <Image src="/brand/fen1-wordmark.svg" alt="FEN1" width={1136} height={393} className="h-14 w-auto" />
+              <Image src="/brand/fen1-logo.svg" alt="FEN1" width={973} height={337} className="h-14 w-auto" />
             </Link>
             <p className="text-sm text-muted max-w-sm leading-relaxed">
               ERP for the fenestration industry, from Kyozon.
             </p>
+            <ul className="social" aria-label="Kyozon on social media">
+              {SOCIAL.map((s) => (
+                <li key={s.id}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Kyozon on ${s.name} (opens in a new tab)`} title={s.name} className="social-link">
+                    <SocialIcon id={s.id} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Column 2: Solutions */}
           <div className="col-span-1 md:col-span-2 space-y-3">
-            <span className="text-[13px] text-accent block font-medium">
+            <span className="foot-head text-[13px] text-accent-text block font-medium">
               Solutions
             </span>
             <ul className="space-y-1.5 text-xs">
               <li><Link href="/solutions#windows-doors" className="hover:text-ink transition-colors">Windows & Doors</Link></li>
               <li><Link href="/solutions#glass-railing" className="hover:text-ink transition-colors">Glass Railing</Link></li>
-              <li><Link href="/solutions#curtain-wall" className="hover:text-ink transition-colors">Curtain Wall</Link></li>
+              <li><Link href="/solutions#facades" className="hover:text-ink transition-colors">Façade</Link></li>
             </ul>
           </div>
 
           {/* Column 3: Resources */}
           <div className="col-span-1 md:col-span-2 space-y-3">
-            <span className="text-[13px] text-accent block font-medium">
+            <span className="foot-head text-[13px] text-accent-text block font-medium">
               Resources
             </span>
             <ul className="space-y-1.5 text-xs">
@@ -117,12 +127,12 @@ export default function Footer() {
 
           {/* Column 4: About us & Legal */}
           <div className="col-span-1 md:col-span-2 space-y-3">
-            <span className="text-[13px] text-accent block font-medium">
+            <span className="foot-head text-[13px] text-accent-text block font-medium">
               About us
             </span>
             <ul className="space-y-1.5 text-xs">
               <li><Link href="/about" className="hover:text-ink transition-colors">About FEN1</Link></li>
-              <li className="pt-2 text-[13px] text-accent font-medium">Legal</li>
+              <li className="foot-head pt-2 text-[13px] text-accent-text font-medium">Legal</li>
               <li><button type="button" onClick={() => setLegal("privacy")} className="text-xs hover:text-ink transition-colors cursor-pointer">Privacy policy</button></li>
               <li><button type="button" onClick={() => setLegal("terms")} className="text-xs hover:text-ink transition-colors cursor-pointer">Terms of service</button></li>
               <li><button type="button" onClick={() => setLegal("security")} className="text-xs hover:text-ink transition-colors cursor-pointer">Enterprise security</button></li>
@@ -131,7 +141,7 @@ export default function Footer() {
 
           {/* Column 5: Contact us */}
           <div className="col-span-1 md:col-span-2 space-y-3">
-            <span className="text-[13px] text-accent block font-medium">
+            <span className="foot-head text-[13px] text-accent-text block font-medium">
               Contact us
             </span>
             <ul className="space-y-1.5 text-xs">

@@ -50,7 +50,7 @@ Copy `.env.example` to `.env.local` and set:
 | --------------- | ----------------------------------------------------------------- |
 | `/`             | Home: the hero with the BAU 2027 meeting and its video, and a table of what goes wrong without one system against the FEN1 way |
 | `/about`        | About FEN1: Why FEN1 (speed, simplicity, performance, industry expertise), the director's profile and the foundations underneath the modules |
-| `/solutions`    | What every solution includes, Windows & Doors, Glass Railing and Curtain Wall as tabs (each with the modules it uses); above them, the whole job from enquiry to handover, stage by stage (the Workflow) |
+| `/solutions`    | What every solution includes, Windows & Doors, Glass Railing and Façade as tabs (each with the modules it uses); above them, the whole job from CRM to handover, stage by stage (the Workflow) |
 | `/training`     | Training by role |
 | `/careers`      | Careers: open roles and the job application |
 | `/contact`      | Contact us: the enquiry, with a demo, a question or a meeting request |
@@ -64,7 +64,7 @@ Copy `.env.example` to `.env.local` and set:
 Each part is a page of its own (a folder in `src/app/(site)`), and the header and footer are shared (`src/app/(site)/layout.tsx`).
 The header links are `/`, `/about`, `/solutions`, `/training`, `/careers` and `/contact`; the current page is read from the
 address (`usePathname`), and each page has its own title. Links into the middle of a page keep their `#`: `/solutions#windows-doors`,
-`#glass-railing` and `#curtain-wall` open that industry, `/training#roles` scrolls to the roles, and `/contact#demo`, `#meeting` or `#question`
+`#glass-railing` and `#facades` open that industry, `/training#roles` scrolls to the roles, and `/contact#demo`, `#meeting` or `#question`
 pick the first answer of the enquiry, opening on the second question. The old addresses `/request-demo` (to `/contact#demo`) and
 `/products` and the former `/erp` page (both to `/solutions`), and the former `/why-fen1` page (to `/about`) redirect.
 
@@ -100,7 +100,7 @@ All site copy that repeats lives in `src/data/`, so pages never hard-code lists:
 - `erpContent.ts`: short notes (a name and two or three sentences) for the pages, taken from the ERP's own module and submodule names. Each fact is told once, on the page it belongs to: Home has the problems-against-answers table (`aboutContent.ts`), Solutions has what every solution includes, each industry's modules and the Workflow (`roadmap.ts`), About has Why FEN1 (speed, simplicity, performance and industry expertise), the director's profile and the foundations, Training has what each role does (`trainingContent.ts`), and Careers has the product areas people would work on. The only figure is the director's "over 25 years", as given by the company; the director has no name or photo on the site because none was supplied. `tests/erp-content.test.tsx` keeps every note at two or three sentences and fails if any sentence, or any run of seven words, appears in two blocks.
 - `modules.ts`: the 17 ERP modules. They are no longer listed on the page (the Solutions section does not show them); the data and the `ModuleList` component are kept for later
 - `solutions.ts`: the industry solutions
-- `roadmap.ts`: the 13 roadmap stages on the home page, in display order
+- `roadmap.ts`: the 12 roadmap stages on the home page, in display order
 - `homeContent.ts` also holds **Our clients** (`CLIENTS`): to add a client, put its logo in `public/clients` and add one line
   with the logo's pixel size. Add a company only with its permission.
 - `homeContent.ts` also holds **Sarvaika** (`SARVAIKA`): the words about the AI assistant inside the ERP, shown on the home page.
@@ -133,17 +133,20 @@ tests/            Vitest + Testing Library
   module icons are coloured by their module group, with a legend; Careers is ice blue with violet; the footer is ice blue. Gradients are used only for the hero headline accent, primary
   buttons, the window-frame outline and the workflow line: never as glows, orbs or glass, and not on every
   section. `tests/theme.test.ts` enforces the palette, no dark backgrounds and no radial or conic gradients.
-- **Colour (from 29 November 2026).** The one accent is the logo's bronze, set in `src/config/theme.config.ts`: a darker bronze
-  (`accent`) for buttons, links and small text, and the logo's own (`accentMark`, `brand`) for lines and marks. The upright hexagon of
-  the logo marks numbers and lists. `mockups/reference-style-mockup.html` is a layout study only and is not part of the site. The
-  older colour notes above describe an earlier look.
-- The logo is `public/brand/fen1-wordmark.svg`: a bronze hexagon with the name Fen1 beside it, taken shape for shape from the
-  supplied PDF (`src/app/icon.png`, the browser tab icon, is the hexagon alone). It is used in the header, the footer, the admin
-  header, the brochure, the demo screen in the PC photo and the last scene of the BAU video. The top bar uses the logo's own white
-  background (`headerBg` in the theme config) and its bronze (`brand`) for the line under the current page and the Menu button.
-  The opening splash (`public/brand/fen1-splash.html`) animates the same shapes: the hexagon closes from top and bottom, its side
-  stripes slide in, then the four letters. `fen1-wordmark-animation.svg`, `fen1-splash-previous.html` and the pictures and videos
-  in `brand-export/` still show the earlier black logo.
+- **Colour (from 1 December 2026).** The one accent is the logo's yellow, #FEC315, set in `src/config/theme.config.ts`: buttons, lines,
+  borders and marks are yellow with dark words on them (`accent`, `accentMark`, `brand`). Yellow words cannot be read on white, so
+  links and small labels use the black of the logo's name (`accentText`), set apart by a yellow line where needed. The upright
+  hexagon of the logo marks numbers and lists. The mockup files were removed on 1 December 2026. The older colour notes above describe an earlier look.
+- The textured grey (#38383A, `stone` in the theme config, with the grain in `public/brand/fen1-grey-texture.webp`) is used on the
+  last scene of the BAU video and on the "Book a meeting at the fair" button on Home (`.btn-stone`).
+- The logo is `public/brand/fen1-logo.svg`: a yellow hexagon with the name Fen1 in black beside it, traced from the supplied picture
+  (`src/app/icon.png`, the browser tab icon, is the hexagon alone). It is used in the header, the footer, the admin header, the
+  brochure, the link-sharing picture, the demo screen in the PC photo and the last scene of the BAU video. That scene uses the logo
+  made for dark grounds (yellow hexagon, white name) with white words: the lime ground turns into a textured grey as the logo comes
+  in and turns back before the video starts over (encoded and labelled as BT.709, so browsers show the colours as drawn). The top bar uses the logo's white background (`headerBg` in the theme config) and its yellow
+  (`brand`) for the line under the current page and the Menu button. The opening splash (`public/brand/fen1-splash.html`) animates the
+  same shapes: the hexagon closes from top and bottom, its side stripes slide in, then the four letters. Earlier logos are no longer
+  in the project (removed on 1 December 2026).
 - Clicking a link scrolls so a part's first line lands just under the header: each section's stop point is worked out from its own top
   padding (`--pad` in `sections.css`), so changing a section's padding does not bring back a big gap.
 - Design rules (from an Unslop design review, kept in `tests/theme.test.ts` so they do not drift): one accent, the brand blue, and no
@@ -161,10 +164,10 @@ tests/            Vitest + Testing Library
   else in the code (`tests/theme.test.ts` checks this).
 - The Home page sections (the hero line, Sarvaika, machines and systems, the BAU meeting and our clients) read their words from `src/data/homeContent.ts`, and the Contact page's FAQ from `src/data/faqContent.ts`; the modules, industries and stages come from `data/modules.ts`,
   `data/solutions.ts` and `data/roadmap.ts`. `NAMED_INTEGRATIONS` stays empty until there are machine, CAD or accounting names you can stand behind; nothing is shown for an empty list. The hero shows the BAU 2027 meeting (`BAU` in the same file) and the video
-  `public/video/bau-2027-story-web-720.mp4`; after the fair, change or remove both in `HomeSection.tsx`.
+  `public/video/bau-2027-story-fen1-grey-720.mp4`; after the fair, change or remove both in `HomeSection.tsx`.
 - Search and sharing: set `NEXT_PUBLIC_SITE_URL` (for example `https://www.example.com`) where the site runs, so the canonical links, the
   social preview tags, `sitemap.xml` and the structured data use the real address (`src/lib/site.ts`). The preview picture is
-  `public/brand/og-image.png`. The brochure is `public/downloads/FEN1-brochure.pdf`, printed from `brochure/FEN1-brochure.html` with Chrome
+  `public/brand/fen1-og.png`. The brochure is `public/downloads/FEN1-brochure.pdf`, printed from `brochure/FEN1-brochure.html` with Chrome
   (`chrome --headless --no-pdf-header-footer --print-to-pdf=public/downloads/FEN1-brochure.pdf brochure/FEN1-brochure.html`).
 - Technical-drawing details: `.tech-grid` (hairline blueprint grid), plus the engineering-line animation of the opening FEN1 mark.
 - Navigation: header links from 1024px. On tablets (768 to 1023px) a Menu button wipes a full-screen panel down from the
@@ -192,20 +195,20 @@ tests/            Vitest + Testing Library
   - There is no window drawing and no photograph on any page (only the images in the full-screen menu remain).
   - **Workflow** (`Workflow`, data in `src/data/roadmap.ts`; it is on the Solutions page, at the top, above the industry tabs): driven by scrolling. The only things to click are the ERP screens: selecting one opens the stage in a dialog (`StageDialog`), with the screen larger and the stage's description, the module it is worked in and the record it leaves, plus Previous / Next step through all 13 stages, a switch between the stage's three screens, and Escape, Close or a click outside to close (the page behind does not scroll while it is open). It
     is a tall block (about four screens of scrolling in all, a quarter of a screen per stage) with one panel held in place
-    (`position: sticky`) while you scroll past it; the stage changes as you go: scrolling down walks through stages 1 to 13, and coming back up from the next section (Solutions) shows step 1 at once and shrinks the block to one screen, so Home is one scroll away instead of four (it grows back once you are above it); this is the same on every screen size. The page scrolls as normal and nothing captures the
-    wheel. The stage comes from 13 invisible markers and an `IntersectionObserver` (no scroll listener, and it re-renders only when
-    the stage changes). The 13 numbers along the top and the line between them show where you are; they are not buttons. On a phone (760px and narrower) the circles give way to one line (the phase and "05 / 13") over a bar of 13 segments, and the screens stack, the main one across the width and the other two under it; on a short phone only the main screen shows, and on a phone held sideways the copy sits beside the screens. Each
+    (`position: sticky`) while you scroll past it; the stage changes as you go: scrolling down walks through stages 1 to 12, and coming back up from the next section (Solutions) shows step 1 at once and shrinks the block to one screen, so Home is one scroll away instead of four (it grows back once you are above it); this is the same on every screen size. The page scrolls as normal and nothing captures the
+    wheel. The stage comes from 12 invisible markers and an `IntersectionObserver` (no scroll listener, and it re-renders only when
+    the stage changes). The 12 numbers along the top and the line between them show where you are; they are not buttons. On a phone (760px and narrower) the circles give way to one line (the phase and "04 / 12") over a bar of 12 segments, and the screens stack, the main one across the width and the other two under it; on a short phone only the main screen shows, and on a phone held sideways the copy sits beside the screens. Each
     stage shows its description, the module it is worked in, the record it leaves and three ERP screens in a row: the main one
     big in the middle, a smaller one on each side. Point at any of them and it grows while the other two shrink and blur (pure
     CSS, `.wf3-shots`). For screen readers the whole workflow is a plain list.
   - **ERP screens** (`src/data/stageScreens.ts`): RIGHT NOW THESE ARE DEMO IMAGES, wireframe placeholders in `public/erp/` (three
     per stage, 39 in all, marked "Demo image" on the picture, showing no data). To use real FEN1 screenshots, drop them in
     `public/erp/` and change the file names in that one data file (three per stage, 16:10 works best).
-  - **Solutions** (`SolutionsSection`): the three industries (aluminium and uPVC windows and doors, glass railing, curtain wall) as tabs, each with its own photograph (`SOLUTION_PHOTOS` in
+  - **Solutions** (`SolutionsSection`): the three industries (aluminium and uPVC windows and doors, glass railing, façade) as tabs, each with its own photograph (`SOLUTION_PHOTOS` in
     `src/data/gallery.ts`). The photos are stacked; choosing an industry wipes its photo in over the last one from alternating
     sides while it settles from 1.03 to 1, and the text enters after it. The industry tabs and an up / down arrow pair stay in
     view while you read (sticky), and choosing an industry from further down brings its photo back into view. Nothing is pinned,
-    there is no scroll engine. Each industry shows its workflow as one line of text with arrows. The first industry is called Windows & Doors, with "Aluminium and uPVC" in smaller letters.
+    there is no scroll engine. Industry panels have no row of stages (removed on 1 December 2026). The first industry is called Windows & Doors, with "Aluminium and uPVC" in smaller letters.
   - **Careers** (`CareersSection`) follows what fenestration employers actually hire for (estimating, fabrication and production,
     glazing and installation, project management), plus software roles and early careers. It lists no vacancies, salaries or
     benefits it does not have, and its form posts to the same webhook as `careers`.
@@ -276,4 +279,4 @@ Photographs are card-sized, like the small captioned images on a trade software 
 
 - The Contact page shows a QR code (drawn as SVG by `qrcode-generator`, no outside service) that opens `/book`. The address comes from `NEXT_PUBLIC_SITE_URL` if set, otherwise from the address the site is being viewed at, so set `NEXT_PUBLIC_SITE_URL` in production if the code is shown on a screen that is not the public address. The booking is saved on the site (the slot is held in the database, so it needs Upstash Redis on Vercel); nothing is written to an outside calendar. The days and times offered (Monday to Friday, 10:00 to 16:00 in the listed times, from tomorrow for 60 days, labelled IST) are set in one place, `src/lib/slots.ts`.
 - A wizard question can set `other: "label"` to add an "Other" choice that opens a box to write your own answer. No form uses it at the moment (the Careers application is now only the person's details, with no questions); an answer is sent as `Other: what they wrote`.
-- On Solutions each industry opens as one wide panel with no photograph: the problem and the answer side by side, the job as a row of steps, the modules in four columns and the benefits in a row.
+- On Solutions each industry opens as one wide panel with no photograph: the problem and the answer side by side, how a job runs, the modules in four columns and the benefits in a row.

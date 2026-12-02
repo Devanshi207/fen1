@@ -49,9 +49,10 @@ describe("Footer", () => {
     expect(document.querySelector("footer")!.innerHTML).not.toMatch(/\buppercase\b/);
   });
 
-  it("does not mention façades", () => {
+  it("links to the third industry by its name, Façade", () => {
     render(<Footer />);
-    expect(document.body.textContent).not.toMatch(/fa[cç]ade/i);
+    expect(screen.getByRole("link", { name: "Façade" })).toHaveAttribute("href", "/solutions#facades");
+    expect(document.body.textContent).not.toMatch(/curtain wall/i);
   });
 
   it("opens each legal note in place and closes it with Escape", async () => {

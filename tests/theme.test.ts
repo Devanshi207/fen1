@@ -17,17 +17,17 @@ const ALL_FILES = sources("src").map((path) => ({ path, text: readFileSync(path,
 const FILES = ALL_FILES.filter(({ path }) => !/src[\/]config[\/]theme\.config\.ts$/.test(path));
 const CONFIG = readFileSync(join("src", "config", "theme.config.ts"), "utf8");
 
-/** The light palette: white and warm near-whites, near-black text, the logo's bronze as the one accent, and the status colours. */
+/** The light palette: white and warm near-whites, near-black text, the logo's yellow as the one accent, and the status colours. */
 const ALLOWED = new Set(
   [
-    "FFFFFF", "F8F6F1", "F5F1E9", "F3ECDD", "E9E3D6", // page, warm near-whites, the soft tint and border
+    "FFFFFF", "F8F7F3", "F7F6F1", "FFF4CC", "ECE9DF", // page, warm near-whites, the soft tint and border
     "171410", "57534A", "6F6A5F", // text
-    "7A6232", "5E4B24", // the accent (darker bronze) and its hover step
+    "FEC315", "E5AB00", // the logo's own yellow and its hover step
+    "38383A", // the textured grey
     "000000", // the QR code and alpha masks
     "27A66B", "1E7F52", // green (and its readable text tone)
     "F2A23A", "9A6511", // amber (and its readable text tone)
     "A85E55", "FBEAE8", "E8B9B4", // error
-    "A48850", // the logo's own bronze: lines and marks
   ].map((h) => h.toUpperCase())
 );
 
@@ -55,14 +55,17 @@ describe("light theme with one accent", () => {
     expect(stray).toEqual([]);
   });
 
-  it("uses the logo's bronze as the accent, with no blue left in the theme config", () => {
+  it("uses the logo's yellow as the accent with dark words on it, and no blue is left in the theme config", () => {
     const css = CONFIG.toLowerCase();
-    expect(css).toMatch(/accent: "#7a6232"/);
-    expect(css).toMatch(/accentmark: "#a48850"/);
-    for (const hex of ["#27a66b", "#f2a23a", "#f8f6f1", "#f3ecdd"]) expect(css).toContain(hex);
+    expect(css).toMatch(/accent: "#fec315"/);
+    expect(css).toMatch(/accenttext: "#171410"/);
+    expect(css).toMatch(/onaccent: "#171410"/);
+    expect(css).toMatch(/accentmark: "#fec315"/);
+    for (const hex of ["#27a66b", "#f2a23a", "#f8f7f3", "#fff4cc"]) expect(css).toContain(hex);
     for (const [, h] of css.matchAll(/#([0-9a-f]{6})\b/g)) {
       const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
-      expect(b - Math.max(r, g), `#${h} is blue`).toBeLessThanOrEqual(0);
+      // (two steps of blue is still a neutral grey: the textured grey, #38383a, is one)
+      expect(b - Math.max(r, g), `#${h} is blue`).toBeLessThanOrEqual(2);
     }
   });
 

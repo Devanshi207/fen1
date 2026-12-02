@@ -11,6 +11,7 @@
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
   --color-accent-mark: var(--accent-mark);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
@@ -102,7 +103,7 @@ nextjs-portal, #nextjs-dev-tools, [data-nextjs-dev-tools], [data-nextjs-toast], 
 .rounded-xl { border-radius: var(--radius-md); }
 .rounded-2xl { border-radius: var(--radius-lg); }
 
-/* Primary buttons and chips: solid bronze, a darker step on hover */
+/* Primary buttons and chips: solid yellow with dark words, a darker step on hover */
 .bg-accent {
   background-color: var(--accent);
   color: var(--on-accent) !important;
@@ -128,8 +129,13 @@ nextjs-portal, #nextjs-dev-tools, [data-nextjs-dev-tools], [data-nextjs-toast], 
    =================================================================== */
 header { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); box-shadow: 0 1px 0 var(--line); }
 footer { padding-bottom: env(safe-area-inset-bottom); }
-/* the footer opens with a bronze rule, the mirror of the line under the current page in the top bar */
+/* the footer opens with a yellow rule, the mirror of the line under the current page in the top bar */
 footer.border-t { border-top: 2px solid var(--brand); }
+/* the social icons under the footer logo: finger-sized squares that fill with the logo's yellow */
+.social { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+footer .social-link { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-button); background: var(--card); color: var(--ink); transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease); }
+footer .social-link:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.social-link svg { width: 1.25rem; height: 1.25rem; }
 
 /* ===================================================================
    Layout helpers
@@ -168,9 +174,9 @@ footer.border-t { border-top: 2px solid var(--brand); }
 /* The link under the pointer stays sharp, the others fall back */
 .menu-links > li { transition: opacity 0.3s, filter 0.3s; }
 .menu-links > li[data-dim="true"] { opacity: 0.3; }
-.menu-links a:hover .menu-link-text { color: var(--accent); transform: translateX(10px); }
+.menu-links a:hover .menu-link-text { color: var(--accent-text); transform: translateX(10px); }
 .menu-link-text { font-family: var(--font-display); transition: color 0.3s, transform 0.45s var(--ease); display: inline-block; }
-.menu-link-text[data-current="true"] { color: var(--accent); }
+.menu-link-text[data-current="true"] { color: var(--accent-text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 0.12em; text-underline-offset: 0.18em; }
 
 /* The side timeline and cursor furniture stay out of the way while the menu is open */
 
@@ -188,11 +194,11 @@ a[class~="rounded-full"], button[class~="rounded-full"] { border-radius: var(--r
 /* one icon set, one stroke */
 .lucide { stroke-width: 1.5; }
 
-/* a visible focus ring for keyboard users, in the accent */
-:where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* a visible focus ring for keyboard users, dark so that it shows on white and on yellow */
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* the logo follows the theme (a dark logo on light pages, turned white by the theme on dark pages) */
-img[src*="/brand/fen1-wordmark"] { filter: var(--logo-filter, none); }
+img[src*="/brand/fen1-logo"] { filter: var(--logo-filter, none); }
 
 /* ---------- The menu on phones: a round button in the bottom right corner and the sheet it slides up (components/MobileSheet) ---------- */
 .msheet { display: none; }
@@ -210,7 +216,7 @@ img[src*="/brand/fen1-wordmark"] { filter: var(--logo-filter, none); }
 .msheet-handle i { width: 2.75rem; height: 0.3125rem; border-radius: 999px; background: var(--line-strong); }
 .msheet-panel ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .msheet-panel li a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; height: 5.75rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); font-size: var(--fs-small); text-align: center; opacity: 0; translate: 0 0.875rem; transition: opacity 0.3s, translate 0.4s var(--ease); }
-.msheet-panel li svg { width: 1.375rem; height: 1.375rem; color: var(--accent); }
+.msheet-panel li svg { width: 1.375rem; height: 1.375rem; color: var(--accent-text); }
 .msheet-panel li a[aria-current="page"] svg { color: inherit; }
 .msheet-panel li a[aria-current="page"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .msheet-book { display: flex; align-items: center; justify-content: center; height: 3.125rem; margin-top: 0.75rem; border-radius: 0.875rem; background: var(--accent); color: var(--on-accent); font-size: var(--fs-body); }

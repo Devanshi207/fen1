@@ -8,7 +8,6 @@ export interface IndustrySolution {
   subtitle: string;
   challenge: string;
   solutionSummary: string;
-  workflow: string[];
   operationalJourney: {
     step: string;
     action: string;
@@ -26,22 +25,8 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     title: "Windows & Doors",
     parts: "Aluminium and uPVC",
     subtitle: "High-volume and bespoke residential and commercial systems",
-    challenge:
-      "Errors in manual profile take-off, wrong mitre-saw cutting angles, miscalculated corner-crimping tolerances and dealer pricing that is not linked to the job all lead to high scrap and lost margin.",
-    solutionSummary:
-      "FEN1 standardises the whole window and door operation, from parametric CAD dimensioning and dynamic wind-load validation to automated G-code saw-file export and progressive dealer billing.",
-    workflow: [
-      "CRM",
-      "ESTIMATION",
-      "SURVEY",
-      "DESIGN",
-      "PROJECT",
-      "PURCHASE",
-      "PRODUCTION",
-      "QUALITY",
-      "LOGISTICS",
-      "INSTALLATION",
-    ],
+    challenge: "Manual take-off and cutting mistakes waste material and reduce your margin.",
+    solutionSummary: "FEN1 works out materials and cutting lists from your product data and sends them to the saws, with no retyping.",
     operationalJourney: [
       { step: "01. Enquiry and takeoff", action: "The estimator reviews the drawings, picks the product series and prepares the cost estimate for the quotation.", module: "ESTIMATION" },
       { step: "02. Site survey", action: "The surveyor records the measurements and photos of every opening on site and files the survey report.", module: "SURVEY" },
@@ -62,11 +47,8 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     number: "02",
     title: "Glass Railing",
     subtitle: "Balustrades, balconies, staircases and terraces",
-    challenge:
-      "Every run is made to fit its site. Glass sizes, post and clamp positions and fixings depend on exact measurements, so a single survey error means glass has to be re-ordered while the installer waits.",
-    solutionSummary:
-      "FEN1 turns site measurements into shop drawings and a bill of materials, orders toughened or laminated glass to size, and tracks every panel from order to fixing on site.",
-    workflow: ["CRM", "ESTIMATION", "SURVEY", "DESIGN", "PURCHASE", "PRODUCTION", "QUALITY", "INSTALLATION"],
+    challenge: "One wrong site measurement means glass is ordered again while the installer waits.",
+    solutionSummary: "FEN1 carries site measurements into drawings and glass orders, then tracks every panel until it is fixed.",
     operationalJourney: [
       { step: "01. Quote from the run", action: "The estimator prices each run by length, glass type and fixing system, and the quotation follows from that.", module: "ESTIMATION" },
       { step: "02. Measure the site", action: "The surveyor records each run, level and fixing point on site, and the figures go straight to design.", module: "SURVEY" },
@@ -82,17 +64,14 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     ],
   },
   {
-    id: "curtain-wall",
-    slug: "curtain-wall",
+    id: "facades",
+    slug: "facades",
     number: "03",
-    title: "Curtain Wall",
+    title: "Façade",
     parts: "Unitised, semi-unitised and stick-built",
-    subtitle: "Curtain wall systems for commercial and high-rise buildings",
-    challenge:
-      "A curtain wall is made of thousands of parts and units that must arrive in sequence and fit within tight tolerances, so one late or incorrect component can delay the whole programme.",
-    solutionSummary:
-      "FEN1 breaks the curtain wall into units and components, plans purchasing and production against the installation programme, and tracks each unit from the factory to its place on the building.",
-    workflow: ["CRM", "ESTIMATION", "SURVEY", "DESIGN", "PROJECT", "PURCHASE", "PRODUCTION", "QUALITY", "LOGISTICS", "INSTALLATION"],
+    subtitle: "Façade systems for commercial and high-rise buildings",
+    challenge: "Among thousands of parts, one that is late or wrong can delay the whole installation.",
+    solutionSummary: "FEN1 plans purchasing and production around the installation programme and tracks every unit to the building.",
     operationalJourney: [
       { step: "01. Estimate by system", action: "Estimation prices unitised, semi-unitised and stick-built systems from the same elevations.", module: "ESTIMATION" },
       { step: "02. Detail and release", action: "Design produces shop drawings and part lists, released in the order the site needs them.", module: "DESIGN" },

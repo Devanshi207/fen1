@@ -172,10 +172,10 @@ describe("SolutionsSection", () => {
     expect(screen.getByRole("tabpanel")).toHaveTextContent(INDUSTRY_SOLUTIONS[2].title);
   });
 
-  it("opens an industry when a link points at it (#curtain-wall)", async () => {
-    window.history.replaceState(null, "", "/#curtain-wall");
+  it("opens an industry when a link points at it (#facades)", async () => {
+    window.history.replaceState(null, "", "/#facades");
     render(<SolutionsSection />);
-    await vi.waitFor(() => expect(screen.getByRole("tabpanel")).toHaveTextContent("Curtain Wall"));
+    await vi.waitFor(() => expect(screen.getByRole("tabpanel")).toHaveTextContent("Façade"));
   });
 
   it("has an anchor for every industry, and no list of the ERP modules", () => {
@@ -204,16 +204,16 @@ describe("SolutionsSection", () => {
 });
 
 describe("Solutions workflow", () => {
-  it("shows the stages as one line of plain words in sentence case, joined by arrows drawn in CSS, not boxes, capitals or screens", () => {
+  it("has no row of stages in any industry panel: the whole job is the Workflow above, and the panel keeps how a job runs", async () => {
+    const user = userEvent.setup();
     render(<SolutionsSection />);
-    const chain = document.querySelector(".sol-chain") as HTMLElement;
-    expect(chain.textContent).toContain("CRM");
-    expect(chain.textContent).toContain("Estimation");
-    expect(chain.textContent).not.toMatch(/ESTIMATION|→/);
-    expect(chain.querySelector("button, [class*='rounded']")).toBeNull();
-    const css = readFileSync(join("src", "app", "sections.css"), "utf8");
-    expect(/\.sol-chain \{[^}]*\}/.exec(css)![0]).not.toMatch(/letter-spacing|uppercase/);
-    expect(document.querySelector(".sol-flow, .sol-flow-card, [role='dialog']")).toBeNull();
+    for (const tab of screen.getAllByRole("tab")) {
+      await user.click(tab);
+      const panel = screen.getByRole("tabpanel");
+      expect(within(panel).queryByRole("list", { name: "Stages of a job" })).toBeNull();
+      expect(panel).toHaveTextContent("How a job runs");
+    }
+    expect(document.querySelector(".sol-chain, .sol-flow, .sol-flow-card, [role='dialog']")).toBeNull();
   });
 });
 
@@ -247,12 +247,12 @@ describe("AboutSection", () => {
   it("the Workflow is on Solutions and not on Home, so the whole job is told once, above the industry tabs", () => {
     const { unmount } = render(<Page />);
     expect(document.getElementById("roadmap")).toBeNull();
-    expect(document.body).not.toHaveTextContent("From Enquiry to Handover - One Connected ERP Workflow");
+    expect(document.body).not.toHaveTextContent("From CRM to Handover - One Connected ERP Workflow");
     unmount();
     render(<SolutionsPage />);
     const roadmap = document.getElementById("roadmap")!;
     expect(roadmap).toBeTruthy();
-    expect(screen.getByText("From Enquiry to Handover - One Connected ERP Workflow", { selector: ".wf3-heading" })).toBeInTheDocument();
+    expect(screen.getByText("From CRM to Handover - One Connected ERP Workflow", { selector: ".wf3-heading" })).toBeInTheDocument();
     expect(roadmap.compareDocumentPosition(document.getElementById("solutions")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
@@ -323,9 +323,9 @@ describe("editorial audit of the whole page", () => {
     expect(video.muted).toBe(true);
     expect(video.loop).toBe(true);
     expect(video.getAttribute("poster")).toBe("/video/bau-2027-official-poster-1080.jpg");
-    expect(video.querySelector("source")).toHaveAttribute("src", "/video/bau-2027-story-web-720.mp4");
+    expect(video.querySelector("source")).toHaveAttribute("src", "/video/bau-2027-story-fen1-grey-720.mp4");
     expect(video.closest(".hero-split")).not.toBeNull();
-    for (const f of ["bau-2027-story-web-720.mp4", "bau-2027-official-poster-1080.jpg"]) expect(existsSync(join("public", "video", f))).toBe(true);
+    for (const f of ["bau-2027-story-fen1-grey-720.mp4", "bau-2027-official-poster-1080.jpg"]) expect(existsSync(join("public", "video", f))).toBe(true);
   });
 
   it("uses the same one-line, sentence-case style for every button label", () => {

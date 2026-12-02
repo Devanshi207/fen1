@@ -65,8 +65,8 @@ export const SOLUTION_MODULES: Record<string, Note[]> = {
     { name: "Vendor enquiry and quotation comparison", text: "Glass and hardware enquiries go to vendors, and their quotations are compared side by side. The order is placed with the chosen vendor, and goods are received against it." },
     { name: "Installation and handover", text: "Installation is scheduled run by run, with site progress and issues logged. A snag list and client sign-off close the job." },
   ],
-  "curtain-wall": [
-    { name: "Material take-off", text: "The take-off is generated for the whole curtain wall, and the material requirement is approved before purchasing starts. This keeps unitised, semi-unitised and stick-built work on the same footing." },
+  facades: [
+    { name: "Material take-off", text: "The take-off is generated for the whole façade, and the material requirement is approved before purchasing starts. This keeps unitised, semi-unitised and stick-built work on the same footing." },
     { name: "Work orders and schedule", text: "Production and installation work orders are scheduled with a priority and a status. The schedule is tracked against the site programme." },
     { name: "Material request, receipt and issue", text: "The site requests material, receipts are recorded as it arrives, and issues are logged against the job. Every movement is recorded against the project." },
     { name: "Packing and delivery", text: "Packing lists and delivery challans go out with every dispatch. Each load is followed until it reaches the site." },

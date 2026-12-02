@@ -48,13 +48,13 @@ export const metadata: Metadata = {
     locale: "en",
     title: "FEN1 | ERP for window, door and façade makers",
     description: "One connected record from the first enquiry to final handover, built for window, door and façade makers.",
-    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "FEN1: ERP for window, door and façade makers" }],
+    images: [{ url: "/brand/fen1-og.png", width: 1200, height: 630, alt: "FEN1: ERP for window, door and façade makers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "FEN1 | ERP for window, door and façade makers",
     description: "One connected record from the first enquiry to final handover, built for window, door and façade makers.",
-    images: ["/brand/og-image.png"],
+    images: ["/brand/fen1-og.png"],
   },
 };
 

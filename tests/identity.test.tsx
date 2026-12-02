@@ -86,7 +86,7 @@ describe("section identities", () => {
     expect(sections).toMatch(/#solutions, #training, #contact \{ background: var\(--surface\); \}/);
     expect(sections).toMatch(/#roadmap, #about, #careers \{ background: var\(--bg\); \}/);
     expect(sections).not.toMatch(/linear-gradient|soft-lavender|soft-teal|soft-pink/);
-    expect(readFileSync(join("src", "config", "theme.config.ts"), "utf8")).toMatch(/surface: "#f8f6f1"/);
+    expect(readFileSync(join("src", "config", "theme.config.ts"), "utf8")).toMatch(/surface: "#f8f7f3"/);
   });
 
   it("does not make any section a gradient", () => {

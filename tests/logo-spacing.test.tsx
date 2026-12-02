@@ -10,24 +10,24 @@ const css = (name: string) => readFileSync(join("src", "app", name), "utf8");
 
 describe("FEN1 logo", () => {
   it("ships the logo as a vector drawing with no background, and the tab icon", () => {
-    for (const f of [join("public", "brand", "fen1-wordmark.svg"), join("src", "app", "icon.png")]) expect(existsSync(f)).toBe(true);
+    for (const f of [join("public", "brand", "fen1-logo.svg"), join("src", "app", "icon.png")]) expect(existsSync(f)).toBe(true);
     expect(existsSync(join("src", "app", "icon.svg"))).toBe(false);
     // a drawing only: no embedded picture and no background shape
-    expect(readFileSync(join("public", "brand", "fen1-wordmark.svg"), "utf8")).not.toMatch(/<image|<rect|base64/);
+    expect(readFileSync(join("public", "brand", "fen1-logo.svg"), "utf8")).not.toMatch(/<image|<rect|base64/);
   });
 
   it("is the header's brand, linking to the home page", () => {
     render(<Navbar />);
     const link = screen.getByRole("link", { name: /FEN1, home/ });
     expect(link).toHaveAttribute("href", "/");
-    expect(within(link).getByRole("img", { name: "FEN1" })).toHaveAttribute("src", expect.stringContaining("fen1-wordmark.svg"));
+    expect(within(link).getByRole("img", { name: "FEN1" })).toHaveAttribute("src", expect.stringContaining("fen1-logo.svg"));
   });
 
-  it("sits on a top bar of its own background colour, with its bronze under the current page", () => {
+  it("sits on a top bar of its own background colour, with its yellow under the current page", () => {
     const config = readFileSync(join("src", "config", "theme.config.ts"), "utf8");
     expect(config).toContain('headerBg: "#ffffff"');
-    expect(config).toContain('brand: "#a48850"');
-    expect(readFileSync(join("public", "brand", "fen1-wordmark.svg"), "utf8")).toContain('fill="#a48850"');
+    expect(config).toContain('brand: "#fec315"');
+    expect(readFileSync(join("public", "brand", "fen1-logo.svg"), "utf8")).toContain('fill="#fec315"');
     expect(css("globals.css")).toMatch(/\.nav-link::after \{[^}]*background: var\(--brand\)/);
     render(<Navbar />);
     expect(screen.getByRole("banner")).toHaveClass("bg-header");
@@ -35,7 +35,7 @@ describe("FEN1 logo", () => {
 
   it("is in the footer too", () => {
     render(<Footer />);
-    expect(screen.getByRole("img", { name: "FEN1" })).toHaveAttribute("src", expect.stringContaining("fen1-wordmark.svg"));
+    expect(screen.getByRole("img", { name: "FEN1" })).toHaveAttribute("src", expect.stringContaining("fen1-logo.svg"));
   });
 });
 

@@ -22,6 +22,22 @@ describe("how to reach the team", () => {
     expect(screen.queryByText("Company")).toBeNull();
   });
 
+  it("links Kyozon's Instagram, X and Facebook in the footer, each as a named icon that opens in a new tab", () => {
+    render(<Footer />);
+    const links = [
+      ["Instagram", "https://www.instagram.com/kyozon_in"],
+      ["X", "https://x.com/kyozon_in"],
+      ["Facebook", "https://www.facebook.com/share/1HbFJMrScE/"],
+    ];
+    for (const [name, href] of links) {
+      const link = screen.getByRole("link", { name: `Kyozon on ${name} (opens in a new tab)` });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      expect(link.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    }
+  });
+
   it("names Kyozon in the footer, as 'FEN1 by Kyozon'", () => {
     render(<Footer />);
     expect(screen.getByText("FEN1 by Kyozon")).toBeInTheDocument();

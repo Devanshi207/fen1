@@ -3,7 +3,7 @@
  * theme colours (see src/config/theme.config.ts), so it changes with the site's colours and stays sharp at any size.
  *   windows-doors  a window and a door in elevation, with the mitred corners of the profiles and dimension lines
  *   glass-railing  a staircase balustrade: glass panels stepping up beside the treads, posts and a sloping handrail
- *   curtain-wall   a tower going up: glazed lower floors, bare frame above, and a crane lifting the next unit into place
+ *   facades        a tower going up: glazed lower floors, bare frame above, and a crane lifting the next unit into place
  */
 const INK = "var(--ink)";
 const GLASS = "var(--accent-soft)";
@@ -75,7 +75,7 @@ function GlassRailing() {
   );
 }
 
-function CurtainWall() {
+function Facade() {
   // a tower going up: the lower floors already glazed, the upper floors still bare frame, and a crane lifting the next unit
   const x0 = 150;
   const y0 = 40;
@@ -124,7 +124,7 @@ function CurtainWall() {
 const ART: Record<string, { draw: () => React.ReactNode; label: string }> = {
   "windows-doors": { draw: WindowsDoors, label: "Drawing of a window with mitred corners and a door, with their dimension lines." },
   "glass-railing": { draw: GlassRailing, label: "Drawing of a glass balustrade on a staircase: posts, glass panels stepping up beside the treads, and a sloping handrail." },
-  "curtain-wall": { draw: CurtainWall, label: "Drawing of a tower under construction: the lower floors glazed, a crane lifting the next curtain wall unit into place." },
+  facades: { draw: Facade, label: "Drawing of a tower under construction: the lower floors glazed, a crane lifting the next façade unit into place." },
 };
 
 export function hasArt(id: string) {
