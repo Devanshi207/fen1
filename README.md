@@ -59,7 +59,7 @@ Copy `.env.example` to `.env.local` and set:
 | `/api/visit`    | Counts a page view, a visit and the seconds a page was open, by country and day (`components/VisitBeacon`). The country comes from the platform's `x-vercel-ip-country` header; no IP address, cookie or page address is kept, bots and Do Not Track / Global Privacy Control browsers are not counted. Shown in the admin's Visitors tab (`/api/admin/analytics`) |
 | `/api/enquiry`  | Receives the demo, question and careers forms; saves them to the admin inbox and forwards them to `ENQUIRY_WEBHOOK_URL` |
 | `/api/jobs`     | The open job openings, for the Careers section (public) |
-| `/admin`        | Password-protected: the enquiry inbox and job openings (not linked from the site, not indexed) |
+| `/admin`        | Password-protected: the enquiry inbox, job openings and visitor counts (not linked from the site, not indexed) |
 
 Each part is a page of its own (a folder in `src/app/(site)`), and the header and footer are shared (`src/app/(site)/layout.tsx`).
 The header links are `/`, `/about`, `/solutions`, `/training`, `/careers` and `/contact`; the current page is read from the

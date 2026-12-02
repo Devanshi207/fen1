@@ -6,8 +6,7 @@ import { usePathname } from "next/navigation";
 import { toTopIfHere } from "@/lib/toTop";
 import Image from "next/image";
 import { ArrowRight, X } from "lucide-react";
-import { CONTACT, SOCIAL } from "@/data/contact";
-import SocialIcon from "@/components/SocialIcon";
+import { CONTACT } from "@/data/contact";
 
 const LEGAL = {
   privacy: {
@@ -89,15 +88,6 @@ export default function Footer() {
             <p className="text-sm text-muted max-w-sm leading-relaxed">
               ERP for the fenestration industry, from Kyozon.
             </p>
-            <ul className="social" aria-label="Kyozon on social media">
-              {SOCIAL.map((s) => (
-                <li key={s.id}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Kyozon on ${s.name} (opens in a new tab)`} title={s.name} className="social-link">
-                    <SocialIcon id={s.id} />
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Column 2: Solutions */}
