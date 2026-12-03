@@ -1,239 +1,240 @@
-/* ===================================================================
-   FEN1 motion system
-   One easing curve, one set of durations, transform and opacity only (plus clip-path for masks).
-   450-750ms reveals, 15-30px of travel, 70-120ms stagger. Nothing loops except the two slow photo crossfades
-   and the word band; nothing listens to scroll (IntersectionObserver adds the classes: see lib/inview).
-   Hidden start states are written under (scripting: enabled), so a visitor without JavaScript sees everything.
-   =================================================================== */
+      /* ===================================================================
+        FEN1 motion system
+        One easing curve, one set of durations, transform and opacity only (plus clip-path for masks).
+        450-750ms reveals, 15-30px of travel, 70-120ms stagger. Nothing loops except the two slow photo crossfades
+        and the word band; nothing listens to scroll (IntersectionObserver adds the classes: see lib/inview).
+        Hidden start states are written under (scripting: enabled), so a visitor without JavaScript sees everything.
+        =================================================================== */
 
-/* ---------- Scroll reveals (classes applied by MotionProvider) ---------- */
-.reveal {
-  opacity: 0;
-  translate: 0 22px;
-  transition:
-    opacity 0.65s var(--ease) var(--d, 0ms),
-    translate 0.65s var(--ease) var(--d, 0ms),
-    transform 0.3s var(--ease),
-    box-shadow 0.3s var(--ease),
-    background-color 0.3s var(--ease),
-    border-color 0.3s var(--ease);
-}
-.reveal.in { opacity: 1; translate: none; }
-.reveal[data-reveal="left"] { translate: -24px 0; }
-.reveal[data-reveal="right"] { translate: 24px 0; }
-.reveal[data-reveal="zoom"] { translate: 0 28px; }
-.reveal[data-reveal].in { translate: none; }
-/* alternate columns of a grid travel a little further, so a row reads as a soft cascade */
-.reveal.reveal-alt:not(.in) { translate: 0 30px; }
+      /* ---------- Scroll reveals (classes applied by MotionProvider) ---------- */
+      .reveal {
+        opacity: 0;
+        translate: 0 22px;
+        transition:
+          opacity 0.65s var(--ease) var(--d, 0ms),
+          translate 0.65s var(--ease) var(--d, 0ms),
+          transform 0.3s var(--ease),
+          box-shadow 0.3s var(--ease),
+          background-color 0.3s var(--ease),
+          border-color 0.3s var(--ease);
+      }
+      .reveal.in { opacity: 1; translate: none; }
+      .reveal[data-reveal="left"] { translate: -24px 0; }
+      .reveal[data-reveal="right"] { translate: 24px 0; }
+      .reveal[data-reveal="zoom"] { translate: 0 28px; }
+      .reveal[data-reveal].in { translate: none; }
+      /* alternate columns of a grid travel a little further, so a row reads as a soft cascade */
+      .reveal.reveal-alt:not(.in) { translate: 0 30px; }
 
-/* Route changes: a short fade with a few pixels of lift; header and footer stay put, so there is never a blank frame */
-@keyframes page-in {
-  from { opacity: 0; translate: 0 8px; }
-  to { opacity: 1; translate: none; }
-}
-#page.page-in { animation: page-in 0.4s var(--ease) backwards; }
+      /* Route changes: a short fade with a few pixels of lift; header and footer stay put, so there is never a blank frame */
+      @keyframes page-in {
+        from { opacity: 0; translate: 0 8px; }
+        to { opacity: 1; translate: none; }
+      }
+      #page.page-in { animation: page-in 0.4s var(--ease) backwards; }
 
-/* ---------- Buttons, links, controls ---------- */
-a, button, input, select, textarea, summary {
-  transition: color 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease),
-    box-shadow 0.3s var(--ease), transform 0.25s var(--ease), opacity 0.25s var(--ease);
-}
-button:active, a[class*="rounded"]:active { transform: scale(0.985); }
-svg { transition: transform 0.35s var(--ease), color 0.25s var(--ease); }
-a:hover > svg:last-child, button:hover > svg:last-child { transform: translateX(3px); }
+      /* ---------- Buttons, links, controls ---------- */
+      a, button, input, select, textarea, summary {
+        transition: color 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease),
+          box-shadow 0.3s var(--ease), transform 0.25s var(--ease), opacity 0.25s var(--ease);
+      }
+      button:active, a[class*="rounded"]:active { transform: scale(0.985); }
+      svg { transition: transform 0.35s var(--ease), color 0.25s var(--ease); }
+      a:hover > svg:last-child, button:hover > svg:last-child { transform: translateX(3px); }
 
-/* Reveal animations park cards off to the side before they animate in; never let that create a horizontal scrollbar. */
-#page { overflow-x: clip; }
+      /* Reveal animations park cards off to the side before they animate in; never let that create a horizontal scrollbar. */
+      #page { overflow-x: clip; }
 
-/* ---------- Header: fades in on a fresh load; its background and shadow ease as the page scrolls ---------- */
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-header[class*="fixed"] { animation: fade-in 0.6s var(--ease) backwards; transition: box-shadow 0.3s var(--ease), background-color 0.3s var(--ease); }
-header[data-scrolled="true"] { box-shadow: 0 1px 0 var(--line), 0 14px 24px -22px color-mix(in srgb, var(--ink) 35%, transparent); }
+      /* ---------- Header: fades in on a fresh load; its background and shadow ease as the page scrolls ---------- */
+      @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+      header[class*="fixed"] { animation: fade-in 0.6s var(--ease) backwards; transition: box-shadow 0.3s var(--ease), background-color 0.3s var(--ease); }
+      header[data-scrolled="true"] { box-shadow: 0 1px 0 var(--line), 0 14px 24px -22px color-mix(in srgb, var(--ink) 35%, transparent); }
 
-/* While the opening splash is up, everything behind it waits, so the hero sequence starts the moment the splash leaves */
-html[data-intro] header, html[data-intro] main * { animation-play-state: paused; }
+      /* While the opening splash is up, everything behind it waits, so the hero sequence starts the moment the splash leaves */
+      html[data-intro] header, html[data-intro] main * { animation-play-state: paused; }
 
-/* ---------- Opening splash (components/studio/HomeIntro) ---------- */
-.intro { display: none; position: fixed; inset: 0; z-index: 150; background: var(--bg); transition: opacity 0.3s var(--ease); }
-html[data-intro] .intro { display: block; }
-/* the page behind the splash is not painted at all while it plays, so the graphics card spends everything on the splash; it is released with data-intro */
-html[data-intro] body > :not(.intro) { visibility: hidden; }
-.intro-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
-.intro.is-out { opacity: 0; pointer-events: none; }
+      /* ---------- Opening splash (components/studio/HomeIntro) ---------- */
+      .intro { display: none; position: fixed; inset: 0; z-index: 150; background: var(--bg); transition: opacity 0.3s var(--ease); }
+      html[data-intro] .intro { display: block; }
+      /* the page behind the splash is not painted at all while it plays, so the graphics card spends everything on the splash; it is released with data-intro */
+      html[data-intro] body > :not(.intro) { visibility: hidden; }
+      .intro-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+      .intro.is-out { opacity: 0; pointer-events: none; }
 
-/* ---------- Hero sequence: nav, eyebrow, heading lines, paragraph, buttons, image, annotations ---------- */
-.hero-seq { animation: hero-rise 0.55s var(--ease) backwards; animation-delay: var(--hs, 0ms); }
-@keyframes hero-rise { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: none; } }
+      /* ---------- Hero sequence: nav, eyebrow, heading lines, paragraph, buttons, image, annotations ---------- */
+      .hero-seq { animation: hero-rise 0.55s var(--ease) backwards; animation-delay: var(--hs, 0ms); }
+      @keyframes hero-rise { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: none; } }
 
-@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      @keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* Headings: each line rises through a mask */
-/* the second line of a headline is marked with a thick line of the logo's yellow under it */
-.kinetic-accent .kinetic-inner { display: inline-block; color: var(--accent-text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 0.14em; text-underline-offset: 0.16em; }
-.kinetic-line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
-.kinetic-inner { display: block; animation: line-rise 0.85s var(--ease) backwards; animation-delay: calc(var(--k0, 100ms) + var(--i, 0) * 90ms); }
-@keyframes line-rise { from { transform: translateY(108%); } to { transform: none; } }
+      /* Headings: each line rises through a mask */
+      /* the second line of a headline is marked with a thick line of the logo's yellow under it */
+      .kinetic-accent .kinetic-inner { display: inline-block; color: var(--accent-text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 0.14em; text-underline-offset: 0.16em; }
+      .kinetic-line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+      .kinetic-inner { display: block; animation: line-rise 0.85s var(--ease) backwards; animation-delay: calc(var(--k0, 100ms) + var(--i, 0) * 90ms); }
+      @keyframes line-rise { from { transform: translateY(108%); } to { transform: none; } }
 
-/* The main hero photo is revealed by a clip that wipes down, while the picture settles from 1.03 to 1 */
-@keyframes media-clip { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes media-settle { from { transform: scale(1.03); } to { transform: none; } }
+      /* The main hero photo is revealed by a clip that wipes down, while the picture settles from 1.03 to 1 */
+      @keyframes media-clip { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+      @keyframes media-settle { from { transform: scale(1.03); } to { transform: none; } }
 
 
-/* ---------- Workflow: a panel held in place while you scroll past it; the stage changes as you go ---------- */
-.wf3-track { position: relative; height: calc(var(--n, 12) * var(--step, 24svh) + 100svh - 4.4rem); }
-.wf3-stage { position: sticky; top: 4.4rem; height: calc(100svh - 4.4rem); display: flex; align-items: center; }
-.wf3-inner { display: grid; gap: 1rem; }
-.wf3-markers { position: absolute; top: calc(50svh - 4.4rem); left: 0; right: 0; pointer-events: none; }
-.wf3-markers span { display: block; height: var(--step, 24svh); }
-.wf-head { display: grid; gap: 0.5rem; max-width: 40rem; }
-.wf3-heading { margin: 0; font-family: var(--font-display); font-weight: var(--heading-weight); font-size: var(--fs-h2); line-height: 1.12; letter-spacing: var(--heading-tracking); color: var(--ink); }
-.wf-lede { margin: 0; font-size: var(--fs-body); color: var(--muted); }
-.wf-sub { margin: 0; font-size: var(--fs-small); letter-spacing: 0.01em; color: var(--muted); }
-.wf-title { margin: 0.25rem 0 0; font-size: var(--fs-h2); letter-spacing: var(--heading-tracking); color: var(--ink); }
-.wf3-title { font-family: var(--font-display); font-weight: var(--heading-weight); }
-.wf-desc { margin: 0.5rem 0 0; max-width: 36rem; font-size: var(--fs-body); line-height: 1.6; color: var(--muted); }
-.wf2-phases { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-.wf2-phases span { position: relative; padding: 0.75rem 0 0.5rem 0.25rem; font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); text-transform: none; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.4s var(--ease); }
-.wf2-phases span::before, .wf2-phases span::after { content: ""; position: absolute; left: 0.25rem; right: 0.25rem; top: 0; height: 0.5rem; }
-/* each phase is a dimension line: a hairline with a tick at each end; the line fills in the brand blue as the stages go by */
-.wf2-phases span::before { border-inline: 1px solid var(--line-strong); background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat; transition: border-color 0.4s var(--ease); }
-/* the bar fills along with the numbers: whole for a finished phase, and up to the end of the current number for the phase you are in (so the last number of a phase completes its bar) */
-.wf2-phases span::after { background: linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat; transform-origin: left; transform: scaleX(var(--f, 0)); transition: transform 0.5s var(--ease); }
-.wf2-phases span.is-done { color: var(--accent-text); }
-.wf2-phases span.is-done::before { border-color: var(--accent); }
-.wf2-phases span.is-active { color: var(--ink); }
-.wf2-rail { position: relative; }
-.wf2-line, .wf2-fill { position: absolute; left: calc(100% / 24); right: calc(100% / 24); top: 50%; }
-.wf2-line { height: 1px; background: var(--line-strong); }
-.wf2-fill { height: 2px; margin-top: -0.5px; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 0.5s var(--ease); }
-.wf2-nodes { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-.wf2-nodes li { display: flex; justify-content: center; }
-/* a hexagon with a 1px edge: the outer shape is the edge colour, an inner one laid just inside it is the face */
-.wf2-node { position: relative; isolation: isolate; display: grid; place-items: center; width: clamp(1.9rem, 3.5vw, 2.7rem); aspect-ratio: 0.866; clip-path: var(--hex); background: var(--line-strong); color: var(--muted); font-size: clamp(0.8rem, 1.2vw, 1rem); transition: background-color 0.3s var(--ease), color 0.3s var(--ease), scale 0.3s var(--ease); }
-.wf2-node::before { content: ""; position: absolute; inset: 1.5px; z-index: -1; clip-path: var(--hex); background: var(--card); transition: background-color 0.3s var(--ease); }
-.wf2-node.is-done { background: var(--accent-mark); color: var(--accent-text); }
-.wf2-node.is-done::before { background: var(--accent-soft); }
-.wf2-node.is-active { background: var(--accent); color: var(--on-accent); scale: 1.12; }
-.wf2-node.is-active::before { background: var(--accent); }
-.wf3-panel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; padding-top: 0.5rem; animation: panel-in 0.45s var(--ease) both; }
-.wf2-meta { display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--line); }
-.wf2-meta dt { font-size: var(--fs-small); letter-spacing: 0.01em; color: var(--muted); }
-.wf2-meta dd { margin: 0.25rem 0 0; font-size: var(--fs-body); color: var(--ink); }
+      /* ---------- Workflow: a panel held in place while you scroll past it; the stage changes as you go ---------- */
+      .wf3-track { position: relative; height: calc(var(--n, 12) * var(--step, 24svh) + 100svh - 4.4rem); }
+      .wf3-stage { position: sticky; top: 4.4rem; height: calc(100svh - 4.4rem); display: flex; align-items: center; }
+      .wf3-inner { display: grid; gap: 1rem; }
+      .wf3-markers { position: absolute; top: calc(50svh - 4.4rem); left: 0; right: 0; pointer-events: none; }
+      .wf3-markers span { display: block; height: var(--step, 24svh); }
+      .wf-head { display: grid; gap: 0.5rem; max-width: 40rem; }
+      .wf3-heading { margin: 0; font-family: var(--font-display); font-weight: var(--heading-weight); font-size: var(--fs-h2); line-height: 1.12; letter-spacing: var(--heading-tracking); color: var(--ink); }
+      .wf-lede { margin: 0; font-size: var(--fs-body); color: var(--muted); }
+      .wf-sub { margin: 0; font-size: var(--fs-small); letter-spacing: 0.01em; color: var(--muted); }
+      .wf-title { margin: 0.25rem 0 0; font-size: var(--fs-h2); letter-spacing: var(--heading-tracking); color: var(--ink); }
+      .wf3-title { font-family: var(--font-display); font-weight: var(--heading-weight); }
+      .wf-desc { margin: 0.5rem 0 0; max-width: 36rem; font-size: var(--fs-body); line-height: 1.6; color: var(--muted); }
+      .wf2-phases { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .wf2-phases span { position: relative; padding: 0.75rem 0 0.5rem 0.25rem; font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); text-transform: none; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.4s var(--ease); }
+      .wf2-phases span::before, .wf2-phases span::after { content: ""; position: absolute; left: 0.25rem; right: 0.25rem; top: 0; height: 0.5rem; }
+      /* each phase is a dimension line: a hairline with a tick at each end; the line fills in the brand blue as the stages go by */
+      .wf2-phases span::before { border-inline: 1px solid var(--line-strong); background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat; transition: border-color 0.4s var(--ease); }
+      /* the bar fills along with the numbers: whole for a finished phase, and up to the end of the current number for the phase you are in (so the last number of a phase completes its bar) */
+      .wf2-phases span::after { background: linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat; transform-origin: left; transform: scaleX(var(--f, 0)); transition: transform 0.5s var(--ease); }
+      .wf2-phases span.is-done { color: var(--accent-text); }
+      .wf2-phases span.is-done::before { border-color: var(--accent); }
+      .wf2-phases span.is-active { color: var(--ink); }
+      .wf2-rail { position: relative; }
+      .wf2-line, .wf2-fill { position: absolute; left: calc(100% / 24); right: calc(100% / 24); top: 50%; }
+      .wf2-line { height: 1px; background: var(--line-strong); }
+      .wf2-fill { height: 2px; margin-top: -0.5px; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 0.5s var(--ease); }
+      .wf2-nodes { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .wf2-nodes li { display: flex; justify-content: center; }
+      /* a hexagon with a 1px edge: the outer shape is the edge colour, an inner one laid just inside it is the face */
+      .wf2-node { position: relative; isolation: isolate; display: grid; place-items: center; width: clamp(1.9rem, 3.5vw, 2.7rem); aspect-ratio: 0.866; clip-path: var(--hex); background: var(--line-strong); color: var(--muted); font-size: clamp(0.8rem, 1.2vw, 1rem); transition: background-color 0.3s var(--ease), color 0.3s var(--ease), scale 0.3s var(--ease); }
+      .wf2-node::before { content: ""; position: absolute; inset: 1.5px; z-index: -1; clip-path: var(--hex); background: var(--card); transition: background-color 0.3s var(--ease); }
+      .wf2-node.is-done { background: var(--accent-mark); color: var(--accent-text); }
+      .wf2-node.is-done::before { background: var(--accent-soft); }
+      .wf2-node.is-active { background: var(--accent); color: var(--on-accent); scale: 1.12; }
+      .wf2-node.is-active::before { background: var(--accent); }
+      .wf3-panel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; padding-top: 0.5rem; animation: panel-in 0.45s var(--ease) both; }
+      .wf2-meta { display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+      .wf2-meta dt { font-size: var(--fs-small); letter-spacing: 0.01em; color: var(--muted); }
+      .wf2-meta dd { margin: 0.25rem 0 0; font-size: var(--fs-body); color: var(--ink); }
 
-/* three screens in a row: the main one big in the middle, one small on each side.
-   Point at one and it grows while the other two shrink and blur (only while one is pointed at, so the gaps do nothing). */
-.wf3-shots { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
-.wf3-shot { display: block; padding: 0; font: inherit; color: inherit; flex: 1 1 0; min-width: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.5rem; border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--shadow-soft); cursor: zoom-in; animation: shot-in 0.6s var(--ease) both; transition: flex-grow 0.55s var(--ease), filter 0.45s var(--ease), opacity 0.45s var(--ease), box-shadow 0.45s var(--ease); }
-.wf3-shot:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.wf3-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wf3-shot.s1 { order: 2; flex-grow: 3; animation-delay: 0.1s; }
-.wf3-shot.s2 { order: 1; animation-delay: 0.2s; }
-.wf3-shot.s3 { order: 3; animation-delay: 0.3s; }
-/* only where there is a pointer to hover with: a tap on a phone must not leave the other screens blurred */
-@media (hover: hover) {
-  .wf3-shots:has(.wf3-shot:hover) .wf3-shot { flex-grow: 1; filter: blur(3px); opacity: 0.7; box-shadow: none; }
-  .wf3-shots:has(.wf3-shot:hover) .wf3-shot:hover { flex-grow: 3; filter: none; opacity: 1; box-shadow: var(--shadow-lift); }
-}
-@keyframes shot-in { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: none; } }
+      /* three screens in a row: the main one big in the middle, one small on each side.
+        Point at one and it grows while the other two shrink and blur (only while one is pointed at, so the gaps do nothing). */
+      .wf3-shots { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+      .wf3-shot { display: block; padding: 0; font: inherit; color: inherit; flex: 1 1 0; min-width: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0.5rem; border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--shadow-soft); cursor: zoom-in; animation: shot-in 0.6s var(--ease) both; transition: flex-grow 0.55s var(--ease), filter 0.45s var(--ease), opacity 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+      .wf3-shot:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+      .wf3-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .wf3-shot.s1 { order: 2; flex-grow: 3; animation-delay: 0.1s; }
+      .wf3-shot.s2 { order: 1; animation-delay: 0.2s; }
+      .wf3-shot.s3 { order: 3; animation-delay: 0.3s; }
+      /* only where there is a pointer to hover with: a tap on a phone must not leave the other screens blurred */
+      @media (hover: hover) {
+        .wf3-shot:hover {
+          box-shadow: var(--shadow-lift);
+        }
+      }
+      @keyframes shot-in { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: none; } }
 
-/* phones and tablets: the copy sits above the screens, which then have the whole width */
-@media (max-width: 899px) {
-  .wf3-panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-}
-/* phones: the 12 circles and the phase bars do not fit, so there is one line (the phase and the step) over a bar of 12 segments.
-   The description, module and record are not repeated in the panel: they are in the window a screen opens, so the screens get the
-   room: the main one across the width and the other two side by side under it, none of them cropped (the screens are 16:10) */
-.wf-m, .wf-tap { display: none; }
-@media (max-width: 760px) {
-  /* each stage gets more scrolling, so a flick of the finger does not run past several (!important: the track sets its own --step) */
-  .wf3-track { --step: 42svh !important; }
-  .wf2-phases, .wf2-rail, .wf-lede { display: none; }
-  .wf-m { display: grid; gap: 0.5rem; }
-  .wf-m-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-  .wf-m-phase { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--heading-weight); color: var(--accent-text); }
-  .wf-m-count { font-family: var(--font-display); font-size: 1.75rem; font-weight: var(--heading-weight); line-height: 1; color: var(--ink); }
-  .wf-m-count small { font-size: 1rem; font-weight: 500; color: var(--muted); }
-  .wf-m-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
-  .wf-m-bar span { height: 6px; border-radius: 9999px; background: var(--line-strong); transition: background-color 0.3s var(--ease); }
-  .wf-m-bar span.is-done { background: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
-  .wf-m-bar span.is-now { background: var(--accent); }
-  .wf3-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-  .wf3-shot.s1 { grid-column: 1 / -1; order: 0; }
-  .wf3-shot.s2 { order: 1; }
-  .wf3-shot.s3 { order: 2; }
-  .wf3-shot.s1, .wf3-shot.s2, .wf3-shot.s3 { aspect-ratio: 16 / 10; }
-  .wf-desc, .wf2-meta { display: none; }
-  .wf-tap { display: block; margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
-  .wf3-inner { gap: 0.75rem; }
-}
-/* a short phone: all three screens stay at full size; only the small stage label above the title goes */
-@media (max-width: 760px) and (max-height: 620px) {
-  .wf-sub { display: none; }
-}
-/* short screens: the panel must still fit under the header */
-@media (max-height: 760px) { .wf-lede { display: none; } .wf3-inner { gap: 0.5rem; } .wf-desc { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.5; } .wf2-meta { margin-top: 0.75rem; } }
-@media (max-height: 640px) { .wf3-heading { font-size: 1.5rem; } .wf2-meta { display: none; } }
-/* a phone held sideways (very little height): copy beside the screens, and only what fits: heading, numbers, stage */
-@media (max-height: 520px) {
-  .wf-lede, .wf2-phases, .wf2-meta { display: none; }
-  .wf3-heading { font-size: 1.125rem; }
-  .wf3-inner { gap: 0.5rem; }
-  .wf3-panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem; padding-top: 0; }
-  .wf-sub { font-size: 0.75rem; }
-  .wf-title { font-size: 1.25rem; margin-top: 0.25rem; }
-  .wf-desc { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.4; }
-  .wf2-node { width: 1.6rem; font-size: 0.75rem; }
-  .wf3-shot.s1 { flex-grow: 2; }
-}
+      /* phones and tablets: the copy sits above the screens, which then have the whole width */
+      @media (max-width: 899px) {
+        .wf3-panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      }
+      /* phones: the 12 circles and the phase bars do not fit, so there is one line (the phase and the step) over a bar of 12 segments.
+        The description, module and record are not repeated in the panel: they are in the window a screen opens, so the screens get the
+        room: the main one across the width and the other two side by side under it, none of them cropped (the screens are 16:10) */
+      .wf-m, .wf-tap { display: none; }
+      @media (max-width: 760px) {
+        /* each stage gets more scrolling, so a flick of the finger does not run past several (!important: the track sets its own --step) */
+        .wf3-track { --step: 42svh !important; }
+        .wf2-phases, .wf2-rail, .wf-lede { display: none; }
+        .wf-m { display: grid; gap: 0.5rem; }
+        .wf-m-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+        .wf-m-phase { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--heading-weight); color: var(--accent-text); }
+        .wf-m-count { font-family: var(--font-display); font-size: 1.75rem; font-weight: var(--heading-weight); line-height: 1; color: var(--ink); }
+        .wf-m-count small { font-size: 1rem; font-weight: 500; color: var(--muted); }
+        .wf-m-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+        .wf-m-bar span { height: 6px; border-radius: 9999px; background: var(--line-strong); transition: background-color 0.3s var(--ease); }
+        .wf-m-bar span.is-done { background: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
+        .wf-m-bar span.is-now { background: var(--accent); }
+        .wf3-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+        .wf3-shot.s1 { grid-column: 1 / -1; order: 0; }
+        .wf3-shot.s2 { order: 1; }
+        .wf3-shot.s3 { order: 2; }
+        .wf3-shot.s1, .wf3-shot.s2, .wf3-shot.s3 { aspect-ratio: 16 / 10; }
+        .wf-desc, .wf2-meta { display: none; }
+        .wf-tap { display: block; margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
+        .wf3-inner { gap: 0.75rem; }
+      }
+      /* a short phone: all three screens stay at full size; only the small stage label above the title goes */
+      @media (max-width: 760px) and (max-height: 620px) {
+        .wf-sub { display: none; }
+      }
+      /* short screens: the panel must still fit under the header */
+      @media (max-height: 760px) { .wf-lede { display: none; } .wf3-inner { gap: 0.5rem; } .wf-desc { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.5; } .wf2-meta { margin-top: 0.75rem; } }
+      @media (max-height: 640px) { .wf3-heading { font-size: 1.5rem; } .wf2-meta { display: none; } }
+      /* a phone held sideways (very little height): copy beside the screens, and only what fits: heading, numbers, stage */
+      @media (max-height: 520px) {
+        .wf-lede, .wf2-phases, .wf2-meta { display: none; }
+        .wf3-heading { font-size: 1.125rem; }
+        .wf3-inner { gap: 0.5rem; }
+        .wf3-panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem; padding-top: 0; }
+        .wf-sub { font-size: 0.75rem; }
+        .wf-title { font-size: 1.25rem; margin-top: 0.25rem; }
+        .wf-desc { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.4; }
+        .wf2-node { width: 1.6rem; font-size: 0.75rem; }
+        .wf3-shot.s1 { flex-grow: 2; }
+      }
 
-/* ---------- Solutions photos: the new photo is unmasked from alternating sides over the last one, settling from 1.03 to 1 ---------- */
-/* ---------- Tablet and mobile: lighter, shorter, less travel ---------- */
-@media (max-width: 1023px) {
-  .reveal { translate: 0 14px; }
-  .reveal[data-reveal="left"], .reveal[data-reveal="right"], .reveal[data-reveal="zoom"] { translate: 0 14px; }
-  .reveal.reveal-alt:not(.in) { translate: 0 14px; }
-  .reveal { transition: opacity 0.5s var(--ease) min(var(--d, 0ms), 180ms), translate 0.5s var(--ease) min(var(--d, 0ms), 180ms), transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease), border-color 0.3s var(--ease); }
-}
+      /* ---------- Solutions photos: the new photo is unmasked from alternating sides over the last one, settling from 1.03 to 1 ---------- */
+      /* ---------- Tablet and mobile: lighter, shorter, less travel ---------- */
+      @media (max-width: 1023px) {
+        .reveal { translate: 0 14px; }
+        .reveal[data-reveal="left"], .reveal[data-reveal="right"], .reveal[data-reveal="zoom"] { translate: 0 14px; }
+        .reveal.reveal-alt:not(.in) { translate: 0 14px; }
+        .reveal { transition: opacity 0.5s var(--ease) min(var(--d, 0ms), 180ms), translate 0.5s var(--ease) min(var(--d, 0ms), 180ms), transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease), border-color 0.3s var(--ease); }
+      }
 
-/* ---------- Reduced motion: no travel, no draws, no wipes; short fades only, so nothing is hidden or lost ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal, .reveal[data-reveal], .reveal.reveal-alt:not(.in) { translate: none; transition: opacity 0.4s linear, transform 0.2s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s; }
-  #page.page-in { animation: fade-in 0.3s linear backwards; }
-  .sol-panel, .wf3-panel, .wf3-shot, .wiz-step, .wiz-done, .flow-dlg { animation-name: fade-in; }
-  .hero-seq,   .kinetic-inner { animation: fade-in 0.5s linear backwards; animation-delay: 0ms; }
-}
+      /* ---------- Reduced motion: no travel, no draws, no wipes; short fades only, so nothing is hidden or lost ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal, .reveal[data-reveal], .reveal.reveal-alt:not(.in) { translate: none; transition: opacity 0.4s linear, transform 0.2s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s; }
+        #page.page-in { animation: fade-in 0.3s linear backwards; }
+        .sol-panel, .wf3-panel, .wf3-shot, .wiz-step, .wiz-done, .flow-dlg { animation-name: fade-in; }
+        .hero-seq,   .kinetic-inner { animation: fade-in 0.5s linear backwards; animation-delay: 0ms; }
+      }
 
-/* Previous and next stage: top right of the pinned panel; on phones a row of their own under the heading */
-.wf3-inner { position: relative; }
-.wf3-nav { position: absolute; top: 0; right: clamp(1rem, 3vw, 2rem); display: flex; gap: 0.5rem; z-index: 2; }
-.wf3-arrow { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: 9999px; background: var(--card); color: var(--ink); cursor: pointer; transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
-.wf3-arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-text); }
-.wf3-arrow:disabled { opacity: 0.35; cursor: default; }
-@media (max-width: 760px) { .wf3-nav { position: static; justify-self: end; margin-block: -0.25rem; } .wf3-arrow { width: 2.25rem; height: 2.25rem; } }
+      /* Previous and next stage: top right of the pinned panel; on phones a row of their own under the heading */
+      .wf3-inner { position: relative; }
+      .wf3-nav { position: absolute; top: 0; right: clamp(1rem, 3vw, 2rem); display: flex; gap: 0.5rem; z-index: 2; }
+      .wf3-arrow { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--line-strong); border-radius: 9999px; background: var(--card); color: var(--ink); cursor: pointer; transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
+      .wf3-arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-text); }
+      .wf3-arrow:disabled { opacity: 0.35; cursor: default; }
+      @media (max-width: 760px) { .wf3-nav { position: static; justify-self: end; margin-block: -0.25rem; } .wf3-arrow { width: 2.25rem; height: 2.25rem; } }
 
-/* the numbered circles (wide screens) and the bar segments (phones) can be pressed to go to that stage; the bar segments get a taller touch area */
-.wf2-node { cursor: pointer; }
-.wf-m-bar span { position: relative; cursor: pointer; }
-.wf-m-bar span::before { content: ""; position: absolute; inset: -0.875rem 0; }
+      /* the numbered circles (wide screens) and the bar segments (phones) can be pressed to go to that stage; the bar segments get a taller touch area */
+      .wf2-node { cursor: pointer; }
+      .wf-m-bar span { position: relative; cursor: pointer; }
+      .wf-m-bar span::before { content: ""; position: absolute; inset: -0.875rem 0; }
 
-/* ---------- BAU 2027 video, in the home hero beside the headline ---------- */
-.hero-split { display: grid; gap: 2rem; align-items: center; }
-@media (min-width: 1024px) { .hero-split { grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; } }
-.bau { justify-self: start; width: min(100%, 22rem); }
-@media (min-width: 1024px) { .bau { justify-self: end; } }
-.hero-split-wide .bau { width: min(100%, 28rem); }
-.bau-video { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 0.5rem; object-fit: cover; }
+      /* ---------- BAU 2027 video, in the home hero beside the headline ---------- */
+      .hero-split { display: grid; gap: 2rem; align-items: center; }
+      @media (min-width: 1024px) { .hero-split { grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; } }
+      .bau { justify-self: start; width: min(100%, 22rem); }
+      @media (min-width: 1024px) { .bau { justify-self: end; } }
+      .hero-split-wide .bau { width: min(100%, 28rem); }
+      .bau-video { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 0.5rem; object-fit: cover; }
 
-/* ---------- the BAU 2027 line that runs across the page without stopping ---------- */
-.bau-ticker { overflow: hidden; border-block: 1px solid var(--line-strong); background: var(--accent); color: var(--on-accent); }
-.bau-track { display: flex; width: max-content; animation: bau-run 36s linear infinite; }
-.bau-track ul { list-style: none; margin: 0; padding: 0; display: flex; flex: none; }
-.bau-track li { flex: none; padding: 0.875rem 0; font-size: 1rem; font-weight: 500; white-space: nowrap; }
-.bau-track li::after { content: ""; display: inline-block; width: 0.5rem; height: 0.5775rem; margin-inline: 1.75rem; clip-path: var(--hex); background: currentColor; vertical-align: middle; opacity: 0.7; }
-@keyframes bau-run { to { transform: translateX(-50%); } }
+      /* ---------- the BAU 2027 line that runs across the page without stopping ---------- */
+      .bau-ticker { overflow: hidden; border-block: 1px solid var(--line-strong); background: var(--accent); color: var(--on-accent); }
+      .bau-track { display: flex; width: max-content; animation: bau-run 36s linear infinite; }
+      .bau-track ul { list-style: none; margin: 0; padding: 0; display: flex; flex: none; }
+      .bau-track li { flex: none; padding: 0.875rem 0; font-size: 1rem; font-weight: 500; white-space: nowrap; }
+      .bau-track li::after { content: ""; display: inline-block; width: 0.5rem; height: 0.5775rem; margin-inline: 1.75rem; clip-path: var(--hex); background: currentColor; vertical-align: middle; opacity: 0.7; }
+      @keyframes bau-run { to { transform: translateX(-50%); } }
 
-/* the heading of the scrolling panel is a full sentence ("From CRM to Handover - One Connected ERP Workflow"), so on a phone it is set smaller to keep the panel inside the screen */
-@media (max-width: 760px) { .wf3-heading { font-size: 1.25rem; line-height: 1.2; } }
-@media (max-width: 400px) { .wf3-heading { font-size: 1.0625rem; } }
-@media (min-width: 761px) and (max-width: 1100px) { .wf3-heading { font-size: 1.4rem; } }
+      /* the heading of the scrolling panel is a full sentence ("From CRM to Handover - One Connected ERP Workflow"), so on a phone it is set smaller to keep the panel inside the screen */
+      @media (max-width: 760px) { .wf3-heading { font-size: 1.25rem; line-height: 1.2; } }
+      @media (max-width: 400px) { .wf3-heading { font-size: 1.0625rem; } }
+      @media (min-width: 761px) and (max-width: 1100px) { .wf3-heading { font-size: 1.4rem; } }
