@@ -28,6 +28,6 @@ const slugs: Record<string, { slug: string; title: string }> = {
 export const STAGE_SCREENS: Record<string, StageScreen[]> = Object.fromEntries(
   Object.entries(slugs).map(([step, { slug, title }]) => [
     step,
-    [1, 2, 3].map((n) => ({ src: `/erp/${slug}-${n}.svg`, alt: `Demo image of FEN1's ${title} screen ${n} (to be replaced with a real screenshot)` })),
+    [1, 2, 3].map((n) => ({ src: `/erp/${slug}-${n}.webp`, alt: `Demo image of FEN1's ${title} screen ${n} (to be replaced with a real screenshot)` })),
   ])
 );
