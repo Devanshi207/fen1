@@ -1,6 +1,6 @@
 # FEN1
 
-Marketing and product site for **FEN1**, an ERP built for glass, aluminium and window businesses. It presents the
+Marketing and product site for **FEN1**, a business management system built for glass, aluminium and window businesses. It presents the
 modules, the industry solutions and the enquiry-to-handover roadmap, and has one enquiry where a visitor either asks for a demo or sends a question by clicking through five short questions, one at a time, and a careers section with its own form.
 
 Built with Next.js (App Router), React, TypeScript and Tailwind CSS v4.
@@ -9,7 +9,7 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS v4.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3001
 ```
 
 | Script              | What it does                          |
@@ -26,7 +26,7 @@ Requires Node 20.19+ (22 recommended).
 
 ### Trying it on a phone or tablet
 
-Run `npm run dev`, then open the **Network** address it prints (for example `http://192.168.0.109:3000`) on a device
+Run `npm run dev`, then open the **Network** address it prints (for example `http://192.168.0.109:3001`) on a device
 on the same Wi-Fi. `allowedDevOrigins` in `next.config.ts` allows private-network addresses; without it Next.js blocks
 its own scripts for any host but `localhost`, and the page loads with no JavaScript (no menu, no workflow
 stepper, no tabs). If the page opens but looks "dead", that is the first thing to check. Allow the port in the
@@ -72,13 +72,27 @@ pick the first answer of the enquiry, opening on the second question. The old ad
 
 `/admin` is for the team. The starting password is `123456` (or `ADMIN_PASSWORD` if you set it); **change it straight away on the Account tab**. Then:
 
-- **Enquiries**: every demo request, question and job application, newest first. Filter by type and by waiting / handled,
-  search, open one to see everything the visitor typed, reply by email, mark it handled, delete it, or export the filtered
-  list as CSV.
+- **Contact requests** and **Applications**: two tabs, newest first, laid out like the Kyozon website's admin. Each card shows
+  everything the visitor typed; filter by type and by waiting / handled, search, reply by email, mark it handled, delete it,
+  or export the filtered list as CSV.
 - **Account**: change the password from the website (current password, then the new one twice; at least 8 characters). The new password is saved as a salted scrypt hash in the database (never the password itself), and every other signed-in browser is signed out. This needs the database on a deployed site. If it is ever forgotten, delete the `credential` field of the `fen1:settings` hash in Redis (or `settings.credential` in `.data/fen1.json`) and the starting password works again.
 - **Job openings**: add, edit, close (hides it from the site but keeps it) and delete roles. Open roles appear in the Careers
   section with a Read more and an Apply button; Apply fills the form with the role, so the application arrives tagged with it.
   With no open roles the Careers section says none are listed.
+
+### Admin on its own address (Cloudflare)
+
+As on the Kyozon website, the admin can have its own address, such as `admin.<your domain>`. To set it up:
+
+1. In the hosting project (Vercel: *Settings > Domains*) add `admin.<your domain>` as a domain of this site.
+2. In Cloudflare, *DNS > Records*, add the record the host asks for (a CNAME named `admin`).
+3. In the hosting project's environment variables set `ADMIN_HOST=admin.<your domain>`,
+   `NEXT_PUBLIC_SITE_URL=https://<your domain>` and a long `ADMIN_PASSWORD`, then redeploy.
+4. Recommended: lock the address with Cloudflare Access (*Zero Trust > Access > Applications > Self-hosted*), allowing only your
+   admins' email addresses. This needs the record to be proxied (orange cloud).
+
+With `ADMIN_HOST` set, the admin and its API are "not found" on every other address, and the admin address opens straight on the
+sign-in. On your own computer `/admin` still works. This is done in `src/proxy.ts`.
 
 **Where it saves.** A deployed site has no writable disk, so connect a database: in Vercel, *Storage > Marketplace > Upstash
 Redis* (free tier), and the project gets `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (the `KV_REST_API_*` names
@@ -97,13 +111,13 @@ access, or you need to know who did what, move to individual accounts (see below
 
 All site copy that repeats lives in `src/data/`, so pages never hard-code lists:
 
-- `erpContent.ts`: short notes (a name and two or three sentences) for the pages, taken from the ERP's own module and submodule names. Each fact is told once, on the page it belongs to: Home has the problems-against-answers table (`aboutContent.ts`), Solutions has what every solution includes, each industry's modules and the Workflow (`roadmap.ts`), About has Why FEN1 (speed, simplicity, performance and industry expertise), the director's profile and the foundations, Training has what each role does (`trainingContent.ts`), and Careers has the product areas people would work on. The only figure is the director's "over 25 years", as given by the company; the director has no name or photo on the site because none was supplied. `tests/erp-content.test.tsx` keeps every note at two or three sentences and fails if any sentence, or any run of seven words, appears in two blocks.
-- `modules.ts`: the 17 ERP modules. They are no longer listed on the page (the Solutions section does not show them); the data and the `ModuleList` component are kept for later
+- `erpContent.ts`: short notes (a name and two or three sentences) for the pages, taken from the system's own module and submodule names. Each fact is told once, on the page it belongs to: Home has the problems-against-answers table (`aboutContent.ts`), Solutions has what every solution includes, each industry's modules and the Workflow (`roadmap.ts`), About has Why FEN1 (speed, simplicity, performance and industry expertise), the director's profile and the foundations, Training has what each role does (`trainingContent.ts`), and Careers has the product areas people would work on. The only figure is the director's "over 25 years", as given by the company; the director has no name or photo on the site because none was supplied. `tests/erp-content.test.tsx` keeps every note at two or three sentences and fails if any sentence, or any run of seven words, appears in two blocks.
+- `modules.ts`: the 17 system modules. They are no longer listed on the page (the Solutions section does not show them); the data and the `ModuleList` component are kept for later
 - `solutions.ts`: the industry solutions
 - `roadmap.ts`: the 12 roadmap stages on the home page, in display order
 - `homeContent.ts` also holds **Our clients** (`CLIENTS`): to add a client, put its logo in `public/clients` and add one line
   with the logo's pixel size. Add a company only with its permission.
-- `homeContent.ts` also holds **Sarvaika** (`SARVAIKA`): the words about the AI assistant inside the ERP, shown on the home page.
+- `homeContent.ts` also holds **Sarvaika** (`SARVAIKA`): the words about the AI assistant inside FEN1, shown on the home page.
   It is a description of the software's feature; the website itself has no chat.
 
 The figures in the home "key figures" strip are computed from these files, so they cannot drift from the content.
@@ -153,7 +167,7 @@ tests/            Vitest + Testing Library
   hue gradients, gradient text or glows; surfaces alternate white and a cool near-white (`--surface`) with hairlines between parts;
   labels are sentence case, weights are 400 and 500, font sizes come from one scale of eight steps, and spacing sits on 4px steps
   (0.25rem). The one signature detail is the dimension line, a hairline with an end tick at each end: it draws the Workflow phases
-  and nothing else (there is no rule above the section labels). Colour is left for the window drawing and the ERP screens.
+  and nothing else (there is no rule above the section labels). Colour is left for the window drawing and the screens.
 - **The look is set in two files.** `src/config/fonts.ts` holds everything about type: the typefaces (the FEN1 typeface, IBM Plex Sans and
   Inter, all served from the project's own files), which typeface each role uses (headings, body, labels), which role each part uses (the
   menu, the buttons, the step numbers, the question options), the four type sizes, the weights, the letter spacing and the base size.
@@ -164,7 +178,7 @@ tests/            Vitest + Testing Library
   else in the code (`tests/theme.test.ts` checks this).
 - The Home page sections (the hero line, Sarvaika, machines and systems, the BAU meeting and our clients) read their words from `src/data/homeContent.ts`, and the Contact page's FAQ from `src/data/faqContent.ts`; the modules, industries and stages come from `data/modules.ts`,
   `data/solutions.ts` and `data/roadmap.ts`. `NAMED_INTEGRATIONS` stays empty until there are machine, CAD or accounting names you can stand behind; nothing is shown for an empty list. The hero shows the BAU 2027 meeting (`BAU` in the same file) and the video
-  `public/video/bau-2027-story-fen1-grey-720.mp4`; after the fair, change or remove both in `HomeSection.tsx`.
+  `public/video/bau-2027-story-fen1-grey-bms-720.mp4`; after the fair, change or remove both in `HomeSection.tsx`.
 - Search and sharing: set `NEXT_PUBLIC_SITE_URL` (for example `https://www.example.com`) where the site runs, so the canonical links, the
   social preview tags, `sitemap.xml` and the structured data use the real address (`src/lib/site.ts`). The preview picture is
   `public/brand/fen1-og.png`. The brochure is `public/downloads/FEN1-brochure.pdf`, printed from `brochure/FEN1-brochure.html` with Chrome
@@ -193,17 +207,26 @@ tests/            Vitest + Testing Library
     up in order; delay maths is in `src/lib/stagger.ts`. Route changes get a short fade with a few pixels of lift; header and
     footer stay put, and there is no loading screen between pages.
   - There is no window drawing and no photograph on any page (only the images in the full-screen menu remain).
-  - **Workflow** (`Workflow`, data in `src/data/roadmap.ts`; it is on the Solutions page, at the top, above the industry tabs): driven by scrolling. The only things to click are the ERP screens: selecting one opens the stage in a dialog (`StageDialog`), with the screen larger and the stage's description, the module it is worked in and the record it leaves, plus Previous / Next step through all 13 stages, a switch between the stage's three screens, and Escape, Close or a click outside to close (the page behind does not scroll while it is open). It
+  - **Workflow** (`Workflow`, data in `src/data/roadmap.ts`; it is on the Solutions page, at the top, above the industry tabs): driven by scrolling. The only thing to click is the screen: selecting it opens that screen on its own over the whole window, at 80% of its height (`StageDialog`): the picture and a Close button, no text; Escape, Close or a click outside the picture closes it (the page behind does not scroll while it is open). Wider than a phone, the panel is as tall as the window under the header and the screen takes the room that is left, so the heading and the picture are never cut off. It
     is a tall block (about four screens of scrolling in all, a quarter of a screen per stage) with one panel held in place
-    (`position: sticky`) while you scroll past it; the stage changes as you go: scrolling down walks through stages 1 to 12, and coming back up from the next section (Solutions) shows step 1 at once and shrinks the block to one screen, so Home is one scroll away instead of four (it grows back once you are above it); this is the same on every screen size. The page scrolls as normal and nothing captures the
-    wheel. The stage comes from 12 invisible markers and an `IntersectionObserver` (no scroll listener, and it re-renders only when
-    the stage changes). The 12 numbers along the top and the line between them show where you are; they are not buttons. On a phone (760px and narrower) the circles give way to one line (the phase and "04 / 12") over a bar of 12 segments, and the screens stack, the main one across the width and the other two under it; on a short phone only the main screen shows, and on a phone held sideways the copy sits beside the screens. Each
-    stage shows its description, the module it is worked in, the record it leaves and three ERP screens in a row: the main one
-    big in the middle, a smaller one on each side. Point at any of them and it grows while the other two shrink and blur (pure
-    CSS, `.wf3-shots`). For screen readers the whole workflow is a plain list.
-  - **ERP screens** (`src/data/stageScreens.ts`): RIGHT NOW THESE ARE DEMO IMAGES, wireframe placeholders in `public/erp/` (three
-    per stage, 39 in all, marked "Demo image" on the picture, showing no data). To use real FEN1 screenshots, drop them in
-    `public/erp/` and change the file names in that one data file (three per stage, 16:10 works best).
+    (`position: sticky`) while you scroll past it; the stage changes as you go: scrolling down walks through stages 1 to 12, and coming back up from the next section (Solutions) shows step 1 at once and shrinks the block to one screen, so Home is one scroll away instead of four (it grows back once you are above it); this is the same on every screen size. While the panel is held, one scroll (wheel, trackpad push
+    or swipe) moves exactly one stage; beyond the first and last the page scrolls as normal. The stage comes from 12 invisible markers and an `IntersectionObserver` (no scroll listener, and it re-renders only when
+    the stage changes). The 12 numbers along the top and the line between them show where you are; they are not buttons. On a phone (760px and narrower) the circles give way to one line (the phase and "04 / 12") over a bar of 12 segments, and the screen takes the whole width, and on a phone held sideways the copy sits beside the screens. Each
+    stage shows its description, the record it leaves and one screen, the one that shows what the stage does best. The box shows a closer view, so it can be read; the
+    full-screen view shows the whole screen down to its end. For screen readers the whole workflow is a plain list.
+  - **Screens** (`src/data/stageScreens.ts`): one screen per stage, 12 in all, showing only the screen's own area (no side menu
+    or top bar), with demo data. On the page each is a closer view (`screens-source/*-close.png`, or `*-usp.png`); selected, it
+    opens whole, down to the end of the page (`*-page.png`; a `*-usp` capture serves as both). The masters are 16:10 captures of
+    the system, 3840 pixels wide or more; the pictures the site shows are made from them into `public/screens/` at seven widths
+    by `node scripts/build-screens.mjs`. The page lets the browser pick the width, which keeps the lettering sharp. The script
+    also darkens the mid-tones and sharpens, so the app's grey lettering holds up when small. The SVG masters in the same folder
+    are earlier module pages and are not shown.
+    A changed picture needs a new file name.
+- **Pictures cannot be copied off the page** (`components/ImageGuard.tsx`, `app/globals.css`, `next.config.ts`, `src/proxy.ts`):
+  no right-click menu, drag, selection or long press on pictures and videos, and a picture's address opened on its own goes to
+  Home. This deters; it cannot prevent a screenshot or a determined copy.
+- **BAU countdown** (`BauCountdown`, under the Home video) and the **social links** at the foot of every page (`SOCIAL` in
+  `data/contact.ts`) are the same as on the Kyozon website.
   - **Solutions** (`SolutionsSection`): the three industries (aluminium and uPVC windows and doors, glass railing, façade) as tabs, each with its own photograph (`SOLUTION_PHOTOS` in
     `src/data/gallery.ts`). The photos are stacked; choosing an industry wipes its photo in over the last one from alternating
     sides while it settles from 1.03 to 1, and the text enters after it. The industry tabs and an up / down arrow pair stay in

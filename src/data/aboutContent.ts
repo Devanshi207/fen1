@@ -56,7 +56,7 @@ export const HOME_INTRO = [
 
 /** Home: the three promises under the description. */
 export const HOME_PROMISES = [
-  { title: "Industry-specific by design", text: "Not a generic ERP adapted for fenestration." },
+  { title: "Industry-specific by design", text: "Not a generic business management system adapted for fenestration." },
   { title: "Structured implementation", text: "Get your business running with structured, industry-focused implementation." },
   { title: "End-to-end project control", text: "One connected journey from enquiry to final handover." },
 ];

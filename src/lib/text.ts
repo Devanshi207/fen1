@@ -1,5 +1,5 @@
 /** Words that stay in capitals when a name is written in sentence case. */
-const KEEP = new Set(["CRM", "HRMS", "ESS", "QC", "BOM", "ERP", "IGU", "IGUs", "CNC", "KPI"]);
+const KEEP = new Set(["CRM", "HRMS", "ESS", "QC", "BOM", "IGU", "IGUs", "CNC", "KPI"]);
 
 /**
  * "TASK MANAGEMENT" -> "Task management", "MY PORTAL (ESS)" -> "My portal (ESS)", "CRM" stays "CRM".

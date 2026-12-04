@@ -28,7 +28,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     challenge: "Manual take-off and cutting mistakes waste material and reduce your margin.",
     solutionSummary: "FEN1 works out materials and cutting lists from your product data and sends them to the saws, with no retyping.",
     operationalJourney: [
-      { step: "01. Enquiry and takeoff", action: "The estimator reviews the drawings, picks the product series and prepares the cost estimate for the quotation.", module: "ESTIMATION" },
+      { step: "01. Enquiry and take-off", action: "The estimator reviews the drawings, picks the product series and prepares the cost estimate for the quotation.", module: "ESTIMATION" },
       { step: "02. Site survey", action: "The surveyor records the measurements and photos of every opening on site and files the survey report.", module: "SURVEY" },
       { step: "03. Cutting lists", action: "Design approves the sizes, optimises the profile lengths and produces the cutting list for the saws.", module: "DESIGN" },
       { step: "04. Quality and dispatch", action: "Each unit is inspected before it leaves, and the delivery challan and packing list go out with the load.", module: "QUALITY CONTROL" },

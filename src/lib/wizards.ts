@@ -92,7 +92,7 @@ export function bookWizard(slot: { date: string; time: string }, onConflict: () 
   };
 }
 
-/** The application form: who they are, how to reach them, and what they work with today (software and ERP). */
+/** The application form: who they are, how to reach them, and what they work with today (software and business management system). */
 function careerFields(): DetailField[] {
   return [
     { key: "name", label: "Full name", type: "text", auto: "name", placeholder: "Enter your name", missing: "Please enter your name" },
@@ -100,7 +100,7 @@ function careerFields(): DetailField[] {
     { key: "phone", label: "Mobile number", type: "tel", auto: "tel", placeholder: "Enter your mobile number", missing: "Please enter your mobile number" },
     { key: "experience", label: "Years of experience", type: "text", placeholder: "e.g. 3 years" },
     { key: "software", label: "Software you use today", type: "text", placeholder: "e.g. Excel, Tally, AutoCAD" },
-    { key: "erp", label: "ERP you use or have used", type: "text", placeholder: "ERP name and modules" },
+    { key: "system", label: "Business management system you use or have used", type: "text", placeholder: "System name and modules" },
     { key: "operations", label: "Your present operations", type: "area", placeholder: "What your business or role covers today, for example windows, doors, façades, glass railing, dealers" },
     { key: "message", label: "Tell us about yourself", type: "area", placeholder: "A brief introduction..." },
     { key: "resume", label: "Your resume", type: "file", missing: "Please attach your resume" },
@@ -129,7 +129,7 @@ export function careersWizard(roleTitle: string): WizardConfig {
       role: roleTitle,
       experience: d.experience ?? "",
       software: d.software ?? "",
-      erp: d.erp ?? "",
+      system: d.system ?? "",
       operations: d.operations ?? "",
     }),
   };

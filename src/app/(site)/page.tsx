@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import { CONTACT } from "@/data/contact";
 import { SITE_URL } from "@/lib/site";
 
-const DESCRIPTION = "FEN1 is ERP software for window, door and façade makers: one connected record from enquiry to handover.";
+const DESCRIPTION = "FEN1 is a business management system for window, door and façade makers: one connected record from enquiry to handover.";
 
 /** Search engines read these: who FEN1 is and what the software is. Nothing here is not on the site. */
 const STRUCTURED_DATA = {
@@ -16,7 +16,7 @@ const STRUCTURED_DATA = {
       "@id": `${SITE_URL}/#organization`,
       name: "FEN1",
       url: SITE_URL,
-      logo: `${SITE_URL}/brand/fen1-og.png`,
+      logo: `${SITE_URL}/brand/fen1-share.png`,
       email: CONTACT.email,
       telephone: CONTACT.phone,
     },

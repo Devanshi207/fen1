@@ -184,7 +184,7 @@ footer.border-t { border-top: 2px solid var(--brand); }
 a[class~="rounded-full"], button[class~="rounded-full"] { border-radius: var(--radius-button) !important; }
 
 /* numbers sit in columns: tabular figures wherever a count or a step number is shown */
-.wf-m-count, .wf2-node, .sol-tab-num, .about-n, .train-n, .wiz-kicker, .flow-dlg-kicker { font-variant-numeric: tabular-nums; }
+.wf-m-count, .wf2-node, .sol-tab-num, .about-n, .train-n, .wiz-kicker { font-variant-numeric: tabular-nums; }
 
 /* one icon set, one stroke */
 .lucide { stroke-width: 1.5; }
@@ -194,6 +194,11 @@ a[class~="rounded-full"], button[class~="rounded-full"] { border-radius: var(--r
 
 /* the logo follows the theme (a dark logo on light pages, turned white by the theme on dark pages) */
 img[src*="/brand/fen1-logo"] { filter: var(--logo-filter, none); }
+
+/* Pictures and videos cannot be right-clicked, long-pressed, dragged or selected: the click or touch goes to what holds them.
+   See components/ImageGuard.tsx. */
+img, picture, video, canvas, svg image { pointer-events: none; -webkit-user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+a:has(img), button:has(img) { -webkit-touch-callout: none; }
 
 /* ---------- The menu on phones: a round button in the bottom right corner and the sheet it slides up (components/MobileSheet) ---------- */
 .msheet { display: none; }

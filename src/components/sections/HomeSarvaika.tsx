@@ -2,7 +2,7 @@ import { FileText } from "lucide-react";
 import { SARVAIKA } from "@/data/homeContent";
 import SectionHead from "./SectionHead";
 
-/** Home, after "What is FEN1?": the AI assistant inside the ERP, in three steps, with an example conversation beside them. */
+/** Home, after "What is FEN1?": the AI assistant inside FEN1, in three steps, with an example conversation beside them. */
 export default function HomeSarvaika() {
   const { title, lede, steps, example } = SARVAIKA;
   return (

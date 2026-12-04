@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3001",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -43,5 +43,5 @@
     "typescript": "^5",
     "vitest": "^5.0.5"
   },
-  "description": "FEN1: marketing and product site for an ERP built for glass, aluminium and window businesses."
+  "description": "FEN1: marketing and product site for a business management system built for glass, aluminium and window businesses."
 }

@@ -8,7 +8,7 @@
 
 /** The hero: the one line under the headline. The BAU meeting (BAU, below) follows it. */
 export const HERO = {
-  lede: "FEN1 is ERP software for fabricators. Estimate, buy, build, dispatch and install, with every step kept in one record.",
+  lede: "FEN1 is a business management system for fabricators. Estimate, buy, build, dispatch and install, with every step kept in one record.",
 };
 
 /** Home, the strip under the BAU line: where to go for each part of the trade. Titles and subtitles come from data/solutions.ts. */
@@ -18,12 +18,12 @@ export const INDUSTRIES_HEAD = {
 };
 
 /**
- * Home, Sarvaika: the AI assistant inside the FEN1 ERP (it is part of the software, not a chat on this website). The facts are
+ * Home, Sarvaika: the AI assistant inside FEN1 (it is part of the software, not a chat on this website). The facts are
  * the ones Kyozon publishes on kyozon.in. The conversation beside them is an example, and the page says so.
  */
 export const SARVAIKA = {
   title: "Meet Sarvaika, the AI assistant inside FEN1",
-  lede: "Sarvaika is the AI chat built into the ERP. It helps your team create quotations without starting from a blank sheet.",
+  lede: "Sarvaika is the AI chat built into the business management system. It helps your team create quotations without starting from a blank sheet.",
   steps: [
     { name: "Upload your data", text: "Add the details of the project, such as drawings, sizes and item lists." },
     { name: "Ask in chat", text: "Tell Sarvaika what you need in plain words." },
@@ -48,7 +48,7 @@ export const CLIENTS: { title: string; items: { name: string; logo: string; alt:
 };
 
 /**
- * Home, machines and systems. Each item is something the platform does with the world outside it, taken from what the ERP
+ * Home, machines and systems. Each item is something the platform does with the world outside it, taken from what the system
  * does today. Names of machine makers, CAD programs or accounting packages are NOT written here, because none has been
  * confirmed: add the ones you can stand behind to NAMED_INTEGRATIONS below and they appear on the page by themselves.
  */
@@ -61,7 +61,7 @@ export const INTEGRATIONS = {
     { name: "Barcodes", text: "Incoming material is barcoded, so stock and off-cuts can be found by the bar." },
     { name: "Dealers and the accounts team", text: "Dealers sign in to their own area, and costs and invoices stay on the project for the finance team." },
   ],
-  askLine: "Show us the machines and programs you use. We’ll show you how they connect, communicate, and work together.",
+  askLine: "Show us the machines and programs you use. We’ll show you how they connect, communicate and work together.",
 };
 
 /** Systems you can name and stand behind, for example { name: "Your CNC saw make", kind: "Machine" }. Empty until you add them. */

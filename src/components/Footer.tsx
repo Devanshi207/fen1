@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { toTopIfHere } from "@/lib/toTop";
 import Image from "next/image";
 import { ArrowRight, X } from "lucide-react";
-import { CONTACT } from "@/data/contact";
+import { CONTACT, SOCIAL } from "@/data/contact";
 
 const LEGAL = {
   privacy: {
@@ -38,6 +38,28 @@ const LEGAL = {
 } as const;
 
 type LegalKey = keyof typeof LEGAL;
+
+/** The company marks (the icon set used here has none). */
+const MARKS: Record<(typeof SOCIAL)[number]["name"], React.ReactNode> = {
+  LinkedIn: (
+    <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </g>
+  ),
+  Instagram: (
+    <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <path d="M17.5 6.5h.01" />
+    </g>
+  ),
+  "X (formerly Twitter)": (
+    <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  ),
+  Facebook: <path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
+};
 
 function LegalDialog({ id, onClose }: { id: LegalKey; onClose: () => void }) {
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -86,7 +108,7 @@ export default function Footer() {
               <Image src="/brand/fen1-logo.svg" alt="FEN1" width={973} height={337} className="h-14 w-auto" />
             </Link>
             <p className="text-sm text-muted max-w-sm leading-relaxed">
-              ERP for the fenestration industry, from Kyozon.
+              Business management system for the fenestration industry, from Kyozon.
             </p>
           </div>
 
@@ -145,7 +167,20 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
           <span>© {new Date().getFullYear()} FEN1 SYSTEMS. All rights reserved.</span>
-          <span>FEN1 by Kyozon</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>FEN1 by Kyozon</span>
+            <ul className="flex items-center" aria-label="FEN1 on social media">
+              {SOCIAL.map((x) => (
+                <li key={x.name}>
+                  <a href={x.url} target="_blank" rel="noopener noreferrer" aria-label={x.name} className="!inline-flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:text-ink">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                      {MARKS[x.name]}
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
       {legal && <LegalDialog id={legal} onClose={close} />}

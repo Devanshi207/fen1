@@ -60,31 +60,12 @@
 .sol-j-mod { display: block; margin-top: 0.25rem; font-size: var(--fs-small); color: var(--muted); }
 
 /* a workflow stage opened over the page (opened from the home page Workflow screens) */
-.flow-overlay { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 1rem; background: var(--overlay); animation: fade-in 0.25s var(--ease) both; }
-.flow-dlg { position: relative; width: min(64rem, 100%); max-height: calc(100svh - 2rem); overflow: auto; border-radius: 0.75rem; background: var(--card); box-shadow: 0 30px 80px -20px color-mix(in srgb, var(--ink) 50%, transparent); animation: panel-in 0.35s var(--ease) both; }
-.flow-close { position: absolute; top: 0.7rem; right: 0.7rem; z-index: 2; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid var(--line-strong); border-radius: 9999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.flow-overlay { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: color-mix(in srgb, #000 92%, transparent); animation: fade-in 0.25s var(--ease) both; }
+/* the screen on its own, at 80% of the window's height so there is room above and below it (a phone held upright: its full width) */
+.flow-dlg { display: grid; place-items: center; animation: fade-in 0.35s var(--ease) both; }
+.flow-close { position: fixed; top: 0.7rem; right: 0.7rem; z-index: 2; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid var(--line-strong); border-radius: 9999px; background: var(--card); color: var(--ink); cursor: pointer; }
 .flow-close:hover { border-color: var(--blue); }
-.flow-dlg-body { display: grid; gap: 1.25rem; padding: 1.25rem; }
-@media (min-width: 860px) { .flow-dlg-body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; padding: 1.75rem; align-items: center; } }
-.flow-dlg-media { display: grid; gap: 0.5rem; min-width: 0; }
-.flow-dlg-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--line-strong); background: var(--surface); animation: fade-in 0.3s var(--ease) both; }
-.flow-dlg-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-.flow-thumb { padding: 0; border: 2px solid var(--line-strong); border-radius: 0.35rem; overflow: hidden; background: var(--card); cursor: pointer; aspect-ratio: 16 / 10; }
-.flow-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.flow-thumb.is-on { border-color: var(--blue); }
-.flow-dlg-text { display: grid; gap: 0.5rem; min-width: 0; padding-right: 0.25rem; }
-.flow-dlg-kicker { margin: 0; padding-right: 2.5rem; font-size: var(--fs-small); letter-spacing: 0.01em; color: var(--accent-text); }
-.flow-dlg-title { margin: 0; font-family: var(--font-display); font-size: var(--fs-h2); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); color: var(--ink); }
-.flow-dlg-sub { margin: 0; font-size: var(--fs-body); font-weight: 500; color: var(--muted); }
-.flow-dlg-desc { margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--muted); }
-.flow-dlg-desc strong { font-weight: 500; color: var(--ink); }
-.flow-dlg-meta { display: grid; gap: 0.75rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); margin: 0.25rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--line); }
-.flow-dlg-meta dt { font-size: var(--fs-small); letter-spacing: 0.01em; color: var(--muted); }
-.flow-dlg-meta dd { margin: 0.25rem 0 0; font-size: var(--fs-body); color: var(--ink); }
-.flow-dlg-nav { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.5rem; }
-.flow-nav { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border: 1px solid var(--line-strong); border-radius: 0.5rem; background: var(--card); color: var(--ink); font-size: 0.875rem; cursor: pointer; }
-.flow-nav:hover:not(:disabled) { border-color: var(--blue); color: var(--accent-text); }
-.flow-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+.flow-dlg-img { display: block; width: min(100vw, 128svh); height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
 .sol-benefits { list-style: none; margin: 0; padding: 1rem 0 0; border-top: 1px solid var(--line-strong); display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .sol-benefits li { display: flex; gap: 0.75rem; align-items: flex-start; font-size: var(--fs-body); line-height: 1.5; color: var(--ink); }
 .sol-benefits svg { margin-top: 0.25rem; color: var(--accent-mark); }
@@ -347,10 +328,27 @@
 .run-link:hover { text-decoration: underline; }
 
 @media (min-width: 1024px) { .hero-split.hero-split-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: clamp(2rem, 4vw, 3.5rem); } }
+/* side by side, the text runs level with the video: it starts at the video's top edge and, where there is room, ends at its bottom
+   edge (the video is square, as wide as its column) */
+@media (min-width: 1024px) {
+  .hero-split.hero-split-wide { align-items: start; }
+  .hero-copy { display: flex; flex-direction: column; justify-content: space-between; min-height: 28rem; }
+}
 /* the BAU meeting inside the hero: set off from the line above by a rule, its heading a step below the page's headline */
 .hero-bau { display: grid; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line-strong); }
 .hero-bau-title { margin: 0; font-size: var(--fs-h3); line-height: 1.3; letter-spacing: var(--heading-tracking); color: var(--ink); }
 .hero-bau .hero-actions { margin-top: 0.5rem; }
+/* the countdown under the BAU 2027 video */
+.bau-count { margin-top: 1rem; text-align: center; }
+.bau-count p { margin: 0; }
+.bau-count-title { font-size: var(--fs-small); font-weight: 500; color: var(--muted); }
+.bau-count-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0.5rem; }
+.bau-count-grid > div + div { border-left: 1px solid var(--line-strong); }
+.bau-count-n { display: block; font-family: var(--font-display); font-size: var(--fs-h2); font-weight: var(--heading-weight); line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
+.bau-count-l { display: block; margin-top: 0.5rem; font-size: var(--fs-small); color: var(--muted); }
+.bau-count p.bau-count-when { margin-top: 0.75rem; font-size: var(--fs-small); font-weight: 500; color: var(--ink); }
+.bau-count p.bau-count-munich { margin-top: 0.25rem; font-size: var(--fs-small); color: var(--muted); }
+p.bau-count-on { font-size: var(--fs-h3); font-weight: 500; color: var(--ink); }
 /* where the headline needs two lines for its first sentence, share the words between them: no single word left on its own */
 .hero-split-wide .kinetic-inner { text-wrap: balance; }
 
@@ -403,7 +401,7 @@
 .client-card { display: flex; align-items: center; justify-content: center; width: min(100%, 17rem); padding: 1.5rem 2rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); }
 .client-card img { display: block; width: auto; max-width: 100%; height: auto; max-height: 8.5rem; }
 
-/* Home, Sarvaika (the AI assistant inside the ERP): three steps beside an example conversation */
+/* Home, Sarvaika (the AI assistant inside FEN1): three steps beside an example conversation */
 .sarv { display: grid; gap: 2rem; align-items: center; }
 @media (min-width: 900px) { .sarv { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 3rem; } }
 .sarv .sec-head { margin-bottom: 1.5rem; }

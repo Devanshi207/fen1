@@ -15,7 +15,7 @@ describe("hero", () => {
     render(<Page />);
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1).toHaveAccessibleName("Every window, door and façade project in one connected record");
-    expect(screen.getByText("FEN1 is ERP software for fabricators. Estimate, buy, build, dispatch and install, with every step kept in one record.")).toBeInTheDocument();
+    expect(screen.getByText("FEN1 is a business management system for fabricators. Estimate, buy, build, dispatch and install, with every step kept in one record.")).toBeInTheDocument();
   });
 
   it("sets the second line of the headline in the solid brand blue, with no period and no gradient text", () => {
@@ -27,13 +27,12 @@ describe("hero", () => {
     expect(rule).not.toMatch(/gradient|background-clip|transparent/);
   });
 
-  it("opens on the headline: no label above it, and the Kyozon line is not in the hero", () => {
+  it("names FEN1 by Kyozon in the hero, above the headline", () => {
     render(<Page />);
     const hero = document.getElementById("intro")!;
+    const by = within(hero).getByText("FEN1 by Kyozon");
     expect(hero.querySelector(".hero-eyebrow")).toBeNull();
-    expect(hero).not.toHaveTextContent("An ERP by Kyozon for the fenestration industry");
-    expect(hero.querySelector("h1")).toBeInTheDocument();
-    expect(hero.querySelector("h1")!.compareDocumentPosition(hero.querySelector("p")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(by.compareDocumentPosition(hero.querySelector("h1")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("goes from its line of text straight to the BAU 2027 meeting: one link to book it, no Book a slot, and the video beside it", () => {
@@ -47,7 +46,7 @@ describe("hero", () => {
       ["Book a demo", "/contact#meeting"],
     ]);
     // after the hero's own line, and only once on the page
-    const [line, meeting] = [hero.querySelector("p")!, document.getElementById("bau")!];
+    const [line, meeting] = [hero.querySelector("h1 + p")!, document.getElementById("bau")!];
     expect(line.compareDocumentPosition(meeting) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(document.querySelectorAll("#bau")).toHaveLength(1);
     expect(within(hero).getByLabelText(/We are participating in BAU 2027/)).toBeInTheDocument();
@@ -56,9 +55,9 @@ describe("hero", () => {
     expect(within(hero).queryByRole("img", { name: /demo image|BAU 2027, January/i })).toBeNull();
   });
 
-  it("names Kyozon in the footer only: no 'by Kyozon' anywhere else on the Home page", () => {
+  it("says 'by Kyozon' once above the footer on the Home page: the line in the hero", () => {
     render(<Page />);
-    expect(document.body.textContent).not.toMatch(/by Kyozon/i);
+    expect(document.body.textContent!.match(/by Kyozon/gi)).toHaveLength(1);
   });
 
   it("has a plain white background, and the hero has no photo", () => {

@@ -10,7 +10,7 @@ export const CAREERS_HEAD = {
 
 export const CAREER_INTEREST_AREAS = [
   "Software Development & Technology",
-  "Product Development & ERP Solutions",
+  "Product Development & Business Management Systems",
   "Fenestration Industry Experts",
   "Sales & Business Development",
   "Customer Success & Implementation",

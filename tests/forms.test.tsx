@@ -367,7 +367,7 @@ describe("Job application", () => {
     expect(screen.getByText("Applying for: Estimator")).toBeInTheDocument();
     expect(screen.queryByLabelText(/^company$/i)).toBeNull();
     expect(screen.queryByText(/optional/i)).toBeNull();
-    for (const label of [/full name/i, /email address/i, /mobile number/i, /software you use today/i, /erp you use or have used/i, /your resume/i]) expect(screen.getByLabelText(label)).toBeInTheDocument();
+    for (const label of [/full name/i, /email address/i, /mobile number/i, /software you use today/i, /business management system you use or have used/i, /your resume/i]) expect(screen.getByLabelText(label)).toBeInTheDocument();
     expect(screen.queryByLabelText(/area of interest/i)).toBeNull();
   });
 
@@ -387,7 +387,7 @@ describe("Job application", () => {
     await user.type(screen.getByLabelText(/mobile number/i), "12345");
     await user.type(screen.getByLabelText(/years of experience/i), "8 years");
     await user.type(screen.getByLabelText(/software you use today/i), "Excel and AutoCAD");
-    await user.type(screen.getByLabelText(/erp you use or have used/i), "SAP Business One, sales and stock");
+    await user.type(screen.getByLabelText(/business management system you use or have used/i), "SAP Business One, sales and stock");
     await user.type(screen.getByLabelText(/your present operations/i), "Aluminium windows and doors, 40 staff");
     await user.type(screen.getByLabelText(/tell us about yourself/i), "Production planner");
     await user.upload(screen.getByLabelText(/your resume/i), new File(["hello"], "Dev Patel CV.pdf", { type: "application/pdf" }));
@@ -401,7 +401,7 @@ describe("Job application", () => {
     expect(body.name).toBe("Dev Patel");
     expect(body.company).toBe("");
     expect(body.message).toBe("Production planner");
-    expect(body.details).toMatchObject({ role: "Estimator", experience: "8 years", software: "Excel and AutoCAD", erp: "SAP Business One, sales and stock", operations: "Aluminium windows and doors, 40 staff" });
+    expect(body.details).toMatchObject({ role: "Estimator", experience: "8 years", software: "Excel and AutoCAD", system: "SAP Business One, sales and stock", operations: "Aluminium windows and doors, 40 staff" });
     expect(body.resume).toEqual({ name: "Dev Patel CV.pdf", data: btoa("hello") });
     expect(await screen.findByRole("heading", { level: 2, name: "Application sent" })).toBeInTheDocument();
   });

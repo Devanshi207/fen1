@@ -7,7 +7,7 @@ const POSTER = "/video/bau-2027-official-poster-1080.jpg";
 const LABEL = "We are participating in BAU 2027, 11 to 15 January 2027, Messe München, Hall B4, Stand 527. Meet us there.";
 
 /**
- * Home, right of the headline: a 12.6 second silent video (public/video/bau-2027-story-fen1-grey-720.mp4): we are participating in BAU 2027, the
+ * Home, right of the headline: a 12.6 second silent video (public/video/bau-2027-story-fen1-grey-bms-720.mp4): we are participating in BAU 2027, the
  * dates, Hall B4 and Stand 527, the official banner exactly as the fair supplied it, "Meet us there" and "Thank you". It always plays by itself, muted and in a loop (browsers allow that without a click). The effect starts it (after the opening splash, if there is one) and asks again in case the browser held it back, when the page becomes visible again and on the first touch.
  *
  * The page is sent with the poster picture here, and the video element is put in only once the page is running. Video tools in
@@ -62,7 +62,7 @@ export default function BauBanner() {
     <div className="bau hero-seq" style={{ ["--hs" as string]: "340ms" }}>
       {running ? (
         <video ref={video} className="bau-video" muted loop playsInline preload="auto" poster={POSTER} aria-label={LABEL}>
-          <source src="/video/bau-2027-story-fen1-grey-720.mp4" type="video/mp4" />
+          <source src="/video/bau-2027-story-fen1-grey-bms-720.mp4" type="video/mp4" />
         </video>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element -- the same picture the video shows until it plays

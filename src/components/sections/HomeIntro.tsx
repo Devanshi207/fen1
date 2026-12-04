@@ -10,7 +10,7 @@ export default function HomeIntro() {
         <SectionHead title="What is FEN1?" more={HOME_INTRO.slice(1)}>
           {HOME_INTRO[0]}
         </SectionHead>
-        <SectionPhoto src="/photos/erp-pc-yellow-ui.webp" alt="A FEN1 ERP project board with demo data on a desktop computer, with window profiles, glass and hardware on the desk." />
+        <SectionPhoto src="/photos/pc-yellow-ui.webp" alt="A FEN1 project board with demo data on a desktop computer, with window profiles, glass and hardware on the desk." />
         <ul className="home-promises">
           {HOME_PROMISES.map((p) => (
             <li key={p.title}>

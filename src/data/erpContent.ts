@@ -1,6 +1,6 @@
 /**
- * Short notes about the ERP for the pages of the site: a name and two or three plain sentences each. The module and submodule
- * names come from the ERP itself (its sidebar and its "Modules & Sub-Modules" document). Each fact is told once, on the page it
+ * Short notes about the business management system for the pages of the site: a name and two or three plain sentences each. The module and submodule
+ * names come from the system itself (its sidebar and its "Modules & Sub-Modules" document). Each fact is told once, on the page it
  * belongs to, so no two pages repeat each other:
  *  - Home: the problems and the FEN1 answer to each, as a table (data/aboutContent.ts)
  *  - Solutions: the modules each industry uses, what every solution includes, and the whole job stage by stage (the Workflow,
@@ -8,7 +8,7 @@
  *  - About: why FEN1 (speed, simplicity, performance and industry expertise), the director's profile and the foundations
  *    underneath the modules
  *  - Training: what each role does day to day (data/trainingContent.ts)
- * Nothing here states a figure, a vendor or a claim the ERP does not back up. The one figure, over 25 years, is the director's
+ * Nothing here states a figure, a vendor or a claim the system does not back up. The one figure, over 25 years, is the director's
  * experience as given by the company.
  */
 export interface Note {
@@ -21,12 +21,12 @@ export const WHY_FEN1: Note[] = [
   { name: "Speed", text: "Quotations, cutting lists and purchase orders are generated using information already available in the system. This eliminates repetitive data entry, reduces manual effort and allows your team to focus on getting the work done efficiently and accurately." },
   { name: "Simplicity", text: "Each team member has access to the modules and information relevant to their role. Workflows follow a logical sequence, making everyday tasks easier to manage and helping new employees learn the system quickly." },
   { name: "Performance", text: "Real-time dashboards, production tracking and comprehensive reports provide clear visibility into the progress of every job. Identify delays, monitor operations and make informed decisions using accurate, up-to-date information." },
-  { name: "Industry Expertise", text: "FEN1 is specifically designed for the window, door and façade industry. Its features and workflows reflect the actual requirements of the trade, rather than adapting generic business software to industry-specific processes. Every function is developed with a clear understanding of how the industry operates." },
+  { name: "Industry expertise", text: "FEN1 is specifically designed for the window, door and façade industry. Its features and workflows reflect the actual requirements of the trade, rather than adapting generic business software to industry-specific processes. Every function is developed with a clear understanding of how the industry operates." },
 ];
 
 /** About, after the four reasons. */
 export const WHY_CLOSING = {
-  title: "Connecting the shop floor, the project site, and the office",
+  title: "Connecting the shop floor, the project site and the office",
   text: "FEN1 connects your people, processes and operations through one integrated platform, helping your business improve efficiency, maintain control and achieve better results.",
 };
 

@@ -247,12 +247,12 @@ describe("AboutSection", () => {
   it("the Workflow is on Solutions and not on Home, so the whole job is told once, above the industry tabs", () => {
     const { unmount } = render(<Page />);
     expect(document.getElementById("roadmap")).toBeNull();
-    expect(document.body).not.toHaveTextContent("From CRM to Handover - One Connected ERP Workflow");
+    expect(document.body).not.toHaveTextContent("From CRM to Handover - One Connected BMS Workflow");
     unmount();
     render(<SolutionsPage />);
     const roadmap = document.getElementById("roadmap")!;
     expect(roadmap).toBeTruthy();
-    expect(screen.getByText("From CRM to Handover - One Connected ERP Workflow", { selector: ".wf3-heading" })).toBeInTheDocument();
+    expect(screen.getByText("From CRM to Handover - One Connected BMS Workflow", { selector: ".wf3-heading" })).toBeInTheDocument();
     expect(roadmap.compareDocumentPosition(document.getElementById("solutions")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
@@ -323,9 +323,9 @@ describe("editorial audit of the whole page", () => {
     expect(video.muted).toBe(true);
     expect(video.loop).toBe(true);
     expect(video.getAttribute("poster")).toBe("/video/bau-2027-official-poster-1080.jpg");
-    expect(video.querySelector("source")).toHaveAttribute("src", "/video/bau-2027-story-fen1-grey-720.mp4");
+    expect(video.querySelector("source")).toHaveAttribute("src", "/video/bau-2027-story-fen1-grey-bms-720.mp4");
     expect(video.closest(".hero-split")).not.toBeNull();
-    for (const f of ["bau-2027-story-fen1-grey-720.mp4", "bau-2027-official-poster-1080.jpg"]) expect(existsSync(join("public", "video", f))).toBe(true);
+    for (const f of ["bau-2027-story-fen1-grey-bms-720.mp4", "bau-2027-official-poster-1080.jpg"]) expect(existsSync(join("public", "video", f))).toBe(true);
   });
 
   it("uses the same one-line, sentence-case style for every button label", () => {

@@ -1,5 +1,6 @@
 import KineticHeading from "@/components/KineticHeading";
 import BauBanner from "@/components/BauBanner";
+import BauCountdown from "@/components/BauCountdown";
 import BauTicker from "@/components/BauTicker";
 import { HERO } from "@/data/homeContent";
 import HomeBau from "./HomeBau";
@@ -20,14 +21,18 @@ export default function HomeSection() {
     <section id="home" data-section="home">
       <div id="intro" className="hero-bg relative overflow-hidden flex items-center pt-6 pb-12 lg:pt-8 lg:pb-14">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 hero-split hero-split-wide">
-          <div className="max-w-3xl space-y-6 text-left" data-no-reveal>
+          <div className="hero-copy max-w-3xl space-y-6 text-left" data-no-reveal>
+            <p className="hero-seq hero-by text-[length:var(--fs-h3)] font-semibold text-ink">FEN1 by Kyozon</p>
             <KineticHeading text={"Every window, door and façade project\n~in one connected record"} className="text-3xl sm:text-4xl lg:text-[clamp(2rem,3vw,2.75rem)] text-ink tracking-tight leading-[1.08] [--k0:60ms]" />
             <p className="hero-seq text-[length:var(--fs-body)] text-muted max-w-xl leading-relaxed" style={{ ["--hs" as string]: "220ms" }}>
               {HERO.lede}
             </p>
             <HomeBau />
           </div>
-          <BauBanner />
+          <div className="bau-col">
+            <BauBanner />
+            <BauCountdown />
+          </div>
         </div>
       </div>
 

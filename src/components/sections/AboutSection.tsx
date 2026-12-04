@@ -9,7 +9,7 @@ export default function AboutSection() {
     <section id="about" data-section="about" className="page-sec sec-lavender">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 sec-split">
         <SectionHead title="Built for Fenestration, Designed for Better Business." more={ABOUT_INTRO}>
-          FEN1 is a purpose-built ERP solution designed specifically for the window, door and façade industry.
+          FEN1 is a purpose-built business management system designed specifically for the window, door and façade industry.
         </SectionHead>
         <SectionPhoto src="/photos/section1.webp" alt="Corner samples of aluminium windows and doors on a table with drawings, hardware and a notebook." />
 

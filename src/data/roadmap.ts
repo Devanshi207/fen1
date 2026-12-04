@@ -15,7 +15,7 @@ export interface RoadmapStage {
  */
 export const ROADMAP_STAGES: RoadmapStage[] = [
   { step: "01", title: "CRM", subtitle: "Follow-up tracking", desc: "Calls, meetings and reminders are scheduled against the enquiry, so no lead goes cold.", module: "CRM", record: "Client and follow-up history" },
-  { step: "02", title: "Estimation", subtitle: "Takeoff and quotation", desc: "Architect drawings and opening schedules are reviewed, then profiles, glass, hardware and labour are priced from the actual opening sizes and quoted.", module: "Estimation", record: "Quotation and bill of materials" },
+  { step: "02", title: "Estimation", subtitle: "Take-off and quotation", desc: "Architects’ drawings and opening schedules are reviewed, then profiles, glass, hardware and labour are priced from the actual opening sizes and quoted.", module: "Estimation", record: "Quotation and bill of materials" },
   { step: "03", title: "Survey", subtitle: "Site survey", desc: "Final opening sizes and site conditions are captured on a mobile device and linked to the job.", module: "Survey", record: "Verified opening sizes" },
   { step: "04", title: "Design", subtitle: "Shop drawings and cutting lists", desc: "Approved drawings generate the bills of material and cutting lists.", module: "Design", record: "Shop drawings, bills of material and cutting lists" },
   { step: "05", title: "Project management", subtitle: "Project set-up", desc: "The accepted order becomes a project with milestones and tasks, and one record that the whole team works from.", module: "Project management", record: "Project plan with milestones" },

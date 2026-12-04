@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
+import ImageGuard from "@/components/ImageGuard";
 import { fontVariables } from "@/config/fonts";
 import { activeColors, themeCss } from "@/config/theme";
 import { SITE_URL } from "@/lib/site";
@@ -18,25 +19,24 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "FEN1 | ERP for window, door and façade makers",
+    default: "FEN1 | Business management system for window, door and façade makers",
     template: "%s | FEN1",
   },
   description:
-    "FEN1 is ERP software for window, door and façade makers: one connected record from enquiry to handover, covering estimation, production, stock, dispatch and installation.",
+    "FEN1 is a business management system for window, door and façade makers: one connected record from enquiry to handover, covering estimation, production, stock, dispatch and installation.",
   keywords: [
     "FEN1",
-    "Fen1 ERP",
-    "Fen1 ERP Software",
-    "Glass ERP",
-    "Curtain Wall ERP",
-    "Facade ERP",
+    "Fen1 Business Management System",
+    "Glass Business Management System",
+    "Curtain Wall Business Management System",
+    "Facade Business Management System",
     "Kyozon",
-    "Window ERP",
-    "Windows and Doors ERP",
-    "Glazing ERP",
-    "Fenestration ERP",
-    "Aluminium Fabrication ERP",
-    "Glass Manufacturing ERP",
+    "Window Business Management System",
+    "Windows and Doors Business Management System",
+    "Glazing Business Management System",
+    "Fenestration Business Management System",
+    "Aluminium Fabrication Business Management System",
+    "Glass Manufacturing Business Management System",
     "Window Manufacturing Software",
     "Glass Project Management Software",
     "Fenestration Management Software",
@@ -46,15 +46,15 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "FEN1",
     locale: "en",
-    title: "FEN1 | ERP for window, door and façade makers",
+    title: "FEN1 | Business management system for window, door and façade makers",
     description: "One connected record from the first enquiry to final handover, built for window, door and façade makers.",
-    images: [{ url: "/brand/fen1-og.png", width: 1200, height: 630, alt: "FEN1: ERP for window, door and façade makers" }],
+    images: [{ url: "/brand/fen1-share.png", width: 1200, height: 630, alt: "FEN1: business management system for window, door and façade makers" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FEN1 | ERP for window, door and façade makers",
+    title: "FEN1 | Business management system for window, door and façade makers",
     description: "One connected record from the first enquiry to final handover, built for window, door and façade makers.",
-    images: ["/brand/fen1-og.png"],
+    images: ["/brand/fen1-share.png"],
   },
 };
 
@@ -80,6 +80,7 @@ export default function RootLayout({
         </div>
         {/* A boundary around the page: if something in the browser changes the page while it starts up and it no longer matches what the server sent, React repairs only what is inside the boundary, never the splash above it. */}
         <Suspense>{children}</Suspense>
+        <ImageGuard />
       </body>
     </html>
   );

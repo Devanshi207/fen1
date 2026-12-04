@@ -74,7 +74,7 @@ describe("the notes on the pages", () => {
   });
 
   it("keeps the four reasons in Why FEN1 on the About page: speed, simplicity, performance and industry expertise", () => {
-    expect(WHY_FEN1.map((n) => n.name)).toEqual(["Speed", "Simplicity", "Performance", "Industry Expertise"]);
+    expect(WHY_FEN1.map((n) => n.name)).toEqual(["Speed", "Simplicity", "Performance", "Industry expertise"]);
   });
 
   it("never says the same thing twice: no sentence repeats, and no run of seven words is shared by two different blocks, on any page", () => {

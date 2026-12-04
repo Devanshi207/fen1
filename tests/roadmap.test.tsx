@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import Workflow, { PHASES, STEP_SVH } from "@/components/Workflow";
 import { ROADMAP_STAGES } from "@/data/roadmap";
-import { STAGE_SCREENS } from "@/data/stageScreens";
+import { SCREEN_WIDTHS, STAGE_SCREENS } from "@/data/stageScreens";
 
 const css = () => readFileSync(join("src", "app", "motion.css"), "utf8").split(String.fromCharCode(13)).join("");
 const rule = (selector: string) => new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{[^}]*\\}`).exec(css())![0];
@@ -39,67 +39,47 @@ function stubObserver() {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Workflow (scroll-driven)", () => {
-  it("has only the ERP screens to click: no links or tabs, and the three screens are the only buttons", () => {
+  it("has only the screen to click: no links or tabs, and it is the only button besides the arrows", () => {
     render(<Workflow />);
     expect(document.querySelector("#roadmap a, #roadmap [role='tab'], #roadmap [tabindex]")).toBeNull();
     const buttons = [...document.querySelectorAll("#roadmap button")];
-    expect(buttons.filter((b) => b.classList.contains("wf3-shot"))).toHaveLength(3);
+    expect(buttons.filter((b) => b.classList.contains("wf3-shot"))).toHaveLength(1);
     // the other two are the Previous and Next stage arrows
     expect(buttons.filter((b) => !b.classList.contains("wf3-shot")).map((b) => b.getAttribute("aria-label"))).toEqual(["Previous stage", "Next stage"]);
   });
 
-  it("opens the stage's details when a screen is clicked, with its description, module and record", async () => {
+  it("opens only the screen, full screen, when it is clicked: no text about the stage", async () => {
     const io = stubObserver();
     const user = userEvent.setup();
     render(<Workflow />);
     io.cross(1); // Estimation
     const est = ROADMAP_STAGES[1];
-    await user.click(screen.getByRole("button", { name: `${est.title}, screen 2 of 3: open details` }));
-    const dlg = screen.getByRole("dialog");
+    await user.click(screen.getByRole("button", { name: `${est.title} screen: open full screen` }));
+    const dlg = screen.getByRole("dialog", { name: `${est.title} screen` });
     expect(dlg).toHaveAttribute("aria-modal", "true");
-    expect(within(dlg).getByRole("heading", { name: est.title })).toBeInTheDocument();
-    expect(dlg).toHaveTextContent(est.desc);
-    expect(dlg).not.toHaveTextContent("Worked in");
-    expect(dlg).toHaveTextContent(est.record);
-    expect(dlg).toHaveTextContent("Step 02 of 12");
-    // it opens on the screen that was clicked
-    expect(dlg.querySelector(".flow-dlg-img")!.getAttribute("src")).toBe(STAGE_SCREENS["02"][1].src);
+    expect(dlg.textContent).toBe("");
+    expect([...dlg.querySelectorAll("img")].map((el) => el.getAttribute("src"))).toEqual([STAGE_SCREENS["02"].full.src]);
+    expect(within(dlg).getAllByRole("button")).toEqual([within(dlg).getByRole("button", { name: "Close" })]);
     expect(within(dlg).getByRole("button", { name: "Close" })).toHaveFocus();
     expect(document.body.style.overflow).toBe("hidden");
+    expect(readFileSync(join("src", "app", "sections.css"), "utf8")).toMatch(/\.flow-dlg-img \{[^}]*width: min\(100vw, 128svh\)/);
   });
 
   it("closes with Close, Escape or a click outside, gives the page its scrolling back and returns focus to the screen", async () => {
     const user = userEvent.setup();
     render(<Workflow />);
-    const open = () => user.click(screen.getByRole("button", { name: /screen 1 of 3: open details/ }));
+    const open = () => user.click(screen.getByRole("button", { name: /screen: open full screen/ }));
     await open();
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.body.style.overflow).not.toBe("hidden");
-    expect(screen.getByRole("button", { name: /screen 1 of 3: open details/ })).toHaveFocus();
+    expect(screen.getByRole("button", { name: /screen: open full screen/ })).toHaveFocus();
     await open();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).toBeNull();
     await open();
     await user.click(document.querySelector(".flow-overlay") as HTMLElement);
     expect(screen.queryByRole("dialog")).toBeNull();
-  });
-
-  it("moves through all 12 stages inside the dialog, and swaps between the three screens of a stage", async () => {
-    const user = userEvent.setup();
-    render(<Workflow />);
-    await user.click(screen.getByRole("button", { name: /screen 1 of 3: open details/ }));
-    const dlg = screen.getByRole("dialog");
-    expect(within(dlg).getByRole("button", { name: "Previous step" })).toBeDisabled();
-    for (let i = 1; i < ROADMAP_STAGES.length; i++) {
-      await user.click(within(dlg).getByRole("button", { name: "Next step" }));
-      expect(within(dlg).getByRole("heading", { name: ROADMAP_STAGES[i].title })).toBeInTheDocument();
-    }
-    expect(within(dlg).getByRole("button", { name: "Next step" })).toBeDisabled();
-    const big = () => dlg.querySelector(".flow-dlg-img")!.getAttribute("src");
-    const first = big();
-    await user.click(within(dlg).getByRole("button", { name: "Screen 3 of 3" }));
-    expect(big()).not.toBe(first);
   });
 
   it("on a phone, a fast flick still shows every stage on the way, one after another, and gives each stage more scrolling", () => {
@@ -124,14 +104,71 @@ describe("Workflow (scroll-driven)", () => {
     expect(css()).toMatch(/@media \(max-width: 760px\) \{\s*[^@]*\.wf3-track \{ --step: 4\dsvh !important; \}/);
   });
 
-  it("never captures the scroll: only passive reading listeners, no wheel handling; the page only scrolls (once, smoothly) when an arrow is clicked", () => {
-    const src = readFileSync(join("src", "components", "Workflow.tsx"), "utf8");
-    // the only listeners are the passive scroll / resize / pageshow checks that keep the stage right (they read the page, never change it)
-    const listeners = [...src.matchAll(/addEventListener\("(\w+)"/g)].map((m) => m[1]);
-    expect(listeners.sort()).toEqual(["pageshow", "resize", "scroll"]);
-    expect(src).toMatch(/addEventListener\("scroll", onMove, \{ passive: true \}\)/);
-    expect(src).not.toMatch(/onWheel|wheel|preventDefault|scrollTo|scrollIntoView|setInterval/);
-    expect(src.match(/scrollBy/g)).toHaveLength(1);
+  // the block as a browser would lay it out: the panel held 70px down, 12 markers of 150px each
+  function laidOut() {
+    stubObserver();
+    const scrollTo = vi.fn();
+    window.scrollTo = scrollTo as unknown as typeof window.scrollTo;
+    render(<Workflow />);
+    const track = document.querySelector(".wf3-track") as HTMLElement;
+    (track.firstElementChild as HTMLElement).style.top = "70px";
+    Object.defineProperty(document.querySelector(".wf3-markers span")!, "offsetHeight", { value: 150 });
+    const at = (into: number) => (track.getBoundingClientRect = () => ({ top: 70 - into, height: 2400, bottom: 2470 - into }) as DOMRect);
+    const wheel = (deltaY: number) => fireEvent.wheel(window, { deltaY });
+    return { scrollTo, at, wheel };
+  }
+  const tops = (f: ReturnType<typeof vi.fn>) => f.mock.calls.map((c) => (c[0] as ScrollToOptions).top);
+
+  it("moves one stage for one scroll, however big, and swallows the rest of that scroll", () => {
+    vi.useFakeTimers();
+    const { scrollTo, at, wheel } = laidOut();
+    at(75); // stage 1
+    expect(wheel(2000)).toBe(false);
+    expect(wheel(900)).toBe(false);
+    expect(wheel(300)).toBe(false);
+    expect(tops(scrollTo)).toEqual([-75 + 1.5 * 150]);
+    // after a pause the next scroll moves on one more
+    at(225);
+    vi.advanceTimersByTime(600);
+    wheel(2000);
+    expect(tops(scrollTo)[1]).toBe(-225 + 2.5 * 150);
+    vi.useRealTimers();
+  });
+
+  it("leaves the page to scroll as usual before the first stage, after the last, and outside the block", () => {
+    const { scrollTo, at, wheel } = laidOut();
+    at(75);
+    expect(wheel(-100)).toBe(true);
+    at(11.5 * 150);
+    expect(wheel(100)).toBe(true);
+    at(-500);
+    expect(wheel(100)).toBe(true);
+    at(2500);
+    expect(wheel(-100)).toBe(true);
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("stops at the first stage when a big scroll runs into the block, and at the last from below", () => {
+    vi.useFakeTimers();
+    const { scrollTo, at, wheel } = laidOut();
+    at(-500);
+    wheel(3000);
+    expect(tops(scrollTo)).toEqual([500 + 0.5 * 150]);
+    vi.advanceTimersByTime(600);
+    at(2000);
+    wheel(-3000);
+    expect(tops(scrollTo)[1]).toBe(-2000 + 11.5 * 150);
+    vi.useRealTimers();
+  });
+
+  it("moves one stage for one swipe of a finger", () => {
+    const { scrollTo, at } = laidOut();
+    at(75);
+    fireEvent.touchStart(window, { touches: [{ clientY: 600 }] });
+    expect(fireEvent.touchMove(window, { touches: [{ clientY: 590 }] })).toBe(false);
+    fireEvent.touchMove(window, { touches: [{ clientY: 200 }] });
+    fireEvent.touchMove(window, { touches: [{ clientY: 20 }] });
+    expect(tops(scrollTo)).toEqual([-75 + 1.5 * 150]);
   });
 
   it("has Previous and Next arrows that scroll the page to the stage before or after, and are off at the ends", async () => {
@@ -275,43 +312,45 @@ describe("Workflow (scroll-driven)", () => {
     render(<Workflow />);
     const items = screen.getAllByRole("listitem").filter((li) => li.closest(".sr-only"));
     expect(items).toHaveLength(ROADMAP_STAGES.length);
-    expect(screen.getByRole("heading", { level: 2, name: "From CRM to Handover - One Connected ERP Workflow" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "From CRM to Handover - One Connected BMS Workflow" })).toBeInTheDocument();
     ROADMAP_STAGES.forEach((s, i) => expect(items[i]).toHaveTextContent(s.desc));
     for (const sel of [".wf-head", ".wf-m", ".wf2-phases", ".wf2-rail", ".wf3-copy"]) expect(document.querySelector(sel)).toHaveAttribute("aria-hidden", "true");
     expect(document.querySelector(".wf3-stage")).not.toHaveAttribute("aria-hidden");
   });
 
-  it("stays short enough to fit under the header on a phone: one column, the main screen across the width and the other two under it", () => {
+  it("stays short enough to fit under the header: one column on a phone, and a screen no taller than the window leaves room for", () => {
     expect(css()).toMatch(/@media \(max-width: 899px\) \{[^@]*\.wf3-panel \{ grid-template-columns: minmax\(0, 1fr\)/);
-    expect(css()).toMatch(/@media \(max-width: 760px\) \{[^@]*\.wf3-shots \{ display: grid; grid-template-columns: 1fr 1fr;[^@]*\.wf3-shot\.s1 \{ grid-column: 1 \/ -1/);
+    expect(rule(".wf3-shot")).toMatch(/max-width: max\(20rem, calc\(\(100svh - 20rem\) \* 1\.6\)\)/);
+    expect(css()).toMatch(/@media \(max-width: 760px\) \{[^@]*\.wf3-shot \{ max-width: none; \}/);
   });
 
-  it("shows the stage's text once on a phone: the panel keeps the title and the screens, and the details are in the window a screen opens", () => {
+  it("sizes the screen to the room left in the window, so the heading and the picture are never cut off", () => {
+    expect(css()).toMatch(/\.wf3-inner > \.wf3-panel \{ flex: 1 1 0; min-height: 0;/);
+    expect(css()).toMatch(/\.wf3-shots \.wf3-shot \{ width: min\(100cqw, 160cqh\); max-width: none; \}/);
+  });
+
+  it("shows the stage's text once on a phone: the panel keeps the title and the screen, and the screen opens on its own", () => {
     const phone = /@media \(max-width: 760px\) \{[^@]*\}\n/.exec(css())![0];
     expect(phone).toMatch(/\.wf-desc, \.wf2-meta \{ display: none; \}/);
     expect(phone).toMatch(/\.wf-tap \{ display: block;/);
     expect(rule(".wf-m, .wf-tap")).toMatch(/display: none/);
-    // the screens are 16:10, so they are not cropped, and all three stay on every phone
-    expect(phone).toMatch(/\.wf3-shot\.s1, \.wf3-shot\.s2, \.wf3-shot\.s3 \{ aspect-ratio: 16 \/ 10; \}/);
-    expect(css()).not.toMatch(/\.wf3-shot\.s2, \.wf3-shot\.s3 \{ display: none; \}/);
+    // the screen is 16:10, so it is not cropped to another shape on any phone
+    expect(rule(".wf3-shot")).toMatch(/aspect-ratio: 16 \/ 10/);
     expect(css()).not.toMatch(/aspect-ratio: 16 \/ 7|aspect-ratio: 2 \/ 1/);
     render(<Workflow />);
-    expect(document.querySelector(".wf-tap")).toHaveTextContent("Tap a screen to open the details");
+    expect(document.querySelector(".wf-tap")).toHaveTextContent("Tap the screen to see it full screen");
   });
 
-  it("blurs the other screens only where there is a pointer to hover with, not after a tap on a phone", () => {
-    expect(css()).toMatch(/@media \(hover: hover\) \{\s*\.wf3-shots:has\(\.wf3-shot:hover\) \.wf3-shot \{/);
-  });
 });
 
 describe("Workflow screens", () => {
-  it("shows three ERP screens for the stage, the main one first, and they change with the stage", () => {
+  it("shows one screen for the stage, and it changes with the stage", () => {
     const io = stubObserver();
     render(<Workflow />);
     const srcs = () => [...document.querySelectorAll(".wf3-shot img")].map((i) => i.getAttribute("src"));
-    expect(srcs()).toEqual(STAGE_SCREENS["01"].map((s) => s.src));
+    expect(srcs()).toEqual([STAGE_SCREENS["01"].src]);
     io.cross(2);
-    expect(srcs()).toEqual(STAGE_SCREENS["03"].map((s) => s.src));
+    expect(srcs()).toEqual([STAGE_SCREENS["03"].src]);
   });
 
   it("fetches every stage's screens as soon as the section mounts, and none is loaded lazily, so a stage never opens on empty boxes", () => {
@@ -326,8 +365,8 @@ describe("Workflow screens", () => {
       }
     );
     render(<Workflow />);
-    const all = Object.values(STAGE_SCREENS).flatMap((shots) => shots.map((s) => s.src));
-    expect(all).toHaveLength(36);
+    const all = Object.values(STAGE_SCREENS).map((s) => s.src);
+    expect(all).toHaveLength(12);
     expect(fetched.sort()).toEqual([...all].sort());
     expect(document.querySelector(".wf3-shot img[loading]")).toBeNull();
   });
@@ -338,45 +377,35 @@ describe("Workflow screens", () => {
     expect(block).toMatch(/\.wf2-phases[^}]*display: none/);
   });
 
-  it("puts the main screen big in the middle with a smaller one on each side", () => {
-    expect(rule(".wf3-shot.s1")).toMatch(/order: 2/);
-    expect(rule(".wf3-shot.s1")).toMatch(/flex-grow: 3/);
-    expect(rule(".wf3-shot.s2")).toMatch(/order: 1/);
-    expect(rule(".wf3-shot.s3")).toMatch(/order: 3/);
-    expect(rule(".wf3-shot")).toMatch(/flex: 1 1 0/);
+  it("shows each screen whole inside the box", () => {
+    const img = rule(".wf3-shot img");
+    expect(img).toMatch(/top: 0; left: 0;/);
+    expect(img).toMatch(/width: 100%; height: 100%/);
   });
 
-  it("makes a screen big when it is pointed at, and shrinks and blurs the other two, only while one is pointed at", () => {
-    const text = css();
-    const others = /\.wf3-shots:has\(\.wf3-shot:hover\) \.wf3-shot \{[^}]*\}/.exec(text)![0];
-    expect(others).toMatch(/flex-grow: 1/);
-    expect(others).toMatch(/filter: blur\(3px\)/);
-    expect(others).toMatch(/opacity: 0\.7/);
-    const pointed = /\.wf3-shots:has\(\.wf3-shot:hover\) \.wf3-shot:hover \{[^}]*\}/.exec(text)![0];
-    expect(pointed).toMatch(/flex-grow: 3/);
-    expect(pointed).toMatch(/filter: none/);
-    expect(pointed).toMatch(/opacity: 1/);
-  });
-
-  it("is the only place anything is blurred, and only on hover", () => {
-    const blurred = css().split("\n").filter((l) => /blur\(/.test(l));
-    expect(blurred).toHaveLength(1);
-    expect(blurred[0]).toContain(".wf3-shots:has(.wf3-shot:hover) .wf3-shot");
+  it("never blurs a screen", () => {
+    expect(css()).not.toMatch(/blur\(/);
   });
 });
 
-describe("demo ERP screens", () => {
-  it("ships 36 wireframe screens, clearly marked as demo images", () => {
-    const files = readdirSync(join("public", "erp"));
-    expect(files).toHaveLength(36);
-    for (const f of files) {
-      const svg = readFileSync(join("public", "erp", f), "utf8");
-      expect(svg).toContain("DEMO IMAGE");
-      const words = [...svg.matchAll(/<text[^>]*>([^<]*)</g)].map((m) => m[1]).join(" ");
-      expect(words.replace(/FEN1/g, "")).not.toMatch(/\d/); // no figures in the lettering: skeleton shapes only
+describe("the screens", () => {
+  it("shows 12 screens, a closer view on the page and the whole one when selected, each with a master and every size made from it", () => {
+    const masters = readdirSync("screens-source").filter((f) => /-(usp|close|page)\.png$/.test(f));
+    expect(masters).toHaveLength(21);
+    const shots = Object.values(STAGE_SCREENS);
+    expect(shots).toHaveLength(12);
+    for (const s of shots.flatMap((x) => [x, x.full])) {
+      expect(masters).toContain(s.src.replace(/^\/screens\/(.+)-\d+\.webp$/, "$1.png"));
+      const sizes = s.srcSet.split(", ").map((p) => p.split(" "));
+      expect(sizes.map(([, w]) => w)).toEqual(SCREEN_WIDTHS.map((w) => `${w}w`));
+      for (const [file] of sizes) expect(existsSync(join("public", file))).toBe(true);
+      expect(sizes.map(([file]) => file)).toContain(s.src);
     }
+    // a screen that was captured whole has a closer picture for the page
+    expect(STAGE_SCREENS["08"].src).toContain("production-close-");
+    expect(STAGE_SCREENS["08"].full.src).toContain("production-page-");
   });
-  it("points every stage at files that exist", () => {
-    for (const shots of Object.values(STAGE_SCREENS)) for (const s of shots) expect(existsSync(join("public", s.src))).toBe(true);
+  it("is made at the same widths the page asks for", () => {
+    expect(readFileSync(join("scripts", "build-screens.mjs"), "utf8")).toContain(`const WIDTHS = [${SCREEN_WIDTHS.join(", ")}];`);
   });
 });
