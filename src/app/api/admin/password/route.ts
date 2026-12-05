@@ -7,7 +7,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export async function POST(request: Request) {
   const gate = await admit(request);
   if ("response" in gate) return gate.response;
-  const ip = (request.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
+  const ip = (request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
   if (tooManyAttempts(ip)) return json({ error: "too_many_attempts" }, 429);
 
   const body = (await readBody(request)) as { current?: unknown; next?: unknown } | null;

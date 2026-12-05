@@ -3,6 +3,7 @@
 import Link from "next/link";
 import QrCode from "@/components/QrCode";
 import StepWizard from "@/components/StepWizard";
+import DemoSteps from "./DemoSteps";
 import { CONTACT } from "@/data/contact";
 import { CONTACT_WIZARD } from "@/lib/wizards";
 
@@ -42,6 +43,7 @@ export default function ContactSection() {
         </div>
         <div className="contact-form">
           <StepWizard config={CONTACT_WIZARD} />
+          <DemoSteps />
         </div>
       </div>
     </section>

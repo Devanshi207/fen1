@@ -1,19 +1,22 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { resumeType } from "@/lib/resume";
 
 /**
- * Where job openings and enquiries are saved. Two places, chosen by what is configured:
- *  - Upstash Redis over its REST API (UPSTASH_REDIS_REST_URL / _TOKEN, or the KV_REST_API_URL / _TOKEN names Vercel adds).
- *    This is what a deployed site uses, because Vercel has no writable disk. No extra package: it is plain fetch.
- *  - A JSON file in .data/ (or FEN1_DATA_FILE) for local development.
- * With neither (a deployed site without a database) getStore() returns null and callers say so; nothing pretends to save.
- * Each record is saved on its own (a Redis hash field), so two enquiries arriving together cannot overwrite each other.
+ * Where job openings and enquiries are saved. Chosen by where the site runs:
+ *  - on Cloudflare, the D1 database bound as FEN1_DB (see wrangler.jsonc); its two tables are made on first use.
+ *    Resumes go to the R2 bucket bound as FEN1_FILES;
+ *  - elsewhere, Upstash Redis over its REST API, if UPSTASH_REDIS_REST_URL / _TOKEN are set;
+ *  - a JSON file in .data/ (or FEN1_DATA_FILE) for local development.
+ * On Cloudflare with no database getStore() returns null and callers say so; nothing pretends to save.
+ * Each record is saved on its own (a row, or a Redis hash field), so two enquiries arriving together cannot overwrite each other.
  */
 export type Collection = "jobs" | "enquiries" | "settings" | "resumes" | "bookings";
 export type Record_ = Record<string, unknown>;
 
 export interface Store {
-  readonly kind: "redis" | "file";
+  readonly kind: "d1" | "redis" | "file";
   all(collection: Collection): Promise<Record_[]>;
   get(collection: Collection, id: string): Promise<Record_ | null>;
   put(collection: Collection, id: string, value: Record_): Promise<void>;
@@ -25,6 +28,128 @@ export interface Store {
   /** Every running total, by name. */
   counters(): Promise<Record<string, number>>;
 }
+
+/* ---------- Cloudflare D1 ---------- */
+/** The parts used from a D1 database binding */
+export interface D1 {
+  prepare(sql: string): D1Statement;
+  batch(statements: D1Statement[]): Promise<unknown>;
+}
+export interface D1Statement {
+  bind(...values: unknown[]): D1Statement;
+  all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
+  first<T = Record<string, unknown>>(): Promise<T | null>;
+  run(): Promise<{ meta: { changes: number } }>;
+}
+
+/** The tables are made once for each running copy of the site; a failed attempt is tried again by the next request. */
+const prepared = new WeakMap<D1, Promise<unknown>>();
+
+function d1Store(db: D1): Store {
+  async function ready() {
+    let made = prepared.get(db);
+    if (!made) {
+      made = db.batch([
+        db.prepare("CREATE TABLE IF NOT EXISTS records (collection TEXT NOT NULL, id TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (collection, id))"),
+        db.prepare("CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, total INTEGER NOT NULL)"),
+      ]);
+      prepared.set(db, made);
+      made.catch(() => prepared.delete(db));
+    }
+    await made;
+  }
+  async function sql(text: string, ...values: unknown[]) {
+    await ready();
+    return db.prepare(text).bind(...values);
+  }
+  const parse = (raw: unknown): Record_ | null => {
+    if (typeof raw !== "string") return null;
+    try {
+      return JSON.parse(raw) as Record_;
+    } catch {
+      return null;
+    }
+  };
+  return {
+    kind: "d1",
+    async all(c) {
+      const { results } = await (await sql("SELECT value FROM records WHERE collection = ?", c)).all<{ value: string }>();
+      return results.map((r) => parse(r.value)).filter((v): v is Record_ => v !== null);
+    },
+    async get(c, id) {
+      return parse((await (await sql("SELECT value FROM records WHERE collection = ? AND id = ?", c, id)).first<{ value: string }>())?.value);
+    },
+    async put(c, id, value) {
+      await (await sql("INSERT INTO records (collection, id, value) VALUES (?, ?, ?) ON CONFLICT (collection, id) DO UPDATE SET value = excluded.value", c, id, JSON.stringify(value))).run();
+    },
+    async putIfAbsent(c, id, value) {
+      return (await (await sql("INSERT OR IGNORE INTO records (collection, id, value) VALUES (?, ?, ?)", c, id, JSON.stringify(value))).run()).meta.changes === 1;
+    },
+    async del(c, id) {
+      return (await (await sql("DELETE FROM records WHERE collection = ? AND id = ?", c, id)).run()).meta.changes > 0;
+    },
+    async incr(name, by = 1) {
+      await (await sql("INSERT INTO counters (name, total) VALUES (?, ?) ON CONFLICT (name) DO UPDATE SET total = total + excluded.total", name, by)).run();
+    },
+    async counters() {
+      const { results } = await (await sql("SELECT name, total FROM counters")).all<{ name: string; total: number }>();
+      return Object.fromEntries(results.map((r) => [r.name, Number(r.total) || 0]));
+    },
+  };
+}
+
+/* ---------- Cloudflare R2 (the files) ---------- */
+/** The parts used from an R2 bucket binding */
+export interface R2 {
+  put(key: string, value: Uint8Array, options?: { httpMetadata?: { contentType: string }; customMetadata?: Record<string, string> }): Promise<unknown>;
+  get(key: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer>; customMetadata?: Record<string, string> } | null>;
+  head(key: string): Promise<unknown>;
+  delete(key: string): Promise<void>;
+}
+
+/**
+ * The same store, with resumes kept as real files in an R2 bucket instead of in the database. A resume is only ever saved,
+ * read and deleted one at a time (put, get, del); everything else goes to the database as before.
+ */
+function withFiles(store: Store, bucket: R2): Store {
+  const key = (id: string) => `resumes/${id}`;
+  return {
+    ...store,
+    async put(c, id, value) {
+      if (c !== "resumes") return store.put(c, id, value);
+      const name = String(value.name ?? "resume");
+      await bucket.put(key(id), Buffer.from(String(value.data ?? ""), "base64"), {
+        httpMetadata: { contentType: resumeType(name) },
+        // encoded, because a file name can hold any letters
+        customMetadata: { name: encodeURIComponent(name) },
+      });
+    },
+    async get(c, id) {
+      if (c !== "resumes") return store.get(c, id);
+      const file = await bucket.get(key(id));
+      if (!file) return null;
+      return { name: decodeURIComponent(file.customMetadata?.name ?? "resume"), data: Buffer.from(await file.arrayBuffer()).toString("base64") };
+    },
+    async del(c, id) {
+      if (c !== "resumes") return store.del(c, id);
+      const had = Boolean(await bucket.head(key(id)));
+      await bucket.delete(key(id));
+      return had;
+    },
+  };
+}
+
+/** What Cloudflare hands to the running site (the database and the file bucket), or nothing anywhere else (a developer's computer, the tests). */
+function bindings(): { FEN1_DB?: D1; FEN1_FILES?: R2 } {
+  try {
+    return getCloudflareContext().env as { FEN1_DB?: D1; FEN1_FILES?: R2 };
+  } catch {
+    return {};
+  }
+}
+
+/** Cloudflare Workers have no disk to keep a file on. */
+const onCloudflare = () => globalThis.navigator?.userAgent === "Cloudflare-Workers";
 
 /* ---------- Redis (REST) ---------- */
 function redisStore(url: string, token: string): Store {
@@ -158,14 +283,15 @@ function sharedFileStore(file: string): Store {
 
 /** The configured store, or null when the site has nowhere it can save to. */
 export function getStore(): Store | null {
-  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  const { FEN1_DB: db, FEN1_FILES: bucket } = bindings();
+  if (db) return bucket ? withFiles(d1Store(db), bucket) : d1Store(db);
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (url && token) return redisStore(url, token);
   const file = process.env.FEN1_DATA_FILE;
   if (file) return sharedFileStore(file);
-  // Vercel's disk is read-only, so a file cannot be used there
-  if (process.env.VERCEL) return null;
+  if (onCloudflare()) return null;
   return sharedFileStore(path.join(process.cwd(), ".data", "fen1.json"));
 }
 
-export { redisStore as _redisStoreForTests, fileStore as _fileStoreForTests };
+export { redisStore as _redisStoreForTests, fileStore as _fileStoreForTests, withFiles as _withFilesForTests };

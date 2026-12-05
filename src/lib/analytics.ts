@@ -1,6 +1,6 @@
 /**
  * Visitor counts by country, kept without cookies and without storing any IP address. The hosting platform tells the server which
- * country a request came from (a two-letter code in the x-vercel-ip-country or cf-ipcountry header); only that code is used. For
+ * country a request came from (Cloudflare's two-letter code in the cf-ipcountry header); only that code is used. For
  * each day and country three numbers are added up: visits (one per browser tab session), page views, and seconds spent on the pages.
  */
 export const UNKNOWN = "XX";
@@ -11,7 +11,7 @@ export const counterName = (date: string, country: string, metric: Metric) => `v
 
 /** The visitor's country from the platform's headers, or "XX" when it is not known (for example on a laptop). */
 export function countryOf(headers: Headers): string {
-  const code = (headers.get("x-vercel-ip-country") || headers.get("cf-ipcountry") || "").toUpperCase();
+  const code = (headers.get("cf-ipcountry") || "").toUpperCase();
   return /^[A-Z]{2}$/.test(code) && code !== "XX" && code !== "T1" ? code : UNKNOWN;
 }
 

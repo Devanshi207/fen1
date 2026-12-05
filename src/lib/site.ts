@@ -1,12 +1,9 @@
 /**
  * The address the site is served from, used for the canonical links, the social preview tags, the sitemap and the structured data.
- * Set NEXT_PUBLIC_SITE_URL where the site runs (on Vercel: Settings > Environment Variables), for example https://www.example.com,
- * and redeploy. Without it, Vercel's own production address is used, and on your own computer http://localhost:3001.
+ * The built site is at https://fen1.in; set NEXT_PUBLIC_SITE_URL when building to use another address. On your own computer
+ * (npm run dev) it is http://localhost:3001.
  */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3001")
-).replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://fen1.in" : "http://localhost:3001")).replace(/\/$/, "");
 
 /** The pages that belong in the sitemap, with how often they change. Forms and the admin area are left out on purpose. */
 export const SITE_PAGES = [

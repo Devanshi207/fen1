@@ -36,7 +36,6 @@ beforeEach(() => {
   failFor = null;
   vi.stubEnv("FEN1_DATA_FILE", join(mkdtempSync(join(tmpdir(), "fen1-mail-")), "data.json"));
   vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
-  vi.stubEnv("KV_REST_API_URL", "");
   vi.stubEnv("ENQUIRY_WEBHOOK_URL", "");
   vi.stubEnv("SMTP_HOST", "smtp.example.com");
   vi.stubEnv("SMTP_PORT", "465");

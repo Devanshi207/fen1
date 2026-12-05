@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 describe("how to reach the team", () => {
   it("shows the phone number and the email on the Contact page, as links", () => {
     render(<ContactSection />);
-    expect(screen.getByRole("link", { name: "+91 93276 68052" })).toHaveAttribute("href", "tel:+919327668052");
+    expect(screen.getByRole("link", { name: "+91 75748 05113" })).toHaveAttribute("href", "tel:+917574805113");
     expect(screen.getByRole("link", { name: "info@kyozon.in" })).toHaveAttribute("href", "mailto:info@kyozon.in");
   });
 
@@ -14,7 +14,7 @@ describe("how to reach the team", () => {
     render(<Footer />);
     const col = (title: string) => screen.getByText(title, { selector: "span" }).parentElement as HTMLElement;
     const contact = col("Contact us");
-    for (const name of ["Contact us", "+91 93276 68052", "info@kyozon.in"]) expect(Array.from(contact.querySelectorAll("a")).map((a) => a.textContent)).toContain(name);
+    for (const name of ["Contact us", "+91 75748 05113", "info@kyozon.in"]) expect(Array.from(contact.querySelectorAll("a")).map((a) => a.textContent)).toContain(name);
     expect(contact.textContent).not.toMatch(/Request a demo|Book a meeting/);
     expect(screen.queryByText("Platform philosophy")).toBeNull();
     const about = col("About us");

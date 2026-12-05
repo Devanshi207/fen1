@@ -17,7 +17,6 @@ const hit = (body: unknown, headers: Record<string, string> = {}) =>
 beforeEach(() => {
   vi.stubEnv("FEN1_DATA_FILE", join(mkdtempSync(join(tmpdir(), "fen1-an-")), "data.json"));
   vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
-  vi.stubEnv("KV_REST_API_URL", "");
   vi.stubEnv("ADMIN_PASSWORD", "correct horse battery staple");
 });
 afterEach(() => {
@@ -27,11 +26,11 @@ afterEach(() => {
 
 describe("the country of a visit", () => {
   it("is the two-letter code the hosting platform sends, and Unknown when there is none or it is not a country", () => {
-    expect(countryOf(new Headers({ "x-vercel-ip-country": "de" }))).toBe("DE");
+    expect(countryOf(new Headers({ "cf-ipcountry": "de" }))).toBe("DE");
     expect(countryOf(new Headers({ "cf-ipcountry": "IN" }))).toBe("IN");
     expect(countryOf(new Headers())).toBe("XX");
-    expect(countryOf(new Headers({ "x-vercel-ip-country": "T1" }))).toBe("XX");
-    expect(countryOf(new Headers({ "x-vercel-ip-country": "<script>" }))).toBe("XX");
+    expect(countryOf(new Headers({ "cf-ipcountry": "T1" }))).toBe("XX");
+    expect(countryOf(new Headers({ "cf-ipcountry": "<script>" }))).toBe("XX");
   });
 
   it("is written as a country name", () => {
@@ -83,8 +82,8 @@ describe("the summary by country", () => {
 
 describe("/api/visit", () => {
   it("counts a visit, its page view and the seconds against the country, and keeps nothing else", async () => {
-    expect((await hit({ view: true, visit: true }, { "x-vercel-ip-country": "DE", "x-forwarded-for": "203.0.113.9" })).status).toBe(204);
-    expect((await hit({ seconds: 42 }, { "x-vercel-ip-country": "DE" })).status).toBe(204);
+    expect((await hit({ view: true, visit: true }, { "cf-ipcountry": "DE", "x-forwarded-for": "203.0.113.9" })).status).toBe(204);
+    expect((await hit({ seconds: 42 }, { "cf-ipcountry": "DE" })).status).toBe(204);
     const counters = await getStore()!.counters();
     expect(counters).toEqual({
       [counterName(today(), "DE", "views")]: 1,
@@ -96,15 +95,15 @@ describe("/api/visit", () => {
 
   it("files visits it cannot place under Unknown, and ignores bots", async () => {
     await hit({ view: true, visit: true });
-    await hit({ view: true, visit: true }, { "user-agent": "Googlebot/2.1", "x-vercel-ip-country": "US" });
+    await hit({ view: true, visit: true }, { "user-agent": "Googlebot/2.1", "cf-ipcountry": "US" });
     const counters = await getStore()!.counters();
     expect(Object.keys(counters).every((k) => k.includes(":XX:"))).toBe(true);
     expect(counters[counterName(today(), "XX", "visits")]).toBe(1);
   });
 
   it("caps the seconds in one report, ignores nonsense, and always answers 204", async () => {
-    await hit({ seconds: 99999 }, { "x-vercel-ip-country": "IN" });
-    await hit({ seconds: -5, view: "yes" }, { "x-vercel-ip-country": "IN" });
+    await hit({ seconds: 99999 }, { "cf-ipcountry": "IN" });
+    await hit({ seconds: -5, view: "yes" }, { "cf-ipcountry": "IN" });
     expect((await visit(new Request("http://localhost/api/visit", { method: "POST", headers: { "user-agent": BROWSER }, body: "not json" }))).status).toBe(204);
     const counters = await getStore()!.counters();
     expect(counters[counterName(today(), "IN", "seconds")]).toBe(1800);
@@ -113,7 +112,7 @@ describe("/api/visit", () => {
 
   it("does not fail the visitor when there is nowhere to save to", async () => {
     vi.stubEnv("FEN1_DATA_FILE", "");
-    vi.stubEnv("VERCEL", "1");
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     expect((await hit({ view: true, visit: true })).status).toBe(204);
   });
 });
@@ -126,8 +125,8 @@ describe("/api/admin/analytics", () => {
   });
 
   it("gives the admin the summary by country for the period asked for", async () => {
-    await hit({ view: true, visit: true }, { "x-vercel-ip-country": "DE" });
-    await hit({ seconds: 90 }, { "x-vercel-ip-country": "DE" });
+    await hit({ view: true, visit: true }, { "cf-ipcountry": "DE" });
+    await hit({ seconds: 90 }, { "cf-ipcountry": "DE" });
     const token = await createSession();
     const res = await ask(`${COOKIE}=${token}`, "?days=7");
     expect(res.status).toBe(200);

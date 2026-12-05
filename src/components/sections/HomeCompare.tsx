@@ -1,13 +1,14 @@
 import { CLOSING, PROBLEMS, PRINCIPLES } from "@/data/aboutContent";
+import { PROBLEM_LEDE } from "@/data/homeContent";
 import SectionHead from "./SectionHead";
 import SectionPhoto from "./SectionPhoto";
 
-/** Home, below the window drawing: what goes wrong without one system, set against the FEN1 way, one row for each. */
+/** Home, straight after the hero: what goes wrong without one system, set against the FEN1 way, one row for each. */
 export default function HomeCompare() {
   return (
     <div id="compare" className="page-sec">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 sec-split">
-        <SectionHead title="From scattered tools to one system" />
+        <SectionHead title="From scattered tools to one system">{PROBLEM_LEDE}</SectionHead>
         <SectionPhoto compact src="/photos/section.webp" alt="Technical drawings of window sections spread on a table with aluminium profile samples, glass and hardware." />
         <div className="compare">
           <table className="compare-table">

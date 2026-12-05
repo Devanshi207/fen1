@@ -36,7 +36,6 @@ beforeEach(() => {
   vi.stubEnv("ADMIN_PASSWORD", PASSWORD);
   vi.stubEnv("FEN1_DATA_FILE", join(dir, "data.json"));
   vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
-  vi.stubEnv("KV_REST_API_URL", "");
   vi.stubEnv("ENQUIRY_WEBHOOK_URL", "");
   resetAttemptsForTests();
 });
@@ -64,7 +63,7 @@ describe("admin session", () => {
   it("refuses everything when there is no password, no secret and nowhere to keep one", async () => {
     vi.stubEnv("ADMIN_PASSWORD", "");
     vi.stubEnv("FEN1_DATA_FILE", "");
-    vi.stubEnv("VERCEL", "1");
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     expect(await createSession()).toBeNull();
     expect(await verifySession("1.x")).toBe(false);
   });
@@ -124,7 +123,7 @@ describe("admin session", () => {
   it("says admin is not set up when there is no password", async () => {
     vi.stubEnv("ADMIN_PASSWORD", "");
     vi.stubEnv("FEN1_DATA_FILE", "");
-    vi.stubEnv("VERCEL", "1");
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     expect((await login(request("/api/admin/login", { method: "POST", body: { password: "x" } }))).status).toBe(503);
     expect((await listJobs(request("/api/admin/jobs"))).status).toBe(503);
   });
@@ -203,7 +202,7 @@ describe("changing the password from the website", () => {
     vi.stubEnv("ADMIN_SESSION_SECRET", "a secret from the environment");
     const cookie = cookieOf(await signInWith(STARTING));
     vi.stubEnv("FEN1_DATA_FILE", "");
-    vi.stubEnv("VERCEL", "1");
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     expect((await post({ current: STARTING, next: NEW }, cookie)).status).toBe(503);
   });
 });
@@ -231,7 +230,7 @@ describe("admin routes need a signed-in session", () => {
     vi.stubEnv("ADMIN_SESSION_SECRET", "a secret from the environment");
     const cookie = await signIn();
     vi.stubEnv("FEN1_DATA_FILE", "");
-    vi.stubEnv("VERCEL", "1");
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     expect(getStore()).toBeNull();
     const res = await listJobs(request("/api/admin/jobs", { cookie }));
     expect(res.status).toBe(503);
@@ -296,7 +295,7 @@ describe("job openings: the admin adds them, the website shows the open ones", (
   it("shows an empty list, not an error, when nothing is saved or there is no store", async () => {
     expect((await (await publicJobs()).json()).jobs).toEqual([]);
     vi.stubEnv("FEN1_DATA_FILE", "");
-    vi.stubEnv("VERCEL", "1");
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     expect((await (await publicJobs()).json()).jobs).toEqual([]);
   });
 });
@@ -349,7 +348,7 @@ describe("enquiries: saved to the inbox, viewed and handled by the admin", () =>
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     expect((await send(body("demo"))).status).toBe(200); // saved even though the webhook refused
     vi.stubEnv("FEN1_DATA_FILE", "");
-    vi.stubEnv("VERCEL", "1");
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     expect((await send(body("demo"))).status).toBe(502); // no store and the webhook refused
   });
 });
@@ -404,18 +403,14 @@ describe("storage", () => {
     await expect(store.all("jobs")).rejects.toThrow(/failed/);
   });
 
-  it("picks Redis when its variables are set (Upstash or the KV names), the file otherwise, nothing on Vercel", () => {
+  it("picks Redis when its variables are set, the file otherwise, nothing on Cloudflare without a database", () => {
     vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://x.upstash.io");
     vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "t");
     expect(getStore()?.kind).toBe("redis");
     vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
-    vi.stubEnv("KV_REST_API_URL", "https://y.upstash.io");
-    vi.stubEnv("KV_REST_API_TOKEN", "t");
-    expect(getStore()?.kind).toBe("redis");
-    vi.stubEnv("KV_REST_API_URL", "");
     expect(getStore()?.kind).toBe("file");
     vi.stubEnv("FEN1_DATA_FILE", "");
-    vi.stubEnv("VERCEL", "1");
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     expect(getStore()).toBeNull();
   });
 });

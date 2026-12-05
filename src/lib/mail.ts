@@ -4,7 +4,7 @@ import { themeConfig } from "@/config/theme.config";
 
 /**
  * Email, sent over SMTP with the details of any mailbox (Zoho, Google Workspace, the hosting company's mail, ...). Set these where
- * the site runs (on Vercel: Settings > Environment Variables) and redeploy:
+ * the site runs (Cloudflare: the Worker's Settings > Variables and Secrets):
  *   SMTP_HOST, SMTP_PORT (465 for a secure connection, 587 otherwise), SMTP_USER, SMTP_PASS
  *   MAIL_FROM          the address mail is sent from (default: SMTP_USER)
  *   ADMIN_NOTIFY_EMAIL where the team's copy goes (default: the contact address on the site)

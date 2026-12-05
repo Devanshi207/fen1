@@ -19,7 +19,7 @@ export const INDUSTRIES_HEAD = {
 
 /**
  * Home, Sarvaika: the AI assistant inside FEN1 (it is part of the software, not a chat on this website). The facts are
- * the ones Kyozon publishes on kyozon.in. The conversation beside them is an example, and the page says so.
+ * the ones Kyozon publishes on kyozon.in. The screen beside them shows demo data, and the page says so.
  */
 export const SARVAIKA = {
   title: "Meet Sarvaika, the AI assistant inside FEN1",
@@ -29,12 +29,12 @@ export const SARVAIKA = {
     { name: "Ask in chat", text: "Tell Sarvaika what you need in plain words." },
     { name: "Get your quotation", text: "A draft is prepared for you to check and send." },
   ],
-  example: {
-    file: "window-schedule.pdf",
-    ask: "Create a quotation for these windows.",
-    reply: "I have read the file and prepared a draft. Please check the sizes and rates before sending.",
-    result: "Draft quotation",
-    note: "An example conversation, for illustration.",
+  /** The assistant's own screen, with demo data: a closer view of the conversation on the page, the whole screen when selected. */
+  screen: {
+    alt: "Sarvaika chat in FEN1, with demo data: a project summary for a site meeting, a customer message in German and a site checklist in Arabic",
+    close: { src: "/photos/sarvaika-chat-close.webp", width: 996, height: 830 },
+    full: { src: "/photos/sarvaika-chat.webp", width: 2000, height: 1250 },
+    note: "A conversation with demo data. Select it to see the whole screen.",
   },
 };
 
@@ -72,4 +72,51 @@ export const BAU = {
   title: "Meet us at BAU 2027 in Munich",
   text: "Come to Hall B4, Stand 527, and we will show you a project running from enquiry to handover.",
   cta: { label: "Book a demo", href: "/contact#meeting" },
+};
+
+/** Home, under the heading of the comparison table: the customer's problem in one line. */
+export const PROBLEM_LEDE = "Enquiries sit in spreadsheets, site sizes arrive on WhatsApp and dimensions are typed all over again at the saw.";
+
+/** Home, after the problem: what it costs a business to change nothing. Plain consequences, no figures: the company has given none. */
+export const COST = {
+  title: "What it costs to carry on as you are",
+  lede: "The same gaps come back on every job, and someone pays for them each time.",
+  items: [
+    { name: "Money", text: "A wrong size can mean profile cut a second time or a new pane of glass bought. Both come out of your margin." },
+    { name: "Work", text: "A late or missing part leaves an installation team waiting on site. The programme slips and the next job starts late." },
+    { name: "People", text: "When only one person holds the figures, quotations and follow-ups stop while they are away. The pressure lands on them when they return." },
+  ],
+};
+
+/** Home, after the cost: why FEN1 and not another way of doing it. */
+export const WHY_CHOOSE = {
+  title: "Why choose FEN1",
+  lede: "What separate tools and general-purpose software do not give you together.",
+  items: [
+    { name: "Made for fenestration", text: "It is designed around windows, doors and façades from the start. Your team does not have to bend software written for another trade." },
+    { name: "No gaps between teams", text: "Each department picks up the job where the last one left it. Nobody has to ask for the same details twice." },
+    { name: "From drawing to saw", text: "Approved cutting lists reach your machines without a second round of typing. That removes a common source of cutting mistakes." },
+  ],
+};
+
+/** Contact and booking pages, under the form: what happens once a demo is asked for. No length or reply time: none has been given. */
+export const DEMO_STEPS = {
+  title: "What happens after you book a demo",
+  items: [
+    { name: "Pick a time", text: "Choose a slot for your demo in the booking calendar." },
+    { name: "We confirm it", text: "Our team gets back to you by email or phone." },
+    { name: "See your kind of work", text: "The demo follows what you make: windows and doors, glass railing or façades." },
+  ],
+};
+
+/** Home, before the clients: the way from a first demo to working in FEN1. */
+export const START_STEPS = {
+  title: "How to get started",
+  items: [
+    { name: "Demo", text: "Watch FEN1 handle a job like one of yours." },
+    { name: "Written proposal", text: "Scope, price and timing are put in writing for you to agree." },
+    { name: "Setup", text: "Your products, materials and users are entered into the system." },
+    { name: "Training", text: "Every team learns the part it will use each day." },
+    { name: "Go live", text: "New jobs start running in FEN1." },
+  ],
 };

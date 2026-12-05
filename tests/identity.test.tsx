@@ -14,14 +14,14 @@ describe("hero", () => {
   it("carries the brief's headline and supporting text, in sentence case", () => {
     render(<Page />);
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1).toHaveAccessibleName("Every window, door and façade project in one connected record");
+    expect(h1).toHaveAccessibleName("Less rework and less waste on every window, door and façade job");
     expect(screen.getByText("FEN1 is a business management system for fabricators. Estimate, buy, build, dispatch and install, with every step kept in one record.")).toBeInTheDocument();
   });
 
   it("sets the second line of the headline in the solid brand blue, with no period and no gradient text", () => {
     render(<Page />);
     const accent = document.querySelector("h1 .kinetic-accent");
-    expect(accent?.textContent).toBe("in one connected record");
+    expect(accent?.textContent).toBe("on every window, door and façade job");
     const rule = /\.kinetic-accent \.kinetic-inner \{[^}]*\}/.exec(css("motion.css"))![0];
     expect(rule).toMatch(/color: var\(--accent\)/);
     expect(rule).not.toMatch(/gradient|background-clip|transparent/);

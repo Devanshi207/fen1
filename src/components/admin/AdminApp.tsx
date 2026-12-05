@@ -75,7 +75,7 @@ export default function AdminApp() {
         <div className="adm-card adm-login">
           <Brand />
           <h1 className="adm-h2">Admin is not set up</h1>
-          <p className="adm-note">Connect a database (Upstash Redis) or add an ADMIN_PASSWORD environment variable (see .env.example), restart the site, and reload this page.</p>
+          <p className="adm-note">Connect the database or add an ADMIN_PASSWORD secret (see README.md), redeploy, and reload this page.</p>
           <Link href={WEBSITE} className="adm-back">Back to the website</Link>
         </div>
       </Centre>
@@ -125,10 +125,10 @@ function Panel({ session, refresh }: { session: Session; refresh: () => void }) 
 
         {!saved && (
           <p role="alert" className="adm-warn">
-            Nothing can be saved yet: no database is connected. Add an Upstash Redis database (UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN) and redeploy. Until then new enquiries only reach the webhook, and job openings cannot be added.
+            Nothing can be saved yet: no database is connected. Connect the Cloudflare D1 database as FEN1_DB (see README.md) and redeploy. Until then new enquiries only reach the webhook, and job openings cannot be added.
           </p>
         )}
-        {session.storage === "file" && <p className="adm-note">Saving to a local file (.data/fen1.json). This is for development; a deployed site needs the Redis database.</p>}
+        {session.storage === "file" && <p className="adm-note">Saving to a local file (.data/fen1.json). This is for development; the deployed site saves to its Cloudflare database.</p>}
 
         <div className="adm-tabs" role="tablist" aria-label="Admin sections">
           {TABS.map((t) => (

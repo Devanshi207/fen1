@@ -13,7 +13,7 @@ import { INDUSTRY_SOLUTIONS } from "@/data/solutions";
 import { TRACKS } from "@/data/trainingContent";
 import { CLOSING, PRINCIPLES, PROBLEMS } from "@/data/aboutContent";
 import { ROADMAP_STAGES } from "@/data/roadmap";
-import { BAU, INTEGRATIONS, SARVAIKA } from "@/data/homeContent";
+import { BAU, INTEGRATIONS, SARVAIKA, COST, DEMO_STEPS, PROBLEM_LEDE, START_STEPS, WHY_CHOOSE } from "@/data/homeContent";
 import { FAQ } from "@/data/faqContent";
 
 const sentences = (text: string) => text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
@@ -47,6 +47,9 @@ function everyText(): [string, string][] {
     ["home bau", BAU.text],
     ["home assistant", SARVAIKA.lede],
     ...SARVAIKA.steps.map((s): [string, string] => [`home assistant: ${s.name}`, s.text]),
+    ["home problem line", PROBLEM_LEDE],
+    ...[COST, WHY_CHOOSE].flatMap((b): [string, string][] => [[`home ${b.title}`, b.lede], ...b.items.map((i): [string, string] => [`home ${b.title}: ${i.name}`, i.text])]),
+    ...[DEMO_STEPS, START_STEPS].flatMap((b): [string, string][] => b.items.map((i): [string, string] => [`${b.title}: ${i.name}`, i.text])),
     ...FAQ.map((f): [string, string] => [`contact question: ${f.q}`, f.a]),
     ...ROADMAP_STAGES.flatMap((s): [string, string][] => [[`workflow ${s.step} desc`, s.desc], [`workflow ${s.step} record`, s.record]]),
   ];

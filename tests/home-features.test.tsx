@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, within } from "@testing-library/react";
+import { render, within, fireEvent, screen } from "@testing-library/react";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import HomeSection from "@/components/sections/HomeSection";
@@ -23,14 +23,21 @@ describe("our clients on the home page", () => {
 });
 
 describe("Sarvaika, the AI assistant inside the ERP", () => {
-  it("is written about on the home page: three steps and an example that says it is one", () => {
+  it("is written about on the home page: three steps and its screen, which says the data is demo data", () => {
     render(<HomeSection />);
     const block = document.getElementById("sarvaika")!;
     expect(within(block).getByRole("heading", { level: 2, name: SARVAIKA.title })).toBeInTheDocument();
     expect(within(block).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(SARVAIKA.steps.map((s) => s.name));
-    expect(block).toHaveTextContent(SARVAIKA.example.note);
+    expect(block).toHaveTextContent(SARVAIKA.screen.note);
+    expect(within(block).getByRole("img", { name: SARVAIKA.screen.alt })).toHaveAttribute("src", SARVAIKA.screen.close.src);
+    for (const shot of [SARVAIKA.screen.close, SARVAIKA.screen.full]) expect(existsSync(join("public", shot.src))).toBe(true);
     // nothing to type into: it is a description, not a working chat
-    expect(block.querySelector("input, textarea, button, form")).toBeNull();
+    expect(block.querySelector("input, textarea, form")).toBeNull();
+    // the one button opens the whole screen, and Escape closes it again
+    fireEvent.click(within(block).getByRole("button", { name: "Sarvaika screen: open full screen" }));
+    expect(screen.getByRole("dialog", { name: "Sarvaika screen" }).querySelector("img")).toHaveAttribute("src", SARVAIKA.screen.full.src);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("is not a chat on the website", () => {

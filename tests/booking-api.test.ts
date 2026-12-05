@@ -35,7 +35,6 @@ beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "fen1-book-"));
   vi.stubEnv("FEN1_DATA_FILE", join(dir, "data.json"));
   vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
-  vi.stubEnv("KV_REST_API_URL", "");
   vi.stubEnv("ENQUIRY_WEBHOOK_URL", "");
   vi.stubEnv("ADMIN_PASSWORD", "correct horse battery staple");
 });
@@ -93,7 +92,7 @@ describe("/api/booking", () => {
 
   it("says so, and holds nothing, when there is nowhere to save to", async () => {
     vi.stubEnv("FEN1_DATA_FILE", "");
-    vi.stubEnv("VERCEL", "1");
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     expect((await post(person())).status).toBe(503);
     expect((await taken()).status).toBe(503);
   });

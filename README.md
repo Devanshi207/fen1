@@ -42,7 +42,7 @@ Copy `.env.example` to `.env.local` and set:
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional. Shows a direct email address on the enquiry page when a visitor chooses "I have a question". |
 | `ADMIN_PASSWORD`            | Optional. The starting password for `/admin`; without it the starting password is `123456`. Once the password has been changed on the Account tab, the saved one is used instead. |
 | `ADMIN_SESSION_SECRET`      | Optional. A separate secret for signing the admin cookie. |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Where jobs and enquiries are saved when deployed (see Admin). |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Optional. An Upstash Redis database, only if the Cloudflare database is not used. |
 
 ## Pages
 
@@ -56,7 +56,7 @@ Copy `.env.example` to `.env.local` and set:
 | `/contact`      | Contact us: the enquiry, with a demo, a question or a meeting request |
 | `/book`        | A calendar and a time, then the visitor's details: the slot is kept for them (see `/api/booking`). Reached by the QR code and the Book a slot buttons on Home and Contact. Not indexed, not in the menu |
 | `/api/booking`  | `GET` lists the slots already taken; `POST` books one: the slot is reserved first (only one booking can hold it; a second gets 409), then a demo request naming the date and time goes to the admin inbox. Deleting that request in the admin gives the slot back. When SMTP is set up (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`; see `.env.example`) it also emails the team (`ADMIN_NOTIFY_EMAIL`, default info@kyozon.in) and the visitor; a mail that fails never undoes the booking |
-| `/api/visit`    | Counts a page view, a visit and the seconds a page was open, by country and day (`components/VisitBeacon`). The country comes from the platform's `x-vercel-ip-country` header; no IP address, cookie or page address is kept, bots and Do Not Track / Global Privacy Control browsers are not counted. Shown in the admin's Visitors tab (`/api/admin/analytics`) |
+| `/api/visit`    | Counts a page view, a visit and the seconds a page was open, by country and day (`components/VisitBeacon`). The country comes from Cloudflare's `cf-ipcountry` header; no IP address, cookie or page address is kept, bots and Do Not Track / Global Privacy Control browsers are not counted. Shown in the admin's Visitors tab (`/api/admin/analytics`) |
 | `/api/enquiry`  | Receives the demo, question and careers forms; saves them to the admin inbox and forwards them to `ENQUIRY_WEBHOOK_URL` |
 | `/api/jobs`     | The open job openings, for the Careers section (public) |
 | `/admin`        | Password-protected: the enquiry inbox, job openings and visitor counts (not linked from the site, not indexed) |
@@ -75,30 +75,21 @@ pick the first answer of the enquiry, opening on the second question. The old ad
 - **Contact requests** and **Applications**: two tabs, newest first, laid out like the Kyozon website's admin. Each card shows
   everything the visitor typed; filter by type and by waiting / handled, search, reply by email, mark it handled, delete it,
   or export the filtered list as CSV.
-- **Account**: change the password from the website (current password, then the new one twice; at least 8 characters). The new password is saved as a salted scrypt hash in the database (never the password itself), and every other signed-in browser is signed out. This needs the database on a deployed site. If it is ever forgotten, delete the `credential` field of the `fen1:settings` hash in Redis (or `settings.credential` in `.data/fen1.json`) and the starting password works again.
+- **Account**: change the password from the website (current password, then the new one twice; at least 8 characters). The new password is saved as a salted scrypt hash in the database (never the password itself), and every other signed-in browser is signed out. This needs the database on a deployed site. If it is ever forgotten, delete the row with collection `settings` and id `credential` in the D1 database's `records` table (or `settings.credential` in `.data/fen1.json`) and the starting password works again.
 - **Job openings**: add, edit, close (hides it from the site but keeps it) and delete roles. Open roles appear in the Careers
   section with a Read more and an Apply button; Apply fills the form with the role, so the application arrives tagged with it.
   With no open roles the Careers section says none are listed.
 
 ### Admin on its own address (Cloudflare)
 
-As on the Kyozon website, the admin can have its own address, such as `admin.<your domain>`. To set it up:
+As on the Kyozon website, the admin has its own address: `admin.fen1.in` (the `ADMIN_HOST` line in `wrangler.jsonc`). The admin
+and its API are "not found" on every other address, and the admin address opens straight on the sign-in. On your own computer
+`/admin` still works. This is done in `src/proxy.ts`. Setting it up is part of "Deploy on Cloudflare" below.
 
-1. In the hosting project (Vercel: *Settings > Domains*) add `admin.<your domain>` as a domain of this site.
-2. In Cloudflare, *DNS > Records*, add the record the host asks for (a CNAME named `admin`).
-3. In the hosting project's environment variables set `ADMIN_HOST=admin.<your domain>`,
-   `NEXT_PUBLIC_SITE_URL=https://<your domain>` and a long `ADMIN_PASSWORD`, then redeploy.
-4. Recommended: lock the address with Cloudflare Access (*Zero Trust > Access > Applications > Self-hosted*), allowing only your
-   admins' email addresses. This needs the record to be proxied (orange cloud).
-
-With `ADMIN_HOST` set, the admin and its API are "not found" on every other address, and the admin address opens straight on the
-sign-in. On your own computer `/admin` still works. This is done in `src/proxy.ts`.
-
-**Where it saves.** A deployed site has no writable disk, so connect a database: in Vercel, *Storage > Marketplace > Upstash
-Redis* (free tier), and the project gets `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (the `KV_REST_API_*` names
-also work). Locally, with none set, everything is saved to `.data/fen1.json` (git-ignored). With neither, the admin says
-nothing can be saved and new enquiries only reach the webhook. Add `ADMIN_PASSWORD` (and optionally `ADMIN_SESSION_SECRET`) to
-the Vercel environment variables, then redeploy.
+**Where it saves.** On Cloudflare, in the D1 database bound as `FEN1_DB`; its two tables are made on first use. The CVs sent
+with job applications are kept as files in the R2 bucket bound as `FEN1_FILES`, and only the signed-in admin can download them. On your own
+computer everything is saved to `.data/fen1.json` (git-ignored). On Cloudflare with no database, the admin says nothing can be
+saved and new enquiries only reach the webhook.
 
 **How it is protected.** The password is compared in constant time; a successful login sets a signed, `httpOnly`,
 `SameSite=Strict` cookie (`Secure` in production) valid for 12 hours; every `/api/admin/*` route checks it; repeated wrong
@@ -176,7 +167,7 @@ tests/            Vitest + Testing Library
   (`text-ink`, `bg-page`, `var(--fs-body)` ...) only read them, so a change in either file reaches every page, the admin area and the emails.
   To add a theme, copy the `light` block and set `activeTheme`; to add a typeface, add it to `fonts.ts`. No hex colour is written anywhere
   else in the code (`tests/theme.test.ts` checks this).
-- The Home page sections (the hero line, Sarvaika, machines and systems, the BAU meeting and our clients) read their words from `src/data/homeContent.ts`, and the Contact page's FAQ from `src/data/faqContent.ts`; the modules, industries and stages come from `data/modules.ts`,
+- The Home page sections (the hero line, the problem line, the cost of changing nothing, why FEN1, Sarvaika, machines and systems, how to get started, the BAU meeting and our clients) and the steps shown after booking a demo on the Contact and booking pages read their words from `src/data/homeContent.ts`, and the Contact page's FAQ from `src/data/faqContent.ts`; the modules, industries and stages come from `data/modules.ts`,
   `data/solutions.ts` and `data/roadmap.ts`. `NAMED_INTEGRATIONS` stays empty until there are machine, CAD or accounting names you can stand behind; nothing is shown for an empty list. The hero shows the BAU 2027 meeting (`BAU` in the same file) and the video
   `public/video/bau-2027-story-fen1-grey-bms-720.mp4`; after the fair, change or remove both in `HomeSection.tsx`.
 - Search and sharing: set `NEXT_PUBLIC_SITE_URL` (for example `https://www.example.com`) where the site runs, so the canonical links, the
@@ -261,28 +252,33 @@ git push origin main             # first push of a new branch: git push -u origi
 
 `.env*` files are git-ignored (only `.env.example` is committed), so secrets never reach GitHub.
 
-### 2. Deploy on Vercel
+### 2. Deploy on Cloudflare
 
-Vercel detects Next.js by itself; no `vercel.json` is needed.
+The site runs on Cloudflare Workers, packed by the OpenNext adapter (`open-next.config.ts`, `wrangler.jsonc`).
 
-1. In Vercel choose **Add New... > Project**, import the GitHub repository and keep the detected **Next.js** preset.
-2. Under **Environment Variables** add `ENQUIRY_WEBHOOK_URL` (required, or the enquiry form reports an error instead of
-   sending) and, optionally, `NEXT_PUBLIC_CONTACT_EMAIL`. Add them for Production and Preview.
-3. Click **Deploy**. Every later `git push` to `main` redeploys; pushes to other branches get a preview URL.
+1. **Database.** Cloudflare dashboard, *Storage & Databases > D1 > Create*, name it exactly `fen1`. No ID needs copying:
+   `wrangler.jsonc` names the database, and deploying connects to the one with that name (if there is none, a new empty one
+   is made).
+2. **File storage.** *Storage & Databases > R2*, switch R2 on if asked, then *Create bucket*, name it `fen1website-files`. Leave public
+   access off. The deploy fails until this bucket exists.
+3. **Connect GitHub.** *Workers & Pages > Create > Import a repository*, choose this repository. Project name `fen1`, build
+   command `npx opennextjs-cloudflare build`, deploy command `npx opennextjs-cloudflare deploy`. Under the build variables set
+   `NODE_VERSION=22.13.0`. Every later push to `main` redeploys.
+4. **Secrets.** The Worker's *Settings > Variables and Secrets*, add as **Secret**: `ADMIN_PASSWORD` (long, used nowhere else),
+   `ADMIN_SESSION_SECRET` (any long random text), and, if used, `ENQUIRY_WEBHOOK_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
+   `SMTP_PASS`. Without `ADMIN_PASSWORD` the starting password is `123456`, so add it before the site is public.
+5. **Addresses.** The Worker's *Settings > Domains & Routes > Add > Custom domain*: `fen1.in`, `www.fen1.in` and
+   `admin.fen1.in`. Cloudflare makes the DNS records itself. To send `www` to `fen1.in`, add a redirect rule in the zone.
+6. **Lock the admin.** *Zero Trust > Access > Applications > Add > Self-hosted*, domain `admin.fen1.in`, with an *Allow* policy
+   listing only your admins' email addresses. Also switch off the Worker's `workers.dev` address under *Domains & Routes*.
 
-Or from the terminal:
+`NEXT_PUBLIC_*` values are read while building (set them as build variables; `NEXT_PUBLIC_SITE_URL` defaults to
+`https://fen1.in`); everything else is read while the site runs. Pictures are resized by Cloudflare Images (the `IMAGES`
+binding).
 
-```bash
-npm i -g vercel
-vercel login
-vercel link                              # connect this folder to a Vercel project
-vercel env add ENQUIRY_WEBHOOK_URL production
-vercel                                   # preview deployment
-vercel --prod                            # production deployment
-```
-
-Environment variables are read at build time for `NEXT_PUBLIC_*` and at run time for the rest, so after changing one in
-Vercel, redeploy. Photos are served from Unsplash through `next/image`; the allowed host is in `next.config.ts`.
+To try the Cloudflare version on your own computer: `npm run preview` (it keeps its own local database and files). To deploy from the
+terminal instead of from GitHub: `npx wrangler login`, then `npm run deploy`. Note: a build made on your own computer packs the
+values in your `.env.local` (and other `.env` files) into the site, so deploying from GitHub is the safer way.
 
 ## Tests
 
@@ -300,6 +296,6 @@ Photographs are card-sized, like the small captioned images on a trade software 
 
 ## Demo QR code, "Other" answers, wide Solutions panels
 
-- The Contact page shows a QR code (drawn as SVG by `qrcode-generator`, no outside service) that opens `/book`. The address comes from `NEXT_PUBLIC_SITE_URL` if set, otherwise from the address the site is being viewed at, so set `NEXT_PUBLIC_SITE_URL` in production if the code is shown on a screen that is not the public address. The booking is saved on the site (the slot is held in the database, so it needs Upstash Redis on Vercel); nothing is written to an outside calendar. The days and times offered (Monday to Friday, 10:00 to 16:00 in the listed times, from tomorrow for 60 days, labelled IST) are set in one place, `src/lib/slots.ts`.
+- The Contact page shows a QR code (drawn as SVG by `qrcode-generator`, no outside service) that opens `/book`. The address comes from `NEXT_PUBLIC_SITE_URL` if set, otherwise from the address the site is being viewed at, so set `NEXT_PUBLIC_SITE_URL` in production if the code is shown on a screen that is not the public address. The booking is saved on the site (the slot is held in the database); nothing is written to an outside calendar. The days and times offered (Monday to Friday, 10:00 to 16:00 in the listed times, from tomorrow for 60 days, labelled IST) are set in one place, `src/lib/slots.ts`.
 - A wizard question can set `other: "label"` to add an "Other" choice that opens a box to write your own answer. No form uses it at the moment (the Careers application is now only the person's details, with no questions); an answer is sent as `Other: what they wrote`.
 - On Solutions each industry opens as one wide panel with no photograph: the problem and the answer side by side, how a job runs, the modules in four columns and the benefits in a row.

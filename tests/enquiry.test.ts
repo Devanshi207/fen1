@@ -52,12 +52,11 @@ describe("validateEnquiry", () => {
 
 describe("POST /api/enquiry", () => {
   const original = process.env.ENQUIRY_WEBHOOK_URL;
-  // these tests are about the webhook, so there is no store: on Vercel with no database nothing can be saved
+  // these tests are about the webhook, so there is no store: on Cloudflare with no database nothing can be saved
   beforeEach(() => {
     delete process.env.ENQUIRY_WEBHOOK_URL;
-    vi.stubEnv("VERCEL", "1");
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
     vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
-    vi.stubEnv("KV_REST_API_URL", "");
     vi.stubEnv("FEN1_DATA_FILE", "");
   });
   afterEach(() => {

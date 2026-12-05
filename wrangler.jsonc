@@ -1,0 +1,29 @@
+// Cloudflare settings for the FEN1 website (see "Deploy on Cloudflare" in README.md).
+// Passwords are never written here: add them as secrets in the Cloudflare dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fen1",
+  "main": "cloudflare-worker.js",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    // files are served only at their exact address, as Next.js expects
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // pictures go through the site first, so one opened on its own goes to Home (next.config.ts)
+    "run_worker_first": ["/*.png", "/*.jpg", "/*.jpeg", "/*.webp", "/*.avif", "/*.gif", "/*.svg"]
+  },
+  // resizes the pictures (next/image)
+  "images": { "binding": "IMAGES" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "fen1" }],
+  // where enquiries, bookings, job openings, settings and visitor counts are saved. No ID is written here: on deploying,
+  // the database with this name in your Cloudflare account is used (one is made if there is none).
+  "d1_databases": [{ "binding": "FEN1_DB", "database_name": "fen1" }],
+  // where the CVs sent with job applications are kept, as files (keep the bucket private)
+  "r2_buckets": [{ "binding": "FEN1_FILES", "bucket_name": "fen1website-files" }],
+  // the admin works only at this address (and on a developer's computer)
+  "vars": { "ADMIN_HOST": "admin.fen1.in" },
+  "observability": { "enabled": true }
+}

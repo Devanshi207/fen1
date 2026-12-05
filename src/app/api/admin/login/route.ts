@@ -6,7 +6,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export async function POST(request: Request) {
   if (!(await adminReady())) return NextResponse.json({ error: "not_configured" }, { status: 503 });
-  const ip = (request.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
+  const ip = (request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
   if (tooManyAttempts(ip)) return NextResponse.json({ error: "too_many_attempts" }, { status: 429 });
 
   const body = (await readBody(request)) as { password?: unknown } | null;

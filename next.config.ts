@@ -7,6 +7,8 @@ const OPENED_AS_PAGE = [{ type: "header" as const, key: "sec-fetch-dest", value:
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // stops `next dev` writing upgrade reminders for AI agents into AGENTS.md
+  experimental: { agentUpgrade: false },
   // Lets phones and tablets on the same Wi-Fi load the dev server (http://<pc-ip>:3001). Without this Next.js blocks
   // its own scripts for any host but localhost, so the page renders but no JavaScript runs. Dev only; `next build` ignores it.
   allowedDevOrigins: ["127.0.0.1", "192.168.*.*", "10.*.*.*", "172.*.*.*", "*.local"],
